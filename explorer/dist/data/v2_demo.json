@@ -1,0 +1,3849 @@
+{
+  "meta": {
+    "n_stable_rules": 27,
+    "n_3of3": 10,
+    "n_2of3": 17,
+    "n_sign_conflicts": 0,
+    "ast_overall_recovery": 0.9592,
+    "ast_recovered_traces": 2329,
+    "ast_total_traces": 2428,
+    "fe_ridge_tm": 0.657,
+    "fe_ridge_th": 0.6642,
+    "fe_ridge_loho_th": 0.6295,
+    "fe_ridge_loho_th_len": 0.6549,
+    "relaxed30_tm": 0.606,
+    "relaxed30_th": 0.625
+  },
+  "stable_rules": [
+    {
+      "feature": "ngram:search > search > read",
+      "family": "ngram",
+      "pattern": "search > search > read",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.23074133214446169,
+      "std_weight_selected": 0.09405456111630485,
+      "mean_weight_all3": -0.23074133214446169,
+      "weights_by_seed": {
+        "4101": -0.23964640714383365,
+        "4102": -0.32002664823777405,
+        "4103": -0.13255094105177734
+      },
+      "rank": 1,
+      "tokens": [
+        "search",
+        "search",
+        "read"
+      ],
+      "gloss": "连续检索后及时阅读查证（避免停留在摘要层）",
+      "examples": [
+        {
+          "session_id": "0c890a5dde8c_ed8f42ba",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_2",
+          "success": true,
+          "n_spans": 19,
+          "hit_steps": [
+            5,
+            6,
+            9,
+            10,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_9a130080"
+        },
+        {
+          "session_id": "8a39d132904f_f39ca21c",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "appworld:0a9d82a_1",
+          "success": true,
+          "n_spans": 23,
+          "hit_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "1e35e5bf28f7_70d8b50c"
+        },
+        {
+          "session_id": "1bafd96e8923_e59583fa",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:771",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            8,
+            9,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "33b8f9e350cf_1c4a09a9",
+          "benchmark": "browsecompplus",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:984",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            2,
+            3
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "1bafd96e8923_1fe521ee"
+        },
+        {
+          "session_id": "45eff42acfad_b0aaaf5c",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "claude_code",
+          "task_group": "tau2_airline:20",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            7
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "d3d3e0d1a8f8_a24cde89"
+        },
+        {
+          "session_id": "4fad8197a4ef_90c6dde0",
+          "benchmark": "browsecompplus",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:1032",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "39f6781fd774_14586e3e"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:code_test > code_test > code_diff",
+      "family": "subsequence",
+      "pattern": "code_test > code_test > code_diff",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.18002697408606583,
+      "std_weight_selected": 0.08476215125796194,
+      "mean_weight_all3": -0.18002697408606583,
+      "weights_by_seed": {
+        "4101": -0.15995763415147937,
+        "4102": -0.27302271011340995,
+        "4103": -0.10710057799330815
+      },
+      "rank": 2,
+      "tokens": [
+        "code_test",
+        "code_test",
+        "code_diff"
+      ],
+      "gloss": "多轮测试后执行 git diff/status 变更审计（v2 语义拆分新发现）",
+      "examples": [
+        {
+          "session_id": "7c39d2802396_a5b3db7f",
+          "benchmark": "swebench",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "swebench:astropy__astropy-13453",
+          "success": true,
+          "n_spans": 83,
+          "hit_steps": [
+            22,
+            65,
+            71
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "8169c7b3047e_d0f5134d"
+        },
+        {
+          "session_id": "518b79bef7f8_7f9e767c",
+          "benchmark": "swebench",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "swebench:django__django-12143",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            9,
+            10,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "7396406f0196_3097fe3c"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:read > other_tool > other_tool",
+      "family": "subsequence",
+      "pattern": "read > other_tool > other_tool",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.1641139966111059,
+      "std_weight_selected": 0.07839089693464187,
+      "mean_weight_all3": -0.1641139966111059,
+      "weights_by_seed": {
+        "4101": -0.1761623516694607,
+        "4102": -0.2357831944591671,
+        "4103": -0.08039644370468989
+      },
+      "rank": 3,
+      "tokens": [
+        "read",
+        "other_tool",
+        "other_tool"
+      ],
+      "gloss": "先读上下文再连续执行业务工具",
+      "examples": [
+        {
+          "session_id": "0380f9026ebe_9e894728",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:4",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            4,
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "6190923fa956_dd50717b"
+        },
+        {
+          "session_id": "066de3655406_38e8c859",
+          "benchmark": "tau2_telecom",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "tau2_telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            7,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "9ea8b50500ef_ba9a75f7"
+        },
+        {
+          "session_id": "066de3655406_5bc425c5",
+          "benchmark": "tau2_telecom",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "tau2_telecom:[mms_issue]bad_network_preference|break_app_sms_permission|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            9,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "9ea8b50500ef_de8d264c"
+        },
+        {
+          "session_id": "0c890a5dde8c_45468b2c",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:8749218_3",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            4,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "a45d2c09567a_a5580719"
+        },
+        {
+          "session_id": "0c890a5dde8c_76663be6",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:29a7b7e_1",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "a45d2c09567a_9949664c"
+        },
+        {
+          "session_id": "0c890a5dde8c_aa600ba4",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:8749218_2",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            6,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "a45d2c09567a_1f8c9337"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:read > search > read",
+      "family": "subsequence",
+      "pattern": "read > search > read",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.15803848149700112,
+      "std_weight_selected": 0.0426246952786773,
+      "mean_weight_all3": -0.15803848149700112,
+      "weights_by_seed": {
+        "4101": -0.17115315427593725,
+        "4102": -0.19256482393533728,
+        "4103": -0.11039746627972884
+      },
+      "rank": 4,
+      "tokens": [
+        "read",
+        "search",
+        "read"
+      ],
+      "gloss": "阅读→补充检索→再次读取核验",
+      "examples": [
+        {
+          "session_id": "b455f37f04c7_7bb01d99",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "appworld:dac78d9_3",
+          "success": true,
+          "n_spans": 15,
+          "hit_steps": [
+            1,
+            4,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0c890a5dde8c_ed8f42ba",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_2",
+          "success": true,
+          "n_spans": 19,
+          "hit_steps": [
+            1,
+            4,
+            6
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_9a130080"
+        },
+        {
+          "session_id": "0380f9026ebe_9faa62fe",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:2",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            4,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "cb64a30f9fc2_38c9750c"
+        },
+        {
+          "session_id": "1bafd96e8923_25ed19cc",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:1079",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            5,
+            6,
+            8
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "33b8f9e350cf_e0184179"
+        },
+        {
+          "session_id": "33b8f9e350cf_1c4a09a9",
+          "benchmark": "browsecompplus",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:984",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            4,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "1bafd96e8923_1fe521ee"
+        },
+        {
+          "session_id": "33b8f9e350cf_25815bf6",
+          "benchmark": "browsecompplus",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:620",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            4,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "unigram:read",
+      "family": "unigram",
+      "pattern": "read",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.13190430797076744,
+      "std_weight_selected": 0.046589553989206695,
+      "mean_weight_all3": -0.13190430797076744,
+      "weights_by_seed": {
+        "4101": -0.1254171695626259,
+        "4102": -0.1813974643877898,
+        "4103": -0.0888982899618866
+      },
+      "rank": 5,
+      "tokens": [
+        "read"
+      ],
+      "gloss": "主动读取文档/详情而非凭猜测作答",
+      "examples": [
+        {
+          "session_id": "9f000393d262_6e6b1b30",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "claude_code",
+          "task_group": "appworld:166f4ff_1",
+          "success": true,
+          "n_spans": 13,
+          "hit_steps": [
+            7
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "2a21e94e0687_615d46aa"
+        },
+        {
+          "session_id": "b455f37f04c7_7bb01d99",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "appworld:dac78d9_3",
+          "success": true,
+          "n_spans": 15,
+          "hit_steps": [
+            1,
+            2,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "e3bfdef4aca3_061b9f48",
+          "benchmark": "swebench",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "swebench:astropy__astropy-13453",
+          "success": true,
+          "n_spans": 59,
+          "hit_steps": [
+            2
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "56fecc41f358_cf48f53b"
+        },
+        {
+          "session_id": "02775202aead_1a810e52",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_52caeb96"
+        },
+        {
+          "session_id": "02775202aead_53b244a5",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_6a7c1538"
+        },
+        {
+          "session_id": "0380f9026ebe_550f7142",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:81",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            5,
+            6,
+            7,
+            8
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "ngram:communicate > other_tool",
+      "family": "ngram",
+      "pattern": "communicate > other_tool",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.13176379703976424,
+      "std_weight_selected": 0.07314515894648704,
+      "mean_weight_all3": -0.13176379703976424,
+      "weights_by_seed": {
+        "4101": -0.10666760453954881,
+        "4102": -0.21415350065110722,
+        "4103": -0.07447028592863669
+      },
+      "rank": 6,
+      "tokens": [
+        "communicate",
+        "other_tool"
+      ],
+      "gloss": "先与用户沟通澄清，再调用业务工具",
+      "examples": [
+        {
+          "session_id": "02775202aead_53b244a5",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_6a7c1538"
+        },
+        {
+          "session_id": "066de3655406_38e8c859",
+          "benchmark": "tau2_telecom",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "tau2_telecom:[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "9ea8b50500ef_ba9a75f7"
+        },
+        {
+          "session_id": "0b5e2a9b0887_858e7fa2",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:86",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_8e10375e"
+        },
+        {
+          "session_id": "220c03b715ba_14868bcf",
+          "benchmark": "tau2_retail",
+          "model": "claude-opus-4-5",
+          "harness": "smolagents_code",
+          "task_group": "tau2_retail:72",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "2d5e2043dcf4_02915a1c"
+        },
+        {
+          "session_id": "e416e0e39ffd_5c6db2c6",
+          "benchmark": "tau2_airline",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "tau2_airline:12",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            9,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "066de3655406_80497da6",
+          "benchmark": "tau2_telecom",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "tau2_telecom:[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+          "success": true,
+          "n_spans": 13,
+          "hit_steps": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:search > read > read",
+      "family": "subsequence",
+      "pattern": "search > read > read",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.1263040256453703,
+      "std_weight_selected": 0.059090455646255625,
+      "mean_weight_all3": -0.1263040256453703,
+      "weights_by_seed": {
+        "4101": -0.08825909181411236,
+        "4102": -0.19437870154095763,
+        "4103": -0.0962742835810409
+      },
+      "rank": 7,
+      "tokens": [
+        "search",
+        "read",
+        "read"
+      ],
+      "gloss": "检索后深度连续阅读多个目标",
+      "examples": [
+        {
+          "session_id": "0c890a5dde8c_ed8f42ba",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_2",
+          "success": true,
+          "n_spans": 19,
+          "hit_steps": [
+            4,
+            6,
+            7
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_9a130080"
+        },
+        {
+          "session_id": "8a39d132904f_f39ca21c",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "appworld:0a9d82a_1",
+          "success": true,
+          "n_spans": 23,
+          "hit_steps": [
+            3,
+            6,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "1e35e5bf28f7_70d8b50c"
+        },
+        {
+          "session_id": "0380f9026ebe_550f7142",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:81",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0380f9026ebe_5ecefbfd",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:71",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            4,
+            6
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "662eaceb7e26_5761c127"
+        },
+        {
+          "session_id": "0af085f1f0e5_20eade78",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:1239",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            2
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "b55caf5a4323_da41d8a5"
+        },
+        {
+          "session_id": "0b5e2a9b0887_3326e71e",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:82",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_df5145aa"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:search > communicate > modify",
+      "family": "subsequence",
+      "pattern": "search > communicate > modify",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.11433823145397363,
+      "std_weight_selected": 0.02253885114385921,
+      "mean_weight_all3": -0.11433823145397363,
+      "weights_by_seed": {
+        "4101": -0.13666380564832206,
+        "4102": -0.11475889650003054,
+        "4103": -0.09159199221356827
+      },
+      "rank": 8,
+      "tokens": [
+        "search",
+        "communicate",
+        "modify"
+      ],
+      "gloss": "检索→沟通确认→精准修改状态",
+      "examples": [
+        {
+          "session_id": "0b5e2a9b0887_3326e71e",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:82",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            8,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_df5145aa"
+        },
+        {
+          "session_id": "0b5e2a9b0887_4524d6f3",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:75",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            8,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_3b6b87d2"
+        },
+        {
+          "session_id": "45eff42acfad_b0aaaf5c",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "claude_code",
+          "task_group": "tau2_airline:20",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            4,
+            5,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "d3d3e0d1a8f8_a24cde89"
+        },
+        {
+          "session_id": "a3a1472dcaa8_8f791777",
+          "benchmark": "tau2_airline",
+          "model": "claude-opus-4-5",
+          "harness": "smolagents_code",
+          "task_group": "tau2_airline:22",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            7,
+            10,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "307e56cfea40_81debcc5"
+        }
+      ]
+    },
+    {
+      "feature": "ngram:search > read > read",
+      "family": "ngram",
+      "pattern": "search > read > read",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.09425192920227334,
+      "std_weight_selected": 0.020965154111777642,
+      "mean_weight_all3": -0.09425192920227334,
+      "weights_by_seed": {
+        "4101": -0.09914130877410068,
+        "4102": -0.11234033860967521,
+        "4103": -0.07127414022304414
+      },
+      "rank": 9,
+      "tokens": [
+        "search",
+        "read",
+        "read"
+      ],
+      "gloss": "相邻检索后连续读取落地",
+      "examples": [
+        {
+          "session_id": "0c890a5dde8c_ed8f42ba",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_2",
+          "success": true,
+          "n_spans": 19,
+          "hit_steps": [
+            5,
+            6,
+            7
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_9a130080"
+        },
+        {
+          "session_id": "0c890a5dde8c_bb709a55",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:042a9fc_2",
+          "success": true,
+          "n_spans": 66,
+          "hit_steps": [
+            5,
+            6,
+            17,
+            18,
+            19
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_c1be5d7f"
+        },
+        {
+          "session_id": "0380f9026ebe_9e894728",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:4",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            4,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "6190923fa956_dd50717b"
+        },
+        {
+          "session_id": "0380f9026ebe_9faa62fe",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:2",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            4,
+            5,
+            6
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "cb64a30f9fc2_38c9750c"
+        },
+        {
+          "session_id": "0af085f1f0e5_20eade78",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:1239",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            2
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "b55caf5a4323_da41d8a5"
+        },
+        {
+          "session_id": "0b5e2a9b0887_3326e71e",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:82",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_df5145aa"
+        }
+      ]
+    },
+    {
+      "feature": "ngram:search > read",
+      "family": "ngram",
+      "pattern": "search > read",
+      "n_seeds": 3,
+      "seeds": [
+        4101,
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.07520403861192028,
+      "std_weight_selected": 0.04089678712167155,
+      "mean_weight_all3": -0.07520403861192028,
+      "weights_by_seed": {
+        "4101": -0.1136329827646907,
+        "4102": -0.032220692238405235,
+        "4103": -0.07975844083266491
+      },
+      "rank": 10,
+      "tokens": [
+        "search",
+        "read"
+      ],
+      "gloss": "检索后紧跟读取文档/详情",
+      "examples": [
+        {
+          "session_id": "b455f37f04c7_7bb01d99",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "appworld:dac78d9_3",
+          "success": true,
+          "n_spans": 15,
+          "hit_steps": [
+            9,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0c890a5dde8c_ed8f42ba",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_2",
+          "success": true,
+          "n_spans": 19,
+          "hit_steps": [
+            5,
+            6,
+            10,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_9a130080"
+        },
+        {
+          "session_id": "0380f9026ebe_550f7142",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:81",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0380f9026ebe_5ecefbfd",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:71",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "662eaceb7e26_5761c127"
+        },
+        {
+          "session_id": "0af085f1f0e5_20eade78",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:1239",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            2
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "b55caf5a4323_da41d8a5"
+        },
+        {
+          "session_id": "0b5e2a9b0887_3326e71e",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:82",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_df5145aa"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:search > search > search",
+      "family": "subsequence",
+      "pattern": "search > search > search",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": 1,
+      "direction": "failure (+)",
+      "mean_weight_selected": 0.323987850423178,
+      "std_weight_selected": 0.17644332163524148,
+      "mean_weight_all3": 0.21599190028211868,
+      "weights_by_seed": {
+        "4101": 0.19922358119981967,
+        "4102": 0.44875211964653633,
+        "4103": null
+      },
+      "rank": 11,
+      "tokens": [
+        "search",
+        "search",
+        "search"
+      ],
+      "gloss": "反复搜索却未读取/推进（典型搜索停滞）",
+      "examples": [
+        {
+          "session_id": "a45d2c09567a_c2c5c5dd",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "appworld:0a9d82a_1",
+          "success": false,
+          "n_spans": 11,
+          "hit_steps": [
+            3,
+            4,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "0c890a5dde8c_c1783eb4"
+        },
+        {
+          "session_id": "379733137f5d_30866dfb",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "tool_calling",
+          "task_group": "appworld:042a9fc_2",
+          "success": false,
+          "n_spans": 26,
+          "hit_steps": [
+            3,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0af085f1f0e5_c9a8cfe6",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:591",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            2,
+            3
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "162ce43163fe_216ec029",
+          "benchmark": "browsecompplus",
+          "model": "gemini-3-pro-preview",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:590",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            5,
+            7
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "90d4a81c49e3_9893af06"
+        },
+        {
+          "session_id": "197ce44b3b64_60f8a2c7",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "tau2_airline:24",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            8,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "247b0c0650d3_79753e3f"
+        },
+        {
+          "session_id": "1bafd96e8923_07a15097",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:714",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            2,
+            3
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:search > modify",
+      "family": "subsequence",
+      "pattern": "search > modify",
+      "n_seeds": 2,
+      "seeds": [
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.2623377940311897,
+      "std_weight_selected": 0.22422031339920967,
+      "mean_weight_all3": -0.1748918626874598,
+      "weights_by_seed": {
+        "4101": null,
+        "4102": -0.4208854981155437,
+        "4103": -0.1037900899468356
+      },
+      "rank": 12,
+      "tokens": [
+        "search",
+        "modify"
+      ],
+      "gloss": "检索定位后进入修改动作",
+      "examples": [
+        {
+          "session_id": "18b5978679fb_c921f95a",
+          "benchmark": "appworld",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling_with_shortlisting",
+          "task_group": "appworld:024c982_3",
+          "success": true,
+          "n_spans": 12,
+          "hit_steps": [
+            6,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "24347bbedbb0_2e0e8058"
+        },
+        {
+          "session_id": "0c890a5dde8c_ed8f42ba",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_2",
+          "success": true,
+          "n_spans": 19,
+          "hit_steps": [
+            4,
+            16
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_9a130080"
+        },
+        {
+          "session_id": "0380f9026ebe_550f7142",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:81",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0380f9026ebe_5ecefbfd",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:71",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "662eaceb7e26_5761c127"
+        },
+        {
+          "session_id": "247b0c0650d3_1238625b",
+          "benchmark": "tau2_airline",
+          "model": "DeepSeek-V3.2",
+          "harness": "tool_calling",
+          "task_group": "tau2_airline:8",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            10,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "752c656f7ab2_cf21c539"
+        },
+        {
+          "session_id": "2d5e2043dcf4_9d152d46",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "tau2_retail:22",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:search > search",
+      "family": "subsequence",
+      "pattern": "search > search",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": 1,
+      "direction": "failure (+)",
+      "mean_weight_selected": 0.24849805915271403,
+      "std_weight_selected": 0.08122848900437057,
+      "mean_weight_all3": 0.165665372768476,
+      "weights_by_seed": {
+        "4101": 0.19106084375218668,
+        "4102": 0.3059352745532414,
+        "4103": null
+      },
+      "rank": 13,
+      "tokens": [
+        "search",
+        "search"
+      ],
+      "gloss": "重复搜索循环信号",
+      "examples": [
+        {
+          "session_id": "a45d2c09567a_c2c5c5dd",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "appworld:0a9d82a_1",
+          "success": false,
+          "n_spans": 11,
+          "hit_steps": [
+            3,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "0c890a5dde8c_c1783eb4"
+        },
+        {
+          "session_id": "379733137f5d_30866dfb",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "tool_calling",
+          "task_group": "appworld:042a9fc_2",
+          "success": false,
+          "n_spans": 26,
+          "hit_steps": [
+            3,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0af085f1f0e5_c9a8cfe6",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:591",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            2
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0b5e2a9b0887_4913fbca",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:38",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "162ce43163fe_216ec029",
+          "benchmark": "browsecompplus",
+          "model": "gemini-3-pro-preview",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:590",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "90d4a81c49e3_9893af06"
+        },
+        {
+          "session_id": "162ce43163fe_8655334c",
+          "benchmark": "browsecompplus",
+          "model": "gemini-3-pro-preview",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:446",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            10,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "prim:repeat_stagnation_rate",
+      "family": "prim",
+      "pattern": "repeat_stagnation_rate",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": 1,
+      "direction": "failure (+)",
+      "mean_weight_selected": 0.1786918752582221,
+      "std_weight_selected": 0.059132269136821014,
+      "mean_weight_all3": 0.11912791683881474,
+      "weights_by_seed": {
+        "4101": 0.13687904676462798,
+        "4102": 0.22050470375181624,
+        "4103": null
+      },
+      "rank": 14,
+      "tokens": [],
+      "gloss": "重复调用同一 (工具, 规范化参数) 的步数占比（v2 推进原语）",
+      "examples": [
+        {
+          "session_id": "85f3f982da8d_f29ceb6e",
+          "benchmark": "swebench",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "swebench:django__django-15315",
+          "success": true,
+          "n_spans": 52,
+          "hit_steps": [
+            22,
+            25,
+            27,
+            28,
+            32,
+            33,
+            36,
+            40
+          ],
+          "prim_value": 0.255,
+          "has_snapshot": true,
+          "contrast_session": "c0d1d84c7898_76b4d7a8"
+        },
+        {
+          "session_id": "b455f37f04c7_7bb01d99",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "appworld:dac78d9_3",
+          "success": true,
+          "n_spans": 15,
+          "hit_steps": [
+            6,
+            8,
+            12
+          ],
+          "prim_value": 0.231,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "8a39d132904f_89b38204",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "appworld:09b0ee6_2",
+          "success": true,
+          "n_spans": 17,
+          "hit_steps": [
+            3,
+            12
+          ],
+          "prim_value": 0.2,
+          "has_snapshot": true,
+          "contrast_session": "1e35e5bf28f7_f7bf09fd"
+        },
+        {
+          "session_id": "0af085f1f0e5_876f8666",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "browsecompplus:413",
+          "success": false,
+          "n_spans": 6,
+          "hit_steps": [
+            1
+          ],
+          "prim_value": 0.927,
+          "has_snapshot": false,
+          "contrast_session": "b55caf5a4323_9e39df87"
+        },
+        {
+          "session_id": "a238cac93253_e42b4c98",
+          "benchmark": "swebench",
+          "model": "gemini-3-pro-preview",
+          "harness": "claude_code",
+          "task_group": "swebench:sphinx-doc__sphinx-8593",
+          "success": false,
+          "n_spans": 157,
+          "hit_steps": [
+            1,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "prim_value": 0.855,
+          "has_snapshot": false,
+          "contrast_session": "d090830da26c_5296cc85"
+        },
+        {
+          "session_id": "bbd1bba0ce89_55ecf79d",
+          "benchmark": "swebench",
+          "model": "gpt-5.2-2025-12-11",
+          "harness": "smolagents_code",
+          "task_group": "swebench:django__django-14017",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            4,
+            5,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "prim_value": 0.851,
+          "has_snapshot": false,
+          "contrast_session": "37c6939f56ac_c9b77624"
+        }
+      ]
+    },
+    {
+      "feature": "ngram:api_error > api_error > api_error",
+      "family": "ngram",
+      "pattern": "api_error > api_error > api_error",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": 1,
+      "direction": "failure (+)",
+      "mean_weight_selected": 0.17506022402262006,
+      "std_weight_selected": 0.0295024299462028,
+      "mean_weight_all3": 0.11670681601508004,
+      "weights_by_seed": {
+        "4101": 0.15419885574617898,
+        "4102": 0.19592159229906111,
+        "4103": null
+      },
+      "rank": 15,
+      "tokens": [
+        "api_error",
+        "api_error",
+        "api_error"
+      ],
+      "gloss": "连续 3 步 API 调用报错（基础设施/限流失败）",
+      "examples": [
+        {
+          "session_id": "8169c7b3047e_d0f5134d",
+          "benchmark": "swebench",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "swebench:astropy__astropy-13453",
+          "success": false,
+          "n_spans": 46,
+          "hit_steps": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "7c39d2802396_a5b3db7f"
+        },
+        {
+          "session_id": "a45d2c09567a_82a9cf52",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_3",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "0c890a5dde8c_b2e0b1bc"
+        },
+        {
+          "session_id": "e6b8c94c5fe2_c98d2214",
+          "benchmark": "browsecompplus",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "browsecompplus:1220",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            12,
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "8461c0bd8fd0_e4823808"
+        },
+        {
+          "session_id": "0c890a5dde8c_7a12d095",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:d18139b_3",
+          "success": false,
+          "n_spans": 15,
+          "hit_steps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "cfc3d70e7f3c_7c4e425a"
+        },
+        {
+          "session_id": "33b8f9e350cf_28db0ef6",
+          "benchmark": "browsecompplus",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:873",
+          "success": false,
+          "n_spans": 13,
+          "hit_steps": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "33b8f9e350cf_9a41bf31",
+          "benchmark": "browsecompplus",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "browsecompplus:930",
+          "success": false,
+          "n_spans": 13,
+          "hit_steps": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "ngram:communicate > text",
+      "family": "ngram",
+      "pattern": "communicate > text",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.1735778115774793,
+      "std_weight_selected": 0.009336253166064458,
+      "mean_weight_all3": -0.11571854105165287,
+      "weights_by_seed": {
+        "4101": -0.16697608365288077,
+        "4102": -0.18017953950207788,
+        "4103": null
+      },
+      "rank": 16,
+      "tokens": [
+        "communicate",
+        "text"
+      ],
+      "gloss": "与用户沟通后清晰总结回应",
+      "examples": [
+        {
+          "session_id": "0b5e2a9b0887_3326e71e",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:82",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_df5145aa"
+        },
+        {
+          "session_id": "0b5e2a9b0887_4524d6f3",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:75",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_3b6b87d2"
+        },
+        {
+          "session_id": "266b7f5a8aa9_d3b0b499",
+          "benchmark": "tau2_airline",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "tau2_airline:4",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "8ae5d8b996c4_5d43c0b2"
+        },
+        {
+          "session_id": "45eff42acfad_e649fd17",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "claude_code",
+          "task_group": "tau2_airline:43",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "d3d3e0d1a8f8_937de68f"
+        },
+        {
+          "session_id": "938435e2d019_0bba69a7",
+          "benchmark": "tau2_telecom",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[mobile_data_issue]airplane_mode_on|user_abroad_roaming_enabled_off[PERSONA:None]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "847bd3ec5320_4f9f247a"
+        },
+        {
+          "session_id": "a7d97e313e7a_2e64a109",
+          "benchmark": "tau2_retail",
+          "model": "gemini-3-pro-preview",
+          "harness": "openai_solo",
+          "task_group": "tau2_retail:3",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "4d47860a4332_973e0941"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:other_tool > modify",
+      "family": "subsequence",
+      "pattern": "other_tool > modify",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": 1,
+      "direction": "failure (+)",
+      "mean_weight_selected": 0.15039283641501136,
+      "std_weight_selected": 0.02932666319185377,
+      "mean_weight_all3": 0.10026189094334091,
+      "weights_by_seed": {
+        "4101": 0.12965575400247764,
+        "4102": 0.17112991882754508,
+        "4103": null
+      },
+      "rank": 17,
+      "tokens": [
+        "other_tool",
+        "modify"
+      ],
+      "gloss": "杂项工具调用后直接修改（缺乏阅读核验）",
+      "examples": [
+        {
+          "session_id": "0b5e2a9b0887_478659cf",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:33",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0b5e2a9b0887_60bce110",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:41",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            9,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "197ce44b3b64_37554042",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "tau2_airline:33",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            9,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "2a21e94e0687_7c8f5287",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "appworld:29a7b7e_2",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            9,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "307e56cfea40_bebb8257",
+          "benchmark": "tau2_airline",
+          "model": "gpt-5.2-2025-12-11",
+          "harness": "smolagents_code",
+          "task_group": "tau2_airline:42",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            10,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "a3a1472dcaa8_ab003a41"
+        },
+        {
+          "session_id": "307e56cfea40_de623830",
+          "benchmark": "tau2_airline",
+          "model": "gpt-5.2-2025-12-11",
+          "harness": "smolagents_code",
+          "task_group": "tau2_airline:37",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            10,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "ngram:text > modify",
+      "family": "ngram",
+      "pattern": "text > modify",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": 1,
+      "direction": "failure (+)",
+      "mean_weight_selected": 0.1480472842546439,
+      "std_weight_selected": 0.07422831111214256,
+      "mean_weight_all3": 0.09869818950309593,
+      "weights_by_seed": {
+        "4101": 0.09555994211122312,
+        "4102": 0.20053462639806466,
+        "4103": null
+      },
+      "rank": 18,
+      "tokens": [
+        "text",
+        "modify"
+      ],
+      "gloss": "纯文本推理后未经查证直接修改",
+      "examples": [
+        {
+          "session_id": "1861edacc01c_36bf4a8d",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling_with_shortlisting",
+          "task_group": "appworld:024c982_3",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "18b5978679fb_c921f95a"
+        },
+        {
+          "session_id": "1861edacc01c_5ff43150",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling_with_shortlisting",
+          "task_group": "appworld:024c982_1",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "18b5978679fb_6a54e9a1"
+        },
+        {
+          "session_id": "197ce44b3b64_37554042",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "tau2_airline:33",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "197ce44b3b64_500b64ed",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "tau2_airline:39",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "756b4931c8e8_fa6408ee"
+        },
+        {
+          "session_id": "6190923fa956_8e410f92",
+          "benchmark": "tau2_retail",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:49",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "0380f9026ebe_bacca110"
+        },
+        {
+          "session_id": "662eaceb7e26_2358eb1b",
+          "benchmark": "tau2_retail",
+          "model": "gpt-5.2-2025-12-11",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:102",
+          "success": false,
+          "n_spans": 14,
+          "hit_steps": [
+            8,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bd7cb52ec7f8_70bf2a30"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:text > other_tool > text",
+      "family": "subsequence",
+      "pattern": "text > other_tool > text",
+      "n_seeds": 2,
+      "seeds": [
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.12585898759643466,
+      "std_weight_selected": 0.0804623326498543,
+      "mean_weight_all3": -0.08390599173095643,
+      "weights_by_seed": {
+        "4101": null,
+        "4102": -0.18275444864323437,
+        "4103": -0.06896352654963492
+      },
+      "rank": 19,
+      "tokens": [
+        "text",
+        "other_tool",
+        "text"
+      ],
+      "gloss": "规划→工具执行→总结的有序节奏",
+      "examples": [
+        {
+          "session_id": "0380f9026ebe_5ecefbfd",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:71",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "662eaceb7e26_5761c127"
+        },
+        {
+          "session_id": "0380f9026ebe_82da75ae",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:42",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "18b5978679fb_886bf3ab",
+          "benchmark": "appworld",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling_with_shortlisting",
+          "task_group": "appworld:1150ed6_3",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "24347bbedbb0_3aee8b61"
+        },
+        {
+          "session_id": "18b5978679fb_94ef32ac",
+          "benchmark": "appworld",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling_with_shortlisting",
+          "task_group": "appworld:29a7b7e_1",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            10,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "24347bbedbb0_c27464b1"
+        },
+        {
+          "session_id": "638d222a8bb4_6837f964",
+          "benchmark": "tau2_telecom",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "tau2_telecom:[mms_issue]bad_network_preference|user_abroad_roaming_disabled_off[PERSONA:None]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            6,
+            7
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "638d222a8bb4_a064ef4c",
+          "benchmark": "tau2_telecom",
+          "model": "gemini-3-pro-preview",
+          "harness": "tool_calling",
+          "task_group": "tau2_telecom:[service_issue]break_apn_settings|overdue_bill_suspension|unseat_sim_card[PERSONA:Hard]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            8,
+            9
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "81b5317d0aa8_d8532cc9"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:code_edit > code_diff > code_diff",
+      "family": "subsequence",
+      "pattern": "code_edit > code_diff > code_diff",
+      "n_seeds": 2,
+      "seeds": [
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.12523655173935805,
+      "std_weight_selected": 0.07095246205008546,
+      "mean_weight_all3": -0.08349103449290536,
+      "weights_by_seed": {
+        "4101": null,
+        "4102": -0.17540751879685462,
+        "4103": -0.07506558468186145
+      },
+      "rank": 20,
+      "tokens": [
+        "code_edit",
+        "code_diff",
+        "code_diff"
+      ],
+      "gloss": "代码编辑后反复 git diff 审阅改动（v2 新发现）",
+      "examples": [
+        {
+          "session_id": "7c39d2802396_a5b3db7f",
+          "benchmark": "swebench",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "swebench:astropy__astropy-13453",
+          "success": true,
+          "n_spans": 83,
+          "hit_steps": [
+            35,
+            50,
+            57
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "8169c7b3047e_d0f5134d"
+        },
+        {
+          "session_id": "5d7a372af997_01f6f0fd",
+          "benchmark": "swebench",
+          "model": "gpt-5.2-2025-12-11",
+          "harness": "tool_calling",
+          "task_group": "swebench:django__django-15368",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            6,
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "ngram:code_test > code_test > code_test",
+      "family": "ngram",
+      "pattern": "code_test > code_test > code_test",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.12115689711458924,
+      "std_weight_selected": 0.014103345468193378,
+      "mean_weight_all3": -0.0807712647430595,
+      "weights_by_seed": {
+        "4101": -0.11118432589661313,
+        "4102": -0.13112946833256534,
+        "4103": null
+      },
+      "rank": 21,
+      "tokens": [
+        "code_test",
+        "code_test",
+        "code_test"
+      ],
+      "gloss": "持续运行测试验证补丁效果",
+      "examples": [
+        {
+          "session_id": "e3bfdef4aca3_a3306766",
+          "benchmark": "swebench",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "swebench:django__django-14493",
+          "success": true,
+          "n_spans": 35,
+          "hit_steps": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "7c39d2802396_a5b3db7f",
+          "benchmark": "swebench",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "swebench:astropy__astropy-13453",
+          "success": true,
+          "n_spans": 83,
+          "hit_steps": [
+            68,
+            69,
+            70
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "8169c7b3047e_d0f5134d"
+        }
+      ]
+    },
+    {
+      "feature": "ngram:other_tool > communicate > communicate",
+      "family": "ngram",
+      "pattern": "other_tool > communicate > communicate",
+      "n_seeds": 2,
+      "seeds": [
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.101321845398603,
+      "std_weight_selected": 0.05410361282790265,
+      "mean_weight_all3": -0.067547896932402,
+      "weights_by_seed": {
+        "4101": null,
+        "4102": -0.13957887691590445,
+        "4103": -0.06306481388130156
+      },
+      "rank": 22,
+      "tokens": [
+        "other_tool",
+        "communicate",
+        "communicate"
+      ],
+      "gloss": "工具操作后多轮向用户确认状态",
+      "examples": [
+        {
+          "session_id": "02775202aead_1a810e52",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            11,
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_52caeb96"
+        },
+        {
+          "session_id": "02775202aead_53b244a5",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            12,
+            13,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_6a7c1538"
+        },
+        {
+          "session_id": "220c03b715ba_7cfb64ca",
+          "benchmark": "tau2_retail",
+          "model": "claude-opus-4-5",
+          "harness": "smolagents_code",
+          "task_group": "tau2_retail:16",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            7,
+            8
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "2d5e2043dcf4_9d152d46",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "tau2_retail:22",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            6,
+            7,
+            8
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "e416e0e39ffd_5c6db2c6",
+          "benchmark": "tau2_airline",
+          "model": "Kimi-K2.5",
+          "harness": "smolagents_code",
+          "task_group": "tau2_airline:12",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "02775202aead_718d14fc",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]",
+          "success": true,
+          "n_spans": 15,
+          "hit_steps": [
+            11,
+            12,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_9a04006c"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:read > read",
+      "family": "subsequence",
+      "pattern": "read > read",
+      "n_seeds": 2,
+      "seeds": [
+        4102,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.09699868932586535,
+      "std_weight_selected": 0.003993542555447324,
+      "mean_weight_all3": -0.06466579288391024,
+      "weights_by_seed": {
+        "4101": null,
+        "4102": -0.0998225503477792,
+        "4103": -0.09417482830395149
+      },
+      "rank": 23,
+      "tokens": [
+        "read",
+        "read"
+      ],
+      "gloss": "多次读取交叉验证信息",
+      "examples": [
+        {
+          "session_id": "b455f37f04c7_7bb01d99",
+          "benchmark": "appworld",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "appworld:dac78d9_3",
+          "success": true,
+          "n_spans": 15,
+          "hit_steps": [
+            1,
+            2
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": null
+        },
+        {
+          "session_id": "8a39d132904f_89b38204",
+          "benchmark": "appworld",
+          "model": "DeepSeek-V3.2",
+          "harness": "smolagents_code",
+          "task_group": "appworld:09b0ee6_2",
+          "success": true,
+          "n_spans": 17,
+          "hit_steps": [
+            1,
+            4
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "1e35e5bf28f7_f7bf09fd"
+        },
+        {
+          "session_id": "02775202aead_1a810e52",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_52caeb96"
+        },
+        {
+          "session_id": "02775202aead_53b244a5",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_6a7c1538"
+        },
+        {
+          "session_id": "0380f9026ebe_550f7142",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:81",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            5
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0380f9026ebe_5ecefbfd",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:71",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            4,
+            6
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "662eaceb7e26_5761c127"
+        }
+      ]
+    },
+    {
+      "feature": "ngram:code_exec_script > code_test",
+      "family": "ngram",
+      "pattern": "code_exec_script > code_test",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.09247168676790864,
+      "std_weight_selected": 0.031007254784907755,
+      "mean_weight_all3": -0.061647791178605756,
+      "weights_by_seed": {
+        "4101": -0.07054624664352134,
+        "4102": -0.11439712689229593,
+        "4103": null
+      },
+      "rank": 24,
+      "tokens": [
+        "code_exec_script",
+        "code_test"
+      ],
+      "gloss": "先跑定制复现脚本再跑测试套件（v2 语义拆分新发现）",
+      "examples": [
+        {
+          "session_id": "7c39d2802396_a5b3db7f",
+          "benchmark": "swebench",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "swebench:astropy__astropy-13453",
+          "success": true,
+          "n_spans": 83,
+          "hit_steps": [
+            21,
+            22,
+            64,
+            65,
+            67,
+            68,
+            75,
+            76
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "8169c7b3047e_d0f5134d"
+        },
+        {
+          "session_id": "4aae0b3b05ed_0003c530",
+          "benchmark": "swebench",
+          "model": "claude-opus-4-5",
+          "harness": "tool_calling",
+          "task_group": "swebench:scikit-learn__scikit-learn-13135",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            10,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:search > read > modify",
+      "family": "subsequence",
+      "pattern": "search > read > modify",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4102
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.0808891231052001,
+      "std_weight_selected": 0.06251792541404488,
+      "mean_weight_all3": -0.053926082070133406,
+      "weights_by_seed": {
+        "4101": -0.12509597211118603,
+        "4102": -0.036682274099214165,
+        "4103": null
+      },
+      "rank": 25,
+      "tokens": [
+        "search",
+        "read",
+        "modify"
+      ],
+      "gloss": "检索→阅读核验→执行修改完整闭环",
+      "examples": [
+        {
+          "session_id": "0c890a5dde8c_ed8f42ba",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:3d9a636_2",
+          "success": true,
+          "n_spans": 19,
+          "hit_steps": [
+            4,
+            6,
+            16
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "a45d2c09567a_9a130080"
+        },
+        {
+          "session_id": "0380f9026ebe_550f7142",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:81",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            2,
+            3,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": null
+        },
+        {
+          "session_id": "0380f9026ebe_5ecefbfd",
+          "benchmark": "tau2_retail",
+          "model": "Kimi-K2.5",
+          "harness": "tool_calling",
+          "task_group": "tau2_retail:71",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            4,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "662eaceb7e26_5761c127"
+        },
+        {
+          "session_id": "0c890a5dde8c_a7fabe6c",
+          "benchmark": "appworld",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "appworld:024c982_3",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            9,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "a45d2c09567a_df70bffb"
+        },
+        {
+          "session_id": "45eff42acfad_b0aaaf5c",
+          "benchmark": "tau2_airline",
+          "model": "gemini-3-pro-preview",
+          "harness": "claude_code",
+          "task_group": "tau2_airline:20",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            4,
+            7,
+            10
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "d3d3e0d1a8f8_a24cde89"
+        },
+        {
+          "session_id": "4d47860a4332_2f7c65b1",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "openai_solo",
+          "task_group": "tau2_retail:66",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            3,
+            4,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "e920f13c2421_48d7939b"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:code_test > code_diff",
+      "family": "subsequence",
+      "pattern": "code_test > code_diff",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.07642738367361002,
+      "std_weight_selected": 0.019611915868361307,
+      "mean_weight_all3": -0.05095158911574001,
+      "weights_by_seed": {
+        "4101": -0.09029510237618835,
+        "4102": null,
+        "4103": -0.06255966497103167
+      },
+      "rank": 26,
+      "tokens": [
+        "code_test",
+        "code_diff"
+      ],
+      "gloss": "测试后紧跟变更审计（v2 语义拆分新发现）",
+      "examples": [
+        {
+          "session_id": "7c39d2802396_a5b3db7f",
+          "benchmark": "swebench",
+          "model": "Kimi-K2.5",
+          "harness": "openai_solo",
+          "task_group": "swebench:astropy__astropy-13453",
+          "success": true,
+          "n_spans": 83,
+          "hit_steps": [
+            22,
+            50
+          ],
+          "prim_value": null,
+          "has_snapshot": true,
+          "contrast_session": "8169c7b3047e_d0f5134d"
+        },
+        {
+          "session_id": "518b79bef7f8_7f9e767c",
+          "benchmark": "swebench",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "swebench:django__django-12143",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            9,
+            14
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "7396406f0196_3097fe3c"
+        }
+      ]
+    },
+    {
+      "feature": "subsequence:communicate > communicate > other_tool",
+      "family": "subsequence",
+      "pattern": "communicate > communicate > other_tool",
+      "n_seeds": 2,
+      "seeds": [
+        4101,
+        4103
+      ],
+      "sign": -1,
+      "direction": "success (-)",
+      "mean_weight_selected": -0.05314406337113352,
+      "std_weight_selected": 0.03948417281235568,
+      "mean_weight_all3": -0.03542937558075568,
+      "weights_by_seed": {
+        "4101": -0.08106358971629174,
+        "4102": null,
+        "4103": -0.0252245370259753
+      },
+      "rank": 27,
+      "tokens": [
+        "communicate",
+        "communicate",
+        "other_tool"
+      ],
+      "gloss": "充分多轮沟通后再调用工具",
+      "examples": [
+        {
+          "session_id": "02775202aead_1a810e52",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[service_issue]airplane_mode_on|overdue_bill_suspension[PERSONA:None]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            7,
+            11
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_52caeb96"
+        },
+        {
+          "session_id": "02775202aead_53b244a5",
+          "benchmark": "tau2_telecom",
+          "model": "claude-opus-4-5",
+          "harness": "openai_solo",
+          "task_group": "tau2_telecom:[mobile_data_issue]data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            7,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "938435e2d019_6a7c1538"
+        },
+        {
+          "session_id": "0b5e2a9b0887_719d8057",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:71",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            3,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_45c0529e"
+        },
+        {
+          "session_id": "0b5e2a9b0887_858e7fa2",
+          "benchmark": "tau2_retail",
+          "model": "DeepSeek-V3.2",
+          "harness": "claude_code",
+          "task_group": "tau2_retail:86",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            8,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "bc139c0c16eb_8e10375e"
+        },
+        {
+          "session_id": "a3a1472dcaa8_8f791777",
+          "benchmark": "tau2_airline",
+          "model": "claude-opus-4-5",
+          "harness": "smolagents_code",
+          "task_group": "tau2_airline:22",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            6,
+            10,
+            13
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "307e56cfea40_81debcc5"
+        },
+        {
+          "session_id": "a7d97e313e7a_2e64a109",
+          "benchmark": "tau2_retail",
+          "model": "gemini-3-pro-preview",
+          "harness": "openai_solo",
+          "task_group": "tau2_retail:3",
+          "success": true,
+          "n_spans": 14,
+          "hit_steps": [
+            1,
+            11,
+            12
+          ],
+          "prim_value": null,
+          "has_snapshot": false,
+          "contrast_session": "4d47860a4332_973e0941"
+        }
+      ]
+    }
+  ],
+  "ast_samples": [
+    {
+      "session_id": "140646846ae7_afe62a66",
+      "benchmark": "swebench",
+      "model": "Kimi-K2.5",
+      "harness": "smolagents_code",
+      "task_group": "swebench:django__django-13794",
+      "success": false,
+      "score": 0.0,
+      "n_spans": 124,
+      "has_snapshot": false,
+      "v1_tool_count": 0,
+      "v2_tool_count": 179,
+      "v1_sequence": [
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text"
+      ],
+      "v2_sequence": [
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "code_inspect",
+        "other_tool",
+        "read",
+        "read",
+        "read",
+        "read",
+        "other_tool",
+        "modify",
+        "other_tool",
+        "read",
+        "read",
+        "read",
+        "read"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "bash(\"find /testbed -type f -name '*.py' | head -20\")",
+          "v2_calls": [
+            {
+              "func": "bash",
+              "action": "code_inspect",
+              "is_finish": false,
+              "args_preview": "arg0=\"find /testbed -type f -name '*.py' | head -20\""
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "bash(\"grep -r 'def add' /testbed --include='*.py' | grep -v test | grep -v '.pyc'\")",
+          "v2_calls": [
+            {
+              "func": "bash",
+              "action": "code_inspect",
+              "is_finish": false,
+              "args_preview": "arg0=\"grep -r 'def add' /testbed --include='*.py' | grep -v test | grep -v "
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "bash(\"find /testbed -path '*templatetags*' -name '*.py' | xargs grep -l 'add' 2>/dev/null\")",
+          "v2_calls": [
+            {
+              "func": "bash",
+              "action": "code_inspect",
+              "is_finish": false,
+              "args_preview": "arg0=\"find /testbed -path '*templatetags*' -name '*.py' | xargs grep -l 'ad"
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "bash(\"grep -r 'add' /testbed/django/template --include='*.py' | grep -v '.pyc' | head -50\")",
+          "v2_calls": [
+            {
+              "func": "bash",
+              "action": "code_inspect",
+              "is_finish": false,
+              "args_preview": "arg0=\"grep -r 'add' /testbed/django/template --include='*.py' | grep -v '.p"
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "bash(\"grep -A 20 'def add' /testbed/django/template/defaultfilters.py\")",
+          "v2_calls": [
+            {
+              "func": "bash",
+              "action": "code_inspect",
+              "is_finish": false,
+              "args_preview": "arg0=\"grep -A 20 'def add' /testbed/django/template/defaultfilters.py\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "8a39d132904f_f39ca21c",
+      "benchmark": "appworld",
+      "model": "DeepSeek-V3.2",
+      "harness": "smolagents_code",
+      "task_group": "appworld:0a9d82a_1",
+      "success": true,
+      "score": 1.0,
+      "n_spans": 23,
+      "has_snapshot": true,
+      "v1_tool_count": 0,
+      "v2_tool_count": 16,
+      "v1_sequence": [
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text"
+      ],
+      "v2_sequence": [
+        "read",
+        "auth",
+        "search",
+        "search",
+        "search",
+        "read",
+        "search",
+        "search",
+        "read",
+        "search",
+        "search",
+        "read",
+        "code_text",
+        "search",
+        "search",
+        "search",
+        "read"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "passwords = supervisor__show_account_passwords()\nprint(passwords)",
+          "v2_calls": [
+            {
+              "func": "supervisor__show_account_passwords",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": ""
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "simple_note_token = simple_note__login(username='stmcco@gmail.com', password='i#vhWEQ')\nprint(simple_note_token)",
+          "v2_calls": [
+            {
+              "func": "simple_note__login",
+              "action": "auth",
+              "is_finish": false,
+              "args_preview": "username='stmcco@gmail.com', password='i#vhWEQ'"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "access_token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzaW1wbGVfbm90ZStzdG1jY29AZ21haWwuY29tIiwiZXhwIjoxNjg0NDEyMDk4fQ.8r41lkimvY80Xpnx2F0kQI45ddAGCfxxJTITk4dk9yk'\nnotes = simple_note__search_notes(query='practiced-good-posture', tags=[], pinned=None, dont_reorder_pinned=None, page_index=0, page_limit=100, sort_by='', access_token=access_token)\nprint(notes)",
+          "v2_calls": [
+            {
+              "func": "simple_note__search_notes",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "query='practiced-good-posture', tags=[], pinned=None"
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "notes = simple_note__search_notes(query='habit', tags=[], pinned=False, dont_reorder_pinned=False, page_index=0, page_limit=20, sort_by='', access_token=access_token)\nprint(notes)",
+          "v2_calls": [
+            {
+              "func": "simple_note__search_notes",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "query='habit', tags=[], pinned=False"
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "notes = simple_note__search_notes(query='posture', tags=[], pinned=False, dont_reorder_pinned=False, page_index=0, page_limit=20, sort_by='', access_token=access_token)\nprint(notes)",
+          "v2_calls": [
+            {
+              "func": "simple_note__search_notes",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "query='posture', tags=[], pinned=False"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "90d4a81c49e3_c4ad655c",
+      "benchmark": "browsecompplus",
+      "model": "claude-opus-4-5",
+      "harness": "smolagents_code",
+      "task_group": "browsecompplus:410",
+      "success": true,
+      "score": 1.0,
+      "n_spans": 23,
+      "has_snapshot": false,
+      "v1_tool_count": 0,
+      "v2_tool_count": 16,
+      "v1_sequence": [
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text"
+      ],
+      "v2_sequence": [
+        "other_tool",
+        "other_tool",
+        "other_tool",
+        "other_tool",
+        "other_tool",
+        "other_tool",
+        "code_text",
+        "code_text",
+        "code_text",
+        "search",
+        "code_text",
+        "code_text",
+        "code_text",
+        "read",
+        "code_text",
+        "code_text",
+        "code_text",
+        "search",
+        "code_text",
+        "read",
+        "search",
+        "code_text",
+        "read",
+        "code_text"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "# Let\nme verify by checking the specifics again\n# The paper says: \"Kathryn M.\nStack\" as second author\n# Wikipedia says her name is \"Kathryn Marie Morgan\nStack\" and birth_name is \"Kathryn M. Stack\"\n\n# Looking at how the Wikipedia\ndescribes her - the title says \"Katie Stack Morgan\"\n# But the question asks\nfor the full name without the shortened version (Katie is short for\nKathryn)\n\n# So the answer should be \"Kathryn Stack Morgan\" as the full\nname\n\n# Let me confirm the critical points:\n# 1. She got B.A. from Williams\nCollege, M.Sc. and Ph.D. from Caltech (different universities) - YES\n# 2. She\nnamed locations on Mars - YES (Bar Harbor quad and other Maine locations)\n# 3.\nShe was set to participate in Mars Society Convention (up to July 2021 -\nannounced July 2021 for October 2021) - YES\n# 4. Mars Society was founded Aug\n13, 1998 - which is more than 10 years and less than 40 years from April\n# ... (truncated for preview)",
+          "v2_calls": [
+            {
+              "func": "caltech",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='different universities'"
+            },
+            {
+              "func": "yes",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='Bar Harbor quad and other Maine locations'"
+            },
+            {
+              "func": "yingst",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='Brunswick'"
+            },
+            {
+              "func": "bergmann",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='geobiology award'"
+            },
+            {
+              "func": "postgraduate",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='M.Sc, Ph.D.'"
+            },
+            {
+              "func": "mars",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='Bar Harbor quad'"
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "results = search(\"geologist scientist Brunswick 2019\")\nprint(results)",
+          "v2_calls": [
+            {
+              "func": "search",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "arg0='geologist scientist Brunswick 2019'"
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "doc =\nget_document(\"21039\")\nprint(doc)",
+          "v2_calls": [
+            {
+              "func": "get_document",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": "raw='\"21039\"'"
+            }
+          ]
+        },
+        {
+          "step": 13,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "results = search(\"Kristin Bergmann Aileen Yingst paper\")\nprint(results)",
+          "v2_calls": [
+            {
+              "func": "search",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "arg0='Kristin Bergmann Aileen Yingst paper'"
+            }
+          ]
+        },
+        {
+          "step": 15,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "doc =\nget_document(\"14826\")\nprint(doc)",
+          "v2_calls": [
+            {
+              "func": "get_document",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": "raw='\"14826\"'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "76ffe9f5cfd9_623a90dc",
+      "benchmark": "tau2_retail",
+      "model": "gpt-5.2-2025-12-11",
+      "harness": "smolagents_code",
+      "task_group": "tau2_retail:88",
+      "success": true,
+      "score": 1.0,
+      "n_spans": 11,
+      "has_snapshot": false,
+      "v1_tool_count": 0,
+      "v2_tool_count": 12,
+      "v1_sequence": [
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text"
+      ],
+      "v2_sequence": [
+        "code_other",
+        "search",
+        "read",
+        "read",
+        "read",
+        "other_tool",
+        "other_tool",
+        "communicate",
+        "modify",
+        "modify",
+        "other_tool",
+        "code_text",
+        "communicate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "message(\"I can help with that. First, I need to authenticate your account. Please provide either: (1)\nthe email used on your account, or (2) your ZIP code (since you’re Daiki Silva).\")",
+          "v2_calls": [
+            {
+              "func": "code",
+              "action": "code_other",
+              "is_finish": false,
+              "args_preview": "raw='since you’re Daiki Silva'"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "user_lookup =\nfind_user_id_by_email(email=\"daiki.silva6295@example.com\")\nprint(user_lookup)",
+          "v2_calls": [
+            {
+              "func": "find_user_id_by_email",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "raw='email=\"daiki.silva6295@example.com\"'"
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "user_details =\nget_user_details(user_id=\"daiki_silva_2903\")\nprint(user_details)",
+          "v2_calls": [
+            {
+              "func": "get_user_details",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": "raw='user_id=\"daiki_silva_2903\"'"
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "order_details_1 = get_order_details(order_id=\"#W8835847\")\nprint(order_details_1)",
+          "v2_calls": [
+            {
+              "func": "get_order_details",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": "order_id='#W8835847'"
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "product_details =\nget_product_details(product_id=\"8600330539\")\nprint(product_details)",
+          "v2_calls": [
+            {
+              "func": "get_product_details",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": "raw='product_id=\"8600330539\"'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session_id": "107b2b0ee472_ad9ec1e3",
+      "benchmark": "tau2_airline",
+      "model": "gemini-3-pro-preview",
+      "harness": "smolagents_code",
+      "task_group": "tau2_airline:20",
+      "success": false,
+      "score": 0.0,
+      "n_spans": 11,
+      "has_snapshot": false,
+      "v1_tool_count": 0,
+      "v2_tool_count": 14,
+      "v1_sequence": [
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text",
+        "code_text"
+      ],
+      "v2_sequence": [
+        "communicate",
+        "read",
+        "search",
+        "other_tool",
+        "other_tool",
+        "read",
+        "search",
+        "other_tool",
+        "other_tool",
+        "other_tool",
+        "other_tool",
+        "other_tool",
+        "modify",
+        "modify",
+        "code_text"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "message(\"I'd be happy to help you book that flight. Could you please provide your User ID?\")",
+          "v2_calls": [
+            {
+              "func": "message",
+              "action": "communicate",
+              "is_finish": false,
+              "args_preview": "arg0=\"I'd be happy to help you book that flight. Could you please provide y"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "airports = list_all_airports()\nprint(airports)",
+          "v2_calls": [
+            {
+              "func": "list_all_airports",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": ""
+            }
+          ]
+        },
+        {
+          "step": 3,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "flights = search_direct_flight(origin='JFK', destination='SEA', date='2024-05-20')\nprint(flights)",
+          "v2_calls": [
+            {
+              "func": "search_direct_flight",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "origin='JFK', destination='SEA', date='2024-05-20'"
+            }
+          ]
+        },
+        {
+          "step": 4,
+          "v1_action": "code_text",
+          "parse_mode": "regex fallback",
+          "raw_code": "message(\"I found two direct flights from New York (JFK) to Seattle (SEA) on May 20th:\\\n\\\n1. Flight HAT069 departing at 06:00 and arriving at 12:00.\\\n2. Flight HAT083\ndeparting at 01:00 and arriving at 07:00.\\\n\\\nWhich flight would you prefer? Please also provide the following details so I can proceed:\\\n- Preferred Cabin Class (Basic Economy,\nEconomy, or Business)\\\n- Full Name and Date of Birth for each passenger\\\n- Would you like to add travel insurance for $30 per passenger?\")",
+          "v2_calls": [
+            {
+              "func": "york",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='JFK'"
+            },
+            {
+              "func": "seattle",
+              "action": "other_tool",
+              "is_finish": false,
+              "args_preview": "raw='SEA'"
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "v1_action": "code_text",
+          "parse_mode": "ast.parse",
+          "raw_code": "user_details = get_user_details(user_id='mia_li_3668')\nprint(user_details)\nonestop_flights = search_onestop_flight(origin='JFK', destination='SEA',\ndate='2024-05-20')\nprint(onestop_flights)",
+          "v2_calls": [
+            {
+              "func": "get_user_details",
+              "action": "read",
+              "is_finish": false,
+              "args_preview": "user_id='mia_li_3668'"
+            },
+            {
+              "func": "search_onestop_flight",
+              "action": "search",
+              "is_finish": false,
+              "args_preview": "origin='JFK', destination='SEA', date='2024-05-20'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

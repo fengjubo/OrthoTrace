@@ -1,0 +1,32 @@
+{
+  "snapshot_sessions": [
+    "0c890a5dde8c_bb709a55",
+    "0c890a5dde8c_ed8f42ba",
+    "18b5978679fb_c921f95a",
+    "2a21e94e0687_01661087",
+    "2a21e94e0687_3c5b74bd",
+    "2a21e94e0687_c9fcbcec",
+    "379733137f5d_30866dfb",
+    "56c19f19c4f2_4a567055",
+    "56fecc41f358_cf48f53b",
+    "7c39d2802396_a5b3db7f",
+    "8169c7b3047e_d0f5134d",
+    "85f3f982da8d_7e14956e",
+    "85f3f982da8d_f29ceb6e",
+    "8a39d132904f_89b38204",
+    "8a39d132904f_f39ca21c",
+    "9f000393d262_6e6b1b30",
+    "a45d2c09567a_c2c5c5dd",
+    "a45d2c09567a_ed74b9d3",
+    "b208193b3ce4_9c38c238",
+    "b455f37f04c7_7bb01d99",
+    "c0d1d84c7898_4e43658e",
+    "c0d1d84c7898_76b4d7a8",
+    "cfc3d70e7f3c_5004d40f",
+    "e3bfdef4aca3_061b9f48",
+    "e3bfdef4aca3_0c040208",
+    "e3bfdef4aca3_a3306766",
+    "e3bfdef4aca3_adcee9d1"
+  ],
+  "note": "Static snapshots are bounded/redacted. Complete original evidence is available through explorer/serve.py on localhost."
+}

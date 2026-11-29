@@ -1,0 +1,50 @@
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+*.log
+
+# Local hosting / private tool configs
+explorer/.openai/
+
+# Large raw & processed datasets (~1.2 GB; reproduce via scripts/download.py)
+/data/raw/
+/data/raw_full/
+/data/processed/
+/data/processed_phase2/
+/data/final/
+
+# Large intermediate event caches & historical exploratory artifacts
+/results_v2_probe/*.jsonl.gz
+/results_v2_probe/step1_probe_results.json
+/results_v2_probe/step1_5_results.json
+/results_v2_probe/step1_8_results.json
+/results_v2_probe/semisynthetic_v2*.csv
+/results_v2_probe/semisynthetic_v15.csv
+
+/results/
+/results_phase2/
+/results_final/
+/figures/
+/figures_final/
+/figures_phase2/
+/figures_paper/
+/demo/
+
+# Large third-party reference clones (keep lightweight HuggingFace API manifests)
+/references/phase2/
+/references/exgentic-main/
+/references/final/
+/references/early_failure.html
+/references/exgentic_tree.json
+/references/history/
+
+# Historical draft notes (superseded by OrthoTrace README + results_v2_final)
+/FINAL_RESEARCH_NOTES.md
+/PHASE2_NOTES.md
+/RESEARCH_NOTES.md
+/RESEARCH_REPORT.md

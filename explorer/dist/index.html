@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162b3a">
+  <meta name="description" content="Explore observable agent behavior, context-aware patterns, comparable trajectories, and verifiable OpenTelemetry source evidence.">
+  <title>AgentTrace · Visual Analytics Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to explorer</a>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Explorer navigation">
+    <a class="brand" href="#view=map" aria-label="AgentTrace home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>AgentTrace<small>VISUAL ANALYTICS</small></span>
+    </a>
+    <div class="sidebar-label">ANALYTICAL WORKSPACE</div>
+    <nav id="navigation">
+      <a href="#view=map" data-view="map"><span class="nav-icon" aria-hidden="true">◈</span><span>Behavior Map</span><span class="nav-step">01</span></a>
+      <a href="#view=patterns" data-view="patterns"><span class="nav-icon" aria-hidden="true">▦</span><span>Pattern Library</span><span class="nav-step">02</span></a>
+      <a href="#view=compare" data-view="compare"><span class="nav-icon" aria-hidden="true">◫</span><span>Compare Runs</span><span class="nav-step">03</span></a>
+      <a href="#view=evidence" data-view="evidence"><span class="nav-icon" aria-hidden="true">⌕</span><span>Source Evidence</span><span class="nav-step">04</span></a>
+      <a href="#view=v2" data-view="v2"><span class="nav-icon" aria-hidden="true">✦</span><span>v2 稳定规则与 AST 对照</span><span class="nav-step">05</span></a>
+    </nav>
+    <div class="sidebar-corpus">
+      <div class="sidebar-label">VERIFIED CORPUS</div>
+      <div class="corpus-stats">
+        <div><strong>10,038</strong><span>Real traces</span></div>
+        <div><strong>637</strong><span>Disjoint tasks</span></div>
+        <div><strong>13 / 303</strong><span>Replicated</span></div>
+        <div><strong>0</strong><span>Synthetic rows</span></div>
+      </div>
+    </div>
+    <div class="sidebar-bottom">
+      <span><i class="status-dot" aria-hidden="true"></i>Evidence-led exploration</span>
+      <p>Observed behavior. Context matters.<br>Associations are not causal effects.</p>
+      <span id="revision" class="revision">Loading dataset…</span>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="breadcrumb">AGENTTRACE</span>
+        <span class="breadcrumb-separator">/</span>
+        <span id="view-breadcrumb">Behavior Map</span>
+      </div>
+      <div class="topbar-right">
+        <span id="api-status-pill" class="mode-pill">REAL DATA ONLY</span>
+        <a class="source-link" href="#view=evidence">Inspect source →</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="load-status" role="status" class="loading-state"><span class="spinner" aria-hidden="true"></span>Loading audited research corpus…</div>
+      <div id="app-content" hidden>
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow" id="page-eyebrow">01 · GLOBAL BEHAVIORAL OVERVIEW</div>
+            <h1 id="page-title">From agent actions<br>to observable behavior.</h1>
+            <p id="page-description">Explore how agents move through their work, audit context-adjusted associations, and verify every pattern down to raw OpenTelemetry spans.</p>
+          </div>
+          <div class="heading-note">
+            <span class="tiny-label">ANALYTICAL WORKFLOW</span>
+            <strong>Map → Context → Pair → Span</strong>
+            <span>10,038 real runs · 4 linked views</span>
+          </div>
+        </section>
+        <section class="filter-panel" aria-label="Dataset scope">
+          <div class="filter-heading">
+            <span class="tiny-label">DATASET SCOPE FILTER</span>
+            <span id="scope-count" class="scope-count" aria-live="polite"></span>
+          </div>
+          <div class="filters">
+            <label>Benchmark<select id="filter-benchmark"><option value="">All benchmarks (6)</option></select></label>
+            <label>Audited Root Model<select id="filter-model"><option value="">All models (5)</option></select></label>
+            <label>Execution Harness<select id="filter-harness"><option value="">All harnesses (5)</option></select></label>
+            <label>Outcome (score == 1)<select id="filter-outcome"><option value="">All outcomes</option><option value="success">Success (score = 1)</option><option value="failure">Failure (score &lt; 1)</option></select></label>
+            <button id="reset-filters" type="button" class="text-button">Reset scope</button>
+          </div>
+        </section>
+        <div id="view-content"></div>
+        <footer class="page-footer">
+          <span>AgentTrace · SJTU AI3602 Data Mining Research Explorer</span>
+          <span>Zero external dependencies · Auditable provenance · Real trajectories only</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Figure preview">
+  <div class="lightbox-card">
+    <div class="lightbox-head">
+      <div><h3 id="lightbox-title"></h3><p id="lightbox-caption"></p></div>
+      <button id="lightbox-close" type="button" class="button secondary small" aria-label="Close figure preview">Close ✕</button>
+    </div>
+    <div class="lightbox-body"><img id="lightbox-img" alt=""></div>
+  </div>
+</div>
+<noscript><div class="noscript">JavaScript is required to load the local research data and interactive views.</div></noscript>
+</body>
+</html>

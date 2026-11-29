@@ -1,0 +1,1 @@
+{"seeds":[2026,2027,2028],"test_task_fraction":0.25,"prefix_llm_calls":[3,5,10,20],"min_support":0.05,"min_count":10,"max_pattern_length":3,"pattern_features":50,"logistic_C":1,"threshold":0.5,"bootstrap_unit":"original task","paid_api":false,"gpu":false}

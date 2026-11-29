@@ -1,0 +1,118 @@
+{
+  "_id": "6a2923c9ce5c73c8f06e753e",
+  "id": "Exgentic/traces-v2",
+  "author": "Exgentic",
+  "sha": "3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce",
+  "lastModified": "2026-06-23T13:49:01.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:text-generation",
+    "task_categories:question-answering",
+    "task_categories:other",
+    "task_ids:dialogue-modeling",
+    "language:en",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:tabular",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "agents",
+    "agentic",
+    "benchmarks",
+    "opentelemetry",
+    "gen-ai",
+    "evaluation",
+    "tool-use",
+    "appworld",
+    "swebench",
+    "browsecomp",
+    "tau2"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tExgentic Traces v2 \u2014 Full Corpus\n\t\n\nOpenTelemetry-shaped execution traces for 10,573 agent runs across 6 benchmarks, 5 agent harnesses, and 15+ models. Every trace is one agent solving one benchmark task \u2014 chat turns, tool calls, scoring events, costs, timings, and full request/response messages.\nThis is the full corpus. It includes every span produced during evaluation:\n\nThe agent under test's LLM calls (the model being benchmarked)\nThe user-simulator LLM calls in \u03c4\u00b2-bench (the\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Exgentic/traces-v2.",
+  "downloads": 394,
+  "likes": 0,
+  "cardData": {
+    "pretty_name": "Exgentic Traces v2",
+    "language": [
+      "en"
+    ],
+    "size_categories": [
+      "10K<n<100K"
+    ],
+    "task_categories": [
+      "text-generation",
+      "question-answering",
+      "other"
+    ],
+    "task_ids": [
+      "dialogue-modeling"
+    ],
+    "tags": [
+      "agents",
+      "agentic",
+      "benchmarks",
+      "opentelemetry",
+      "gen-ai",
+      "evaluation",
+      "tool-use",
+      "appworld",
+      "swebench",
+      "browsecomp",
+      "tau2"
+    ],
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train/*.parquet"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "data/train/0000.parquet"
+    },
+    {
+      "rfilename": "data/train/0001.parquet"
+    },
+    {
+      "rfilename": "data/train/0002.parquet"
+    },
+    {
+      "rfilename": "data/train/0003.parquet"
+    },
+    {
+      "rfilename": "data/train/0004.parquet"
+    },
+    {
+      "rfilename": "data/train/0005.parquet"
+    },
+    {
+      "rfilename": "data/train/0006.parquet"
+    },
+    {
+      "rfilename": "data/train/0007.parquet"
+    },
+    {
+      "rfilename": "data/train/0008.parquet"
+    }
+  ],
+  "createdAt": "2026-06-10T08:43:53.000Z",
+  "usedStorage": 2152945022
+}

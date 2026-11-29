@@ -1,0 +1,166 @@
+{
+  "n_traces": 10038,
+  "elapsed_sec": 57.71,
+  "smolagents_error_causes_by_benchmark": {
+    "appworld": {
+      "smol_sandbox_interp": 65,
+      "env_tool_error": 315,
+      "smol_sandbox_timeout": 1452,
+      "smol_sandbox_syntax": 3
+    },
+    "browsecompplus": {
+      "smol_sandbox_interp": 7,
+      "smol_sandbox_timeout": 1657,
+      "smol_sandbox_syntax": 1,
+      "env_tool_error": 1
+    },
+    "swebench": {
+      "smol_sandbox_syntax": 1461,
+      "smol_sandbox_interp": 63,
+      "env_tool_returncode": 377,
+      "env_tool_error": 1191,
+      "smol_sandbox_timeout": 3
+    },
+    "tau2_airline": {
+      "smol_sandbox_syntax": 18,
+      "smol_sandbox_interp": 61,
+      "env_tool_error": 15
+    },
+    "tau2_retail": {
+      "smol_sandbox_syntax": 33,
+      "smol_sandbox_interp": 95,
+      "env_tool_error": 57
+    },
+    "tau2_telecom": {
+      "smol_sandbox_interp": 138,
+      "smol_sandbox_syntax": 133,
+      "env_tool_error": 2
+    }
+  },
+  "err_rate_raw_table": {
+    "claude_code": {
+      "appworld": 0.248,
+      "browsecompplus": 0.003,
+      "swebench": 0.085,
+      "tau2_airline": 0.008,
+      "tau2_retail": 0.016,
+      "tau2_telecom": 0.0
+    },
+    "openai_solo": {
+      "appworld": 0.236,
+      "browsecompplus": 0.006,
+      "swebench": 0.096,
+      "tau2_airline": 0.003,
+      "tau2_retail": 0.017,
+      "tau2_telecom": 0.0
+    },
+    "smolagents_code": {
+      "appworld": 0.498,
+      "browsecompplus": 0.263,
+      "swebench": 0.186,
+      "tau2_airline": 0.032,
+      "tau2_retail": 0.033,
+      "tau2_telecom": 0.043
+    },
+    "tool_calling": {
+      "appworld": 0.262,
+      "browsecompplus": 0.01,
+      "swebench": 0.104,
+      "tau2_airline": 0.006,
+      "tau2_retail": 0.021,
+      "tau2_telecom": 0.006
+    },
+    "tool_calling_with_shortlisting": {
+      "appworld": 0.23,
+      "browsecompplus": NaN,
+      "swebench": NaN,
+      "tau2_airline": NaN,
+      "tau2_retail": NaN,
+      "tau2_telecom": NaN
+    }
+  },
+  "err_rate_clean_table": {
+    "claude_code": {
+      "appworld": 0.248,
+      "browsecompplus": 0.003,
+      "swebench": 0.085,
+      "tau2_airline": 0.008,
+      "tau2_retail": 0.016,
+      "tau2_telecom": 0.0
+    },
+    "openai_solo": {
+      "appworld": 0.236,
+      "browsecompplus": 0.006,
+      "swebench": 0.096,
+      "tau2_airline": 0.003,
+      "tau2_retail": 0.017,
+      "tau2_telecom": 0.0
+    },
+    "smolagents_code": {
+      "appworld": 0.105,
+      "browsecompplus": 0.0,
+      "swebench": 0.088,
+      "tau2_airline": 0.007,
+      "tau2_retail": 0.01,
+      "tau2_telecom": 0.0
+    },
+    "tool_calling": {
+      "appworld": 0.262,
+      "browsecompplus": 0.01,
+      "swebench": 0.104,
+      "tau2_airline": 0.006,
+      "tau2_retail": 0.021,
+      "tau2_telecom": 0.006
+    },
+    "tool_calling_with_shortlisting": {
+      "appworld": 0.23,
+      "browsecompplus": NaN,
+      "swebench": NaN,
+      "tau2_airline": NaN,
+      "tau2_retail": NaN,
+      "tau2_telecom": NaN
+    }
+  },
+  "has_err_clean_table": {
+    "claude_code": {
+      "appworld": 0.79,
+      "browsecompplus": 0.044,
+      "swebench": 0.806,
+      "tau2_airline": 0.024,
+      "tau2_retail": 0.11,
+      "tau2_telecom": 0.008
+    },
+    "openai_solo": {
+      "appworld": 0.778,
+      "browsecompplus": 0.04,
+      "swebench": 0.826,
+      "tau2_airline": 0.024,
+      "tau2_retail": 0.054,
+      "tau2_telecom": 0.004
+    },
+    "smolagents_code": {
+      "appworld": 0.555,
+      "browsecompplus": 0.002,
+      "swebench": 0.607,
+      "tau2_airline": 0.036,
+      "tau2_retail": 0.075,
+      "tau2_telecom": 0.002
+    },
+    "tool_calling": {
+      "appworld": 0.75,
+      "browsecompplus": 0.096,
+      "swebench": 0.887,
+      "tau2_airline": 0.028,
+      "tau2_retail": 0.117,
+      "tau2_telecom": 0.044
+    },
+    "tool_calling_with_shortlisting": {
+      "appworld": 0.68,
+      "browsecompplus": NaN,
+      "swebench": NaN,
+      "tau2_airline": NaN,
+      "tau2_retail": NaN,
+      "tau2_telecom": NaN
+    }
+  }
+}

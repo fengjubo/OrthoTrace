@@ -1,0 +1,406 @@
+{
+  "cab": {
+    "TM": {
+      "n_tasks": 120,
+      "concordance": 0.5035300925925925,
+      "tie_rate_task_avg": 0.575925925925926,
+      "nontie_cov_task_avg": 0.42407407407407405,
+      "nontie_acc_task_avg": 0.5006846635367762,
+      "total_pairs": 738,
+      "tie_pairs": 456,
+      "tie_rate_pair_pooled": 0.6178861788617886,
+      "nontie_cov_pair_pooled": 0.3821138211382114,
+      "nontie_acc_pair_pooled": 0.5177304964539007,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 13,
+          "concordance": 0.29967948717948717,
+          "tie_rate_task_avg": 0.29166666666666663,
+          "nontie_acc_task_avg": 0.21666666666666665
+        },
+        "browsecompplus": {
+          "n_tasks": 31,
+          "concordance": 0.6586021505376345,
+          "tie_rate_task_avg": 0.39157706093189965,
+          "nontie_acc_task_avg": 0.736625514403292
+        },
+        "swebench": {
+          "n_tasks": 17,
+          "concordance": 0.4852941176470588,
+          "tie_rate_task_avg": 0.9705882352941176,
+          "nontie_acc_task_avg": 0.0
+        },
+        "tau2_airline": {
+          "n_tasks": 12,
+          "concordance": 0.4869791666666667,
+          "tie_rate_task_avg": 0.6163194444444444,
+          "nontie_acc_task_avg": 0.4880952380952381
+        },
+        "tau2_retail": {
+          "n_tasks": 27,
+          "concordance": 0.4450874485596707,
+          "tie_rate_task_avg": 0.3438786008230452,
+          "nontie_acc_task_avg": 0.3875534188034188
+        },
+        "tau2_telecom": {
+          "n_tasks": 20,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    },
+    "TH": {
+      "n_tasks": 125,
+      "concordance": 0.5625555555555556,
+      "tie_rate_task_avg": 0.6357777777777778,
+      "nontie_cov_task_avg": 0.3642222222222222,
+      "nontie_acc_task_avg": 0.5940690690690691,
+      "total_pairs": 1051,
+      "tie_pairs": 784,
+      "tie_rate_pair_pooled": 0.7459562321598477,
+      "nontie_cov_pair_pooled": 0.25404376784015226,
+      "nontie_acc_pair_pooled": 0.6404494382022472,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 17,
+          "concordance": 0.6045751633986928,
+          "tie_rate_task_avg": 0.4640522875816993,
+          "nontie_acc_task_avg": 0.6944444444444444
+        },
+        "browsecompplus": {
+          "n_tasks": 30,
+          "concordance": 0.6510416666666666,
+          "tie_rate_task_avg": 0.2604166666666667,
+          "nontie_acc_task_avg": 0.6701149425287356
+        },
+        "swebench": {
+          "n_tasks": 17,
+          "concordance": 0.4959150326797386,
+          "tie_rate_task_avg": 0.9787581699346406,
+          "nontie_acc_task_avg": 0.5
+        },
+        "tau2_airline": {
+          "n_tasks": 12,
+          "concordance": 0.5306712962962963,
+          "tie_rate_task_avg": 0.6585648148148149,
+          "nontie_acc_task_avg": 0.5357142857142857
+        },
+        "tau2_retail": {
+          "n_tasks": 28,
+          "concordance": 0.5432787698412698,
+          "tie_rate_task_avg": 0.6510416666666667,
+          "nontie_acc_task_avg": 0.4673913043478261
+        },
+        "tau2_telecom": {
+          "n_tasks": 21,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    },
+    "TM_len": {
+      "n_tasks": 104,
+      "concordance": 0.5017027243589743,
+      "tie_rate_task_avg": 0.6155849358974359,
+      "nontie_cov_task_avg": 0.3844150641025641,
+      "nontie_acc_task_avg": 0.4911265432098766,
+      "total_pairs": 334,
+      "tie_pairs": 222,
+      "tie_rate_pair_pooled": 0.6646706586826348,
+      "nontie_cov_pair_pooled": 0.33532934131736525,
+      "nontie_acc_pair_pooled": 0.48214285714285715,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 7,
+          "concordance": 0.34523809523809523,
+          "tie_rate_task_avg": 0.40476190476190477,
+          "nontie_acc_task_avg": 0.2
+        },
+        "browsecompplus": {
+          "n_tasks": 30,
+          "concordance": 0.6166666666666667,
+          "tie_rate_task_avg": 0.47777777777777775,
+          "nontie_acc_task_avg": 0.7023809523809523
+        },
+        "swebench": {
+          "n_tasks": 16,
+          "concordance": 0.46875,
+          "tie_rate_task_avg": 0.9375,
+          "nontie_acc_task_avg": 0.0
+        },
+        "tau2_airline": {
+          "n_tasks": 9,
+          "concordance": 0.5104166666666666,
+          "tie_rate_task_avg": 0.5625,
+          "nontie_acc_task_avg": 0.5333333333333333
+        },
+        "tau2_retail": {
+          "n_tasks": 23,
+          "concordance": 0.4202898550724638,
+          "tie_rate_task_avg": 0.338768115942029,
+          "nontie_acc_task_avg": 0.3683712121212121
+        },
+        "tau2_telecom": {
+          "n_tasks": 19,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    },
+    "TH_len": {
+      "n_tasks": 105,
+      "concordance": 0.5570238095238095,
+      "tie_rate_task_avg": 0.6845238095238095,
+      "nontie_cov_task_avg": 0.31547619047619047,
+      "nontie_acc_task_avg": 0.6215277777777778,
+      "total_pairs": 400,
+      "tie_pairs": 295,
+      "tie_rate_pair_pooled": 0.7375,
+      "nontie_cov_pair_pooled": 0.2625,
+      "nontie_acc_pair_pooled": 0.6285714285714286,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 15,
+          "concordance": 0.6027777777777777,
+          "tie_rate_task_avg": 0.5166666666666666,
+          "nontie_acc_task_avg": 0.7333333333333333
+        },
+        "browsecompplus": {
+          "n_tasks": 21,
+          "concordance": 0.6690476190476191,
+          "tie_rate_task_avg": 0.3492063492063492,
+          "nontie_acc_task_avg": 0.7291666666666666
+        },
+        "swebench": {
+          "n_tasks": 17,
+          "concordance": 0.5049019607843137,
+          "tie_rate_task_avg": 0.9509803921568626,
+          "nontie_acc_task_avg": 0.5
+        },
+        "tau2_airline": {
+          "n_tasks": 9,
+          "concordance": 0.4722222222222222,
+          "tie_rate_task_avg": 0.5925925925925926,
+          "nontie_acc_task_avg": 0.5
+        },
+        "tau2_retail": {
+          "n_tasks": 24,
+          "concordance": 0.5442708333333334,
+          "tie_rate_task_avg": 0.6788194444444443,
+          "nontie_acc_task_avg": 0.4888888888888889
+        },
+        "tau2_telecom": {
+          "n_tasks": 19,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    }
+  },
+  "dual_adjusted": {
+    "TM": {
+      "n_tasks": 120,
+      "concordance": 0.5035300925925925,
+      "tie_rate_task_avg": 0.575925925925926,
+      "nontie_cov_task_avg": 0.42407407407407405,
+      "nontie_acc_task_avg": 0.5006846635367762,
+      "total_pairs": 738,
+      "tie_pairs": 456,
+      "tie_rate_pair_pooled": 0.6178861788617886,
+      "nontie_cov_pair_pooled": 0.3821138211382114,
+      "nontie_acc_pair_pooled": 0.5177304964539007,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 13,
+          "concordance": 0.29967948717948717,
+          "tie_rate_task_avg": 0.29166666666666663,
+          "nontie_acc_task_avg": 0.21666666666666665
+        },
+        "browsecompplus": {
+          "n_tasks": 31,
+          "concordance": 0.6586021505376345,
+          "tie_rate_task_avg": 0.39157706093189965,
+          "nontie_acc_task_avg": 0.736625514403292
+        },
+        "swebench": {
+          "n_tasks": 17,
+          "concordance": 0.4852941176470588,
+          "tie_rate_task_avg": 0.9705882352941176,
+          "nontie_acc_task_avg": 0.0
+        },
+        "tau2_airline": {
+          "n_tasks": 12,
+          "concordance": 0.4869791666666667,
+          "tie_rate_task_avg": 0.6163194444444444,
+          "nontie_acc_task_avg": 0.4880952380952381
+        },
+        "tau2_retail": {
+          "n_tasks": 27,
+          "concordance": 0.4450874485596707,
+          "tie_rate_task_avg": 0.3438786008230452,
+          "nontie_acc_task_avg": 0.3875534188034188
+        },
+        "tau2_telecom": {
+          "n_tasks": 20,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    },
+    "TH": {
+      "n_tasks": 125,
+      "concordance": 0.5625555555555556,
+      "tie_rate_task_avg": 0.6357777777777778,
+      "nontie_cov_task_avg": 0.3642222222222222,
+      "nontie_acc_task_avg": 0.5940690690690691,
+      "total_pairs": 1051,
+      "tie_pairs": 784,
+      "tie_rate_pair_pooled": 0.7459562321598477,
+      "nontie_cov_pair_pooled": 0.25404376784015226,
+      "nontie_acc_pair_pooled": 0.6404494382022472,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 17,
+          "concordance": 0.6045751633986928,
+          "tie_rate_task_avg": 0.4640522875816993,
+          "nontie_acc_task_avg": 0.6944444444444444
+        },
+        "browsecompplus": {
+          "n_tasks": 30,
+          "concordance": 0.6510416666666666,
+          "tie_rate_task_avg": 0.2604166666666667,
+          "nontie_acc_task_avg": 0.6701149425287356
+        },
+        "swebench": {
+          "n_tasks": 17,
+          "concordance": 0.4959150326797386,
+          "tie_rate_task_avg": 0.9787581699346406,
+          "nontie_acc_task_avg": 0.5
+        },
+        "tau2_airline": {
+          "n_tasks": 12,
+          "concordance": 0.5306712962962963,
+          "tie_rate_task_avg": 0.6585648148148149,
+          "nontie_acc_task_avg": 0.5357142857142857
+        },
+        "tau2_retail": {
+          "n_tasks": 28,
+          "concordance": 0.5432787698412698,
+          "tie_rate_task_avg": 0.6510416666666667,
+          "nontie_acc_task_avg": 0.4673913043478261
+        },
+        "tau2_telecom": {
+          "n_tasks": 21,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    },
+    "TM_len": {
+      "n_tasks": 104,
+      "concordance": 0.5017027243589743,
+      "tie_rate_task_avg": 0.6155849358974359,
+      "nontie_cov_task_avg": 0.3844150641025641,
+      "nontie_acc_task_avg": 0.4911265432098766,
+      "total_pairs": 334,
+      "tie_pairs": 222,
+      "tie_rate_pair_pooled": 0.6646706586826348,
+      "nontie_cov_pair_pooled": 0.33532934131736525,
+      "nontie_acc_pair_pooled": 0.48214285714285715,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 7,
+          "concordance": 0.34523809523809523,
+          "tie_rate_task_avg": 0.40476190476190477,
+          "nontie_acc_task_avg": 0.2
+        },
+        "browsecompplus": {
+          "n_tasks": 30,
+          "concordance": 0.6166666666666667,
+          "tie_rate_task_avg": 0.47777777777777775,
+          "nontie_acc_task_avg": 0.7023809523809523
+        },
+        "swebench": {
+          "n_tasks": 16,
+          "concordance": 0.46875,
+          "tie_rate_task_avg": 0.9375,
+          "nontie_acc_task_avg": 0.0
+        },
+        "tau2_airline": {
+          "n_tasks": 9,
+          "concordance": 0.5104166666666666,
+          "tie_rate_task_avg": 0.5625,
+          "nontie_acc_task_avg": 0.5333333333333333
+        },
+        "tau2_retail": {
+          "n_tasks": 23,
+          "concordance": 0.4202898550724638,
+          "tie_rate_task_avg": 0.338768115942029,
+          "nontie_acc_task_avg": 0.3683712121212121
+        },
+        "tau2_telecom": {
+          "n_tasks": 19,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    },
+    "TH_len": {
+      "n_tasks": 105,
+      "concordance": 0.5570238095238095,
+      "tie_rate_task_avg": 0.6845238095238095,
+      "nontie_cov_task_avg": 0.31547619047619047,
+      "nontie_acc_task_avg": 0.6215277777777778,
+      "total_pairs": 400,
+      "tie_pairs": 295,
+      "tie_rate_pair_pooled": 0.7375,
+      "nontie_cov_pair_pooled": 0.2625,
+      "nontie_acc_pair_pooled": 0.6285714285714286,
+      "per_bench": {
+        "appworld": {
+          "n_tasks": 15,
+          "concordance": 0.6027777777777777,
+          "tie_rate_task_avg": 0.5166666666666666,
+          "nontie_acc_task_avg": 0.7333333333333333
+        },
+        "browsecompplus": {
+          "n_tasks": 21,
+          "concordance": 0.6690476190476191,
+          "tie_rate_task_avg": 0.3492063492063492,
+          "nontie_acc_task_avg": 0.7291666666666666
+        },
+        "swebench": {
+          "n_tasks": 17,
+          "concordance": 0.5049019607843137,
+          "tie_rate_task_avg": 0.9509803921568626,
+          "nontie_acc_task_avg": 0.5
+        },
+        "tau2_airline": {
+          "n_tasks": 9,
+          "concordance": 0.4722222222222222,
+          "tie_rate_task_avg": 0.5925925925925926,
+          "nontie_acc_task_avg": 0.5
+        },
+        "tau2_retail": {
+          "n_tasks": 24,
+          "concordance": 0.5442708333333334,
+          "tie_rate_task_avg": 0.6788194444444443,
+          "nontie_acc_task_avg": 0.4888888888888889
+        },
+        "tau2_telecom": {
+          "n_tasks": 19,
+          "concordance": 0.5,
+          "tie_rate_task_avg": 1.0,
+          "nontie_acc_task_avg": NaN
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "_id": "6a2923ce04c463f18f184a0f",
+  "id": "Exgentic/agent-llm-traces-v2",
+  "author": "Exgentic",
+  "sha": "ccd4c607cb708b4bb9e043bdc63a9013df35a9bc",
+  "lastModified": "2026-10-29T08:48:45.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:text-generation",
+    "task_categories:question-answering",
+    "task_categories:other",
+    "task_ids:dialogue-modeling",
+    "language:en",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:tabular",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "agents",
+    "agentic",
+    "benchmarks",
+    "opentelemetry",
+    "gen-ai",
+    "evaluation",
+    "tool-use",
+    "appworld",
+    "swebench",
+    "browsecomp",
+    "tau2"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tExgentic Agent LLM Traces v2 \u2014 Agent Chat Only\n\t\n\nOpenTelemetry-shaped execution traces for 10,056 agent runs across 6 benchmarks (AppWorld, SWE-bench, BrowseCompPlus, \u03c4\u00b2-bench Airline/Retail/Telecom), filtered to the agent under test's chat-only LLM calls. This is the dataset for replay testing, behavioral analysis, or any task where you care about what the benchmarked model actually did \u2014 not the eval scaffolding around it.\nThis v2 release expands upon Exgentic/agent-llm-traces\u2026 See the full description on the dataset page: https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2.",
+  "downloads": 3262,
+  "likes": 6,
+  "cardData": {
+    "pretty_name": "Exgentic Agent LLM Traces v2",
+    "language": [
+      "en"
+    ],
+    "size_categories": [
+      "10K<n<100K"
+    ],
+    "task_categories": [
+      "text-generation",
+      "question-answering",
+      "other"
+    ],
+    "task_ids": [
+      "dialogue-modeling"
+    ],
+    "tags": [
+      "agents",
+      "agentic",
+      "benchmarks",
+      "opentelemetry",
+      "gen-ai",
+      "evaluation",
+      "tool-use",
+      "appworld",
+      "swebench",
+      "browsecomp",
+      "tau2"
+    ],
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "train",
+            "path": "data/train/*.parquet"
+          }
+        ]
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "data/train/0000.parquet"
+    },
+    {
+      "rfilename": "data/train/0001.parquet"
+    },
+    {
+      "rfilename": "data/train/0002.parquet"
+    },
+    {
+      "rfilename": "data/train/0003.parquet"
+    },
+    {
+      "rfilename": "data/train/0004.parquet"
+    },
+    {
+      "rfilename": "data/train/0005.parquet"
+    },
+    {
+      "rfilename": "data/train/0006.parquet"
+    },
+    {
+      "rfilename": "data/train/0007.parquet"
+    },
+    {
+      "rfilename": "data/train/0008.parquet"
+    },
+    {
+      "rfilename": "scripts/build_agent_llm_traces.py"
+    }
+  ],
+  "createdAt": "2026-06-10T08:43:58.000Z",
+  "usedStorage": 1332733827
+}

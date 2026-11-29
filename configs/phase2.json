@@ -1,0 +1,57 @@
+{
+  "seeds": [
+    3101,
+    3102,
+    3103
+  ],
+  "test_task_fraction": 0.25,
+  "min_support": 0.05,
+  "min_count": 10,
+  "max_pattern_length": 3,
+  "top_k": [
+    5,
+    10,
+    20
+  ],
+  "min_agent_chats": 3,
+  "cab_min_effective_tasks": 20,
+  "cab_context_consistency": 0.6,
+  "normal_bound_z": 1.96,
+  "ranking_jaccard": 0.9,
+  "bootstrap_replicates": 500,
+  "primary_contexts": [
+    [
+      "task_group",
+      "model"
+    ],
+    [
+      "task_group",
+      "harness"
+    ]
+  ],
+  "feedback_min_calls": 5,
+  "feedback_min_link_fraction": 0.8,
+  "note": "Frozen prior to phase-2 ranking results; retrospective associations, not causal estimates.",
+  "cab_min_contexts": 3,
+  "context_subpopulations": [
+    [
+      "benchmark",
+      "model"
+    ],
+    [
+      "benchmark",
+      "harness"
+    ]
+  ],
+  "min_informative_tasks_per_context": 5,
+  "feedback_tokenization": "one composite symbol per agent tool call",
+  "extra_controls": [
+    "global_or_ctxdir",
+    "support_ctxdir",
+    "no_terminal",
+    "length_bins",
+    "fixed_library_multiset",
+    "ID-only feedback seed3101"
+  ],
+  "min_context_rows": 30
+}

@@ -1,0 +1,60 @@
+{
+  "repository": "Exgentic/traces-v2",
+  "revision": "3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce",
+  "files": [
+    {
+      "file": "data/raw_full/0000.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0000.parquet",
+      "bytes": 5030470,
+      "sha256": "a6db92f92d2fba1e379bf751ce5d11f2a159ee5397c214a8e2361e81f02f859a"
+    },
+    {
+      "file": "data/raw_full/0001.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0001.parquet",
+      "bytes": 11110784,
+      "sha256": "b7767c31765fdb0e96de3eeeee6d8fd65cf3225564079314f432da441fc9c72b"
+    },
+    {
+      "file": "data/raw_full/0002.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0002.parquet",
+      "bytes": 18579352,
+      "sha256": "6b9f482b0390ef6cca6de2d5c08cfff8d38bd1a6267c8573accac701fcac84a3"
+    },
+    {
+      "file": "data/raw_full/0003.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0003.parquet",
+      "bytes": 49107889,
+      "sha256": "bfcdbddba4f54dcf9065bf2b0d6921a5622bc0d4ee40aba0d239974757d2fc07"
+    },
+    {
+      "file": "data/raw_full/0004.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0004.parquet",
+      "bytes": 31775632,
+      "sha256": "7f71bf3834f8b02af7f88851eb345ef1c89e67a031572a56012059739460a480"
+    },
+    {
+      "file": "data/raw_full/0005.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0005.parquet",
+      "bytes": 146991627,
+      "sha256": "8c17536722567eec0d4e1ccce312cf745d4c7a3d8b871d4a5327043d98787669"
+    },
+    {
+      "file": "data/raw_full/0006.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0006.parquet",
+      "bytes": 54387999,
+      "sha256": "dbb30687d869358335dd8ff055a9d3f8c889ddad47445abb583100518639c9cc"
+    },
+    {
+      "file": "data/raw_full/0007.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0007.parquet",
+      "bytes": 129409630,
+      "sha256": "283450291c2b7b2220f2d0bcfcd8cae6f3dd74a5c28b98e8cdd3493290abecb7"
+    },
+    {
+      "file": "data/raw_full/0008.parquet",
+      "source": "https://huggingface.co/datasets/Exgentic/traces-v2/resolve/3968af0707dd39ba31f9ad7cdb2e8c12ccd692ce/data/train/0008.parquet",
+      "bytes": 32604892,
+      "sha256": "1c3d9f206119ba683c4b8d52001688183ee689837ecfe4cea2f1d1d1e3123053"
+    }
+  ]
+}
