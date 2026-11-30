@@ -1,4 +1,4 @@
-/* AgentTrace Visual Analytics Explorer — zero external dependencies. Research values loaded from data/. */
+/* OrthoTrace Visual Analytics Explorer — zero external dependencies. Research values loaded from data/. */
 'use strict';
 (() => {
 const $ = (s, root=document) => root.querySelector(s);
@@ -11,6 +11,7 @@ const E = (tag, attrs={}, ...children) => {
     else if (k.startsWith('on')) e.addEventListener(k.slice(2).toLowerCase(), v);
     else if (k === 'value') e.value = v;
     else if (k === 'checked') e.checked = !!v;
+    else if (k === 'disabled' || k === 'hidden') e[k] = !!v;
     else e.setAttribute(k, String(v));
   }
   for (const c of children.flat(Infinity)) {
@@ -85,7 +86,7 @@ function colorFor(action) {
 }
 
 const data = { overview: {}, traces: [], patterns: [], manifest: {}, v2: null, errors: [] };
-const allowedViews = ['map', 'patterns', 'compare', 'evidence', 'v2'];
+const allowedViews = ['map', 'patterns', 'compare', 'evidence', 'v2', 'traces'];
 let state = {}, evidenceRequest = 0;
 
 const titles = {
@@ -148,7 +149,7 @@ const scoped = () => data.traces.filter(t =>
 function readState() {
   const p = new URLSearchParams(location.hash.replace(/^#/, ''));
   state = Object.fromEntries(p);
-  if (!allowedViews.includes(state.view)) state.view = 'map';
+  if (!allowedViews.includes(state.view)) state.view = 'v2';
   if (!state.rank) state.rank = 'simple';
 }
 function update(patch, { replace = false } = {}) {
@@ -222,7 +223,9 @@ function metric(title, value, detail, kind = '') {
     E('div', { class: 'metric-detail' }, detail));
 }
 
+let lightboxFocus = null;
 function openLightbox(fig) {
+  lightboxFocus = document.activeElement;
   const lb = $('#lightbox');
   if (!lb) return;
   $('#lightbox-title').textContent = fig.title || 'Research Figure';
@@ -231,10 +234,14 @@ function openLightbox(fig) {
   img.src = fig.path;
   img.alt = fig.title || 'Research Figure';
   lb.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#lightbox-close').focus();
 }
 function closeLightbox() {
   const lb = $('#lightbox');
   if (lb) lb.hidden = true;
+  document.body.style.overflow = '';
+  lightboxFocus?.focus();
 }
 
 function setupFilters() {
@@ -252,18 +259,18 @@ function setupFilters() {
   const lb = $('#lightbox');
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lb) lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-  if (typeof window !== 'undefined') window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  if (typeof window !== 'undefined') window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); if (e.key === 'Tab' && !$('#lightbox').hidden) { e.preventDefault(); $('#lightbox-close').focus(); } });
 }
 
 function render() {
   if (!data.traces.length && data.errors.some(x => x.file === 'traces.json')) return;
-  const view = state.view || 'map';
+  const view = state.view || 'v2';
   const [eyebrow, title, description, short] = titles[view];
   $('#page-eyebrow').textContent = eyebrow;
   $('#page-title').replaceChildren(...title.split('\n').flatMap((x, i) => i ? [E('br'), x] : [x]));
   $('#page-description').textContent = description;
   $('#view-breadcrumb').textContent = short;
-  document.title = `${short} · AgentTrace`;
+  document.title = `${short} · OrthoTrace`;
   for (const a of document.querySelectorAll('nav a')) {
     a.classList.toggle('active', a.dataset.view === view);
     if (a.dataset.view === view) a.setAttribute('aria-current', 'page');
@@ -272,6 +279,7 @@ function render() {
   for (const k of ['benchmark', 'model', 'harness', 'outcome']) $(`#filter-${k}`).value = state[k] || '';
   const ts = scoped();
   $('#scope-count').textContent = `${fmt(ts.length)} of ${fmt(data.traces.length)} sessions`;
+  renderTour();
   const content = $('#view-content');
   content.replaceChildren();
   if (data.errors.length) content.append(notice(data.errors.map(x => `${x.file}: ${x.error}`).join(' · '), 'warning'));
@@ -279,7 +287,9 @@ function render() {
   else if (view === 'patterns') renderPatterns(content, ts);
   else if (view === 'compare') renderCompare(content, ts);
   else if (view === 'v2') renderV2Lab(content, ts);
+  else if (view === 'traces') renderTraces(content, ts);
   else renderEvidence(content, ts);
+  if (state.jump) requestAnimationFrame(() => document.getElementById(state.jump)?.scrollIntoView({behavior: 'smooth', block: 'start'}));
 }
 
 function transitions(ts) {
@@ -923,7 +933,7 @@ function renderEvidence(root, ts) {
       return { value: id, label: `${prettyBench(t?.benchmark)} · ${t?.task_group || id} (${id.slice(0, 12)})` };
     });
     form.append(E('div', { class: 'panel-body' },
-      label(`Curated snapshot sessions (${snapshots.size} available offline; local server exposes all 10,038)`,
+      label(`离线原始日志（${snapshots.size} 份快照；全量日志需原始数据与本地 API）`,
         makeSelect(snapshotOptions, snapshots.has(initial) ? initial : '', v => update({ session: v, step: null }), 'Select a curated snapshot session'))
     ));
   }
@@ -937,7 +947,8 @@ function renderEvidence(root, ts) {
   loadEvidence(initial, state.step).then(result => {
     if (request !== evidenceRequest || state.view !== 'evidence') return;
     const pill = $('#api-status-pill');
-    if (pill) pill.textContent = result.record.mode === 'local' ? 'LOCAL PARQUET API' : 'STATIC SNAPSHOT MODE';
+    if (pill) pill.textContent = result.record?.mode === 'local' ? 'LOCAL PARQUET API' : '离线演示 · 27 份快照';
+    if (!result.record) { renderMetadataEvidence(host, initial); return; }
     paintEvidence(host, initial, result);
   }).catch(err => {
     if (request !== evidenceRequest || state.view !== 'evidence') return;
@@ -950,6 +961,14 @@ function renderEvidence(root, ts) {
 
 async function loadEvidence(id, step) {
   let record, localError;
+  const fullAPI = new URLSearchParams(location.search).get('mode') === 'local';
+  if (!fullAPI) {
+    if ((data.manifest.snapshot_sessions || []).includes(id)) {
+      record = await fetchJSON(`data/evidence/${encodeURIComponent(id)}.json`);
+      return {record: {...record, mode: 'snapshot'}, exact: null, spanError: null};
+    }
+    return {record: null, exact: null, spanError: null};
+  }
   try {
     record = await fetchJSON(`api/trace?session=${encodeURIComponent(id)}`, { timeout: 8000 });
     if (!record || !Array.isArray(record.spans)) throw Error('Unexpected evidence response');
@@ -1143,13 +1162,15 @@ function renderV2Lab(root, ts) {
   }
 
   const meta = v2.meta || {};
-  root.append(E('section', { class: 'metrics', 'aria-label': 'AgentTrace v2 headline metrics' },
+  root.append(renderResearchHero());
+  root.append(E('section', { class: 'metrics', 'aria-label': 'OrthoTrace v2 headline metrics' },
     metric('v2 零冲突稳定规则', `${fmt(meta.n_stable_rules)} 条`, `3/3 全入选 ${fmt(meta.n_3of3)} 条 · 2/3 入选 ${fmt(meta.n_2of3)} 条 · 0 符号冲突`, 'blue'),
     metric('smolagents AST 恢复率', pct(meta.ast_overall_recovery, 1), `${fmt(meta.ast_recovered_traces)} / ${fmt(meta.ast_total_traces)} 条轨迹（旧版 0.0%）`, 'teal'),
     metric('3-Seed LOHO 跨框架 TH', meta.fe_ridge_loho_th ? Number(meta.fe_ridge_loho_th).toFixed(3) : '—', `FE-Ridge 第一（TH_len ${meta.fe_ridge_loho_th_len ? Number(meta.fe_ridge_loho_th_len).toFixed(3) : '—'}）`, 'teal'),
     metric('半合成强混杂 P@4', '1.000', 'FE-Ridge / FE-XGB 1.000 vs LogReg / XGB 0.000', 'blue')
   ));
 
+  root.append(renderPosterGallery());
   // ---------- Part A: 27 Relaxed FE-Sparse (|S|=30) Stable Rules ----------
   const rules = v2.stable_rules;
   const fMode = state.v2filter || 'all';
@@ -1166,7 +1187,7 @@ function renderV2Lab(root, ts) {
   const nSucc = rules.filter(r => r.sign < 0).length;
   const n3 = rules.filter(r => r.n_seeds === 3).length;
 
-  const ruleSection = E('section', { class: 'section-gap' },
+  const ruleSection = E('section', { class: 'section-gap', id: 'stable-rules' },
     E('div', { class: 'section-intro' },
       E('div', {},
         E('h2', {}, 'Relaxed FE-Sparse (|S|=30) 跨 3 种子稳定规则（27 条）'),
@@ -1214,11 +1235,13 @@ function renderV2Lab(root, ts) {
         E('div', { class: 'pattern-topline' },
           E('span', { class: 'pattern-family' }, `#${r.rank} · ${r.family}`),
           E('div', { class: 'pattern-badges' },
-            badge(`${r.n_seeds}/3`, r.n_seeds === 3 ? 'blue' : 'neutral'),
+            badge(`${r.n_seeds}/3`, r.n_seeds === 3 ? 'blue seed-solid' : 'neutral'),
+            /prim:|code_diff|code_exec_script/.test(r.feature) ? badge('v2 NEW', 'teal') : null,
             badge(isFail ? '失败 +' : '成功 −', isFail ? 'coral' : 'teal')
           )
         ),
         E('div', { class: 'pattern-title' }, r.family === 'prim' ? r.pattern : r.pattern.replace(/ > /g, r.family === 'subsequence' ? ' ⋯ ' : ' → ')),
+        weightBar(r, rules),
         r.gloss ? E('p', {}, r.gloss) : null,
         E('div', { class: 'pattern-meta' },
           E('span', {}, '去偏权重 ', E('b', { class: isFail ? 'bad' : 'good' }, wStr)),
@@ -1267,13 +1290,13 @@ function renderV2Lab(root, ts) {
             return E('div', { class: `effect ${active ? (isFail ? 'failure-enriched' : 'success-enriched') : ''}` },
               E('span', {}, `Seed ${s}`),
               E('strong', {}, active ? `${wv > 0 ? '+' : ''}${Number(wv).toFixed(4)}` : '未入选'),
-              E('small', {}, active ? '去偏 FE-Ridge 权重' : '稀疏惩罚置零')
+              E('small', {}, active ? '稀疏支持集重拟合权重' : '稀疏惩罚置零')
             );
           })
         )
       ),
       E('div', { class: 'detail-section' },
-        E('h3', {}, '联动真实轨迹案例（点击直达原始 OpenTelemetry Span）'),
+        E('h3', {}, '联动真实轨迹案例（日志快照 / 动作摘要）'),
         !scopedExamples.length && allExamples.length ? E('p', { class: 'caption', style: 'margin-top:0' }, '当前顶部 Scope 过滤下无命中样本，已自动展示全语料代表案例：') : null,
         shownExamples.length
           ? E('div', {}, ...shownExamples.map(ex => {
@@ -1297,7 +1320,7 @@ function renderV2Lab(root, ts) {
                     left: ex.success ? ex.session_id : ex.contrast_session,
                     right: ex.success ? ex.contrast_session : ex.session_id,
                   }), 'secondary small') : null,
-                  button('原始 Span →', () => navigate('evidence', { session: ex.session_id, step: firstStep }), 'small')
+                  button(ex.has_snapshot ? '查看日志快照' : '查看轨迹证据', () => navigate('evidence', { session: ex.session_id, step: firstStep, jump: null }), 'small')
                 )
               );
             }))
@@ -1311,9 +1334,10 @@ function renderV2Lab(root, ts) {
 
   // ---------- Part B: smolagents_code AST Before / After Comparison ----------
   const samples = v2.ast_samples || [];
+  root.append(notice('数据范围：全量 10,038 条可查轨迹摘要；27 份离线日志快照；5 个真实 AST 对照样本。完整原始日志需在配有原始数据的本地 API 模式下读取。'));
   if (samples.length) {
     const selSample = samples.find(s => s.session_id === state.v2sample) || samples[0];
-    const astSection = E('section', { class: 'section-gap' },
+    const astSection = E('section', { class: 'section-gap', id: 'ast-alignment' },
       E('div', { class: 'section-intro' },
         E('div', {},
           E('h2', {}, 'smolagents_code 跨框架 AST 解包前后对照（5 个真实样本）'),
@@ -1340,7 +1364,7 @@ function renderV2Lab(root, ts) {
         ),
         E('div', { class: 'actions-row' },
           E('span', { class: `outcome ${selSample.success ? 'success' : 'failure'}` }, selSample.success ? 'Success' : 'Failure'),
-          button('在 Source Evidence 查看原始 Span →', () => navigate('evidence', { session: selSample.session_id, step: selSample.steps?.[0]?.step || 1 }), 'small')
+          button('查看此样本的轨迹证据', () => navigate('evidence', { session: selSample.session_id, step: selSample.steps?.[0]?.step || 1 }), 'small')
         )
       ),
       E('div', { class: 'panel-body' },
@@ -1366,17 +1390,19 @@ function renderV2Lab(root, ts) {
                 badge(`v1: ${st.v1_action}`, 'coral'),
                 badge(`解析器: ${st.parse_mode}`, 'blue')
               ),
-              button(`跳转 Step ${st.step} 原始 Span →`, () => navigate('evidence', { session: selSample.session_id, step: st.step }), 'secondary small')
+              button(`查看 Step ${st.step} 证据`, () => navigate('evidence', { session: selSample.session_id, step: st.step }), 'secondary small')
             ),
             E('div', { class: 'v2-ast-grid' },
               E('div', { class: 'v2-code-pane' },
                 E('div', { class: 'v2-pane-label' }, '原始 Python 代码块（Raw smolagents_code Output）'),
-                E('pre', { class: 'code-block' }, st.raw_code || '(empty)')
+                highlightPython(st.raw_code || '(empty)', st.v2_calls)
               ),
               E('div', { class: 'v2-ast-pane' },
-                E('div', { class: 'v2-pane-label' }, `AST 抽取标准动作序列（共 ${st.v2_calls.length} 次调用）`),
+                E('div', { class: 'v2-pane-label' }, `AST PARSE → 标准动作（${st.v2_calls.length} 次调用）`),
                 E('div', { class: 'v2-call-list' }, ...st.v2_calls.map((c, idx) =>
-                  E('div', { class: 'v2-call-row' },
+                  E('div', { class: 'v2-call-row', tabindex: '0', 'data-func': c.func,
+                    onmouseenter: e => markCall(e.currentTarget, c.func, true), onmouseleave: e => markCall(e.currentTarget, c.func, false),
+                    onfocus: e => markCall(e.currentTarget, c.func, true), onblur: e => markCall(e.currentTarget, c.func, false) },
                     E('span', { class: 'event-index' }, String(idx + 1).padStart(2, '0')),
                     E('div', { class: 'v2-call-main' },
                       E('code', {}, `${c.func}(${c.args_preview || ''})`),
@@ -1397,6 +1423,116 @@ function renderV2Lab(root, ts) {
   }
 }
 
+
+Object.assign(titles, {
+  v2: ['ORTHOTRACE · RESEARCH EXPLORER', '看清 Agent 行为，\n让失败有迹可循。', '从不透明的代码块，到跨框架统一的行为表示；从上下文混杂，到稳定、可解释的行为规则。基于真实轨迹的交互式研究演示。', '研究总览'],
+  traces: ['TRACE EXPLORER · AUDITED CORPUS', '每一条轨迹，\n都能找到来路。', '搜索全部 10,038 条真实轨迹，按基准、模型、框架和结果筛选；查看完整动作摘要与精确来源。离线日志快照单独标记。', '全量轨迹'],
+  map: ['BEHAVIOR MAP · GLOBAL TRANSITIONS', '从单步动作，\n看见行为路径。', '探索审计后轨迹的动作转移图。点击边或发现，继续查看上下文模式与轨迹证据。', '行为图谱'],
+  patterns: ['CONTEXT PATTERNS · LEGACY V1', '相同行为，\n在不同上下文中意义不同。', '历史 v1 模式库：比较 303 条模式的总体关联与双轴调整估计。最终 v2 的 27 条稳定规则见研究总览。范围筛选不重新拟合已发表的估计。', '上下文模式 · v1'],
+  compare: ['COMPARE RUNS · MATCHED CONTEXT', '同一个任务，\n为什么结局不同？', '固定原始任务及模型或执行框架，对照真实成功与失败轨迹，追踪行为差异。', '成败对照'],
+  evidence: ['SOURCE EVIDENCE · VERIFIABLE RECORDS', '从研究结论，\n回到原始证据。', '查看 OpenTelemetry Span、工具参数与反馈，以及精确的 Parquet 来源定位。离线提供 27 份经过脱敏和截断的日志快照。', '证据溯源'],
+});
+
+function cleanScope() { return {benchmark: null, model: null, harness: null, outcome: null, jump: null}; }
+function tourStep(which) {
+  const reset = {...cleanScope(), v2q: null, v2filter: null};
+  if (which === 'ast') navigate('v2', {...reset, v2sample: data.v2?.ast_samples.find(s => s.benchmark === 'swebench')?.session_id, jump: 'ast-alignment'});
+  if (which === 'rules') navigate('v2', {...reset, v2rule: 'subsequence:code_test > code_test > code_diff', jump: 'stable-rules'});
+  if (which === 'compare') navigate('compare', {...reset, ...CURATED_PAIRS[1].params});
+  if (which === 'evidence') navigate('evidence', {...reset, session: '85f3f982da8d_f29ceb6e', step: '4'});
+}
+function renderTour() {
+  const host = $('#demo-tour');
+  if (!host) return;
+  host.replaceChildren(E('span', {class: 'tour-label'}, E('b', {}, '两分钟导览'), E('small', {}, 'GUIDED DEMO')),
+    ...[['ast','AST 救活盲区'],['rules','27 条稳定规则'],['compare','同任务成败对照'],['evidence','溯源原始日志']].map(([id,text],i) =>
+      button(text, () => tourStep(id), 'tour-button', {'aria-label': `演示步骤 ${i+1}：${text}`})));
+}
+function renderResearchHero() {
+  return E('section', {class: 'research-hero'},
+    E('div', {}, E('div', {class: 'tiny-label'}, 'AUDIT · ALIGN · DECONFOUND'),
+      E('h2', {}, '让工具调用被看见，', E('br'), '让稳定规律浮出水面。'),
+      E('p', {}, '10,038 条审计轨迹 / 6 大基准 / 5 个模型 / 5 个框架'),
+      E('div', {class: 'actions-row'}, button('开始 AST 演示', () => tourStep('ast'), 'hero-primary'), button('探索全部轨迹', () => navigate('traces', cleanScope()), 'hero-secondary'))),
+    E('div', {class: 'hero-diagram', 'aria-label': '从原始代码到动作对齐，再到去混杂规则'},
+      E('div', {class: 'diagram-node opaque'}, E('small', {}, 'RAW CODE'), E('code', {}, 'code_text'), E('span', {}, '框架盲区')),
+      E('span', {class: 'diagram-connector'}, 'AST'),
+      E('div', {class: 'diagram-node aligned'}, E('small', {}, 'ALIGNED ACTIONS'), E('code', {}, 'inspect · test · diff'), E('span', {}, '95.9% 工具恢复')),
+      E('span', {class: 'diagram-connector'}, 'FE'),
+      E('div', {class: 'diagram-node resolved'}, E('small', {}, 'STABLE RULES'), E('strong', {}, '27'), E('span', {}, '跨种子 · 零符号冲突'))));
+}
+const POSTERS = [
+  ['poster_fig1_audit_alignment.png','审计与跨框架对齐','SWE-bench 标签审计、AST 工具恢复与代码语义拆分'],
+  ['poster_fig2_deconfounding_ood.png','去混杂与冷迁移','强联合混杂压力测试与 LOHO 跨框架迁移'],
+  ['poster_fig3_ablation_baselines.png','主实验与消融','3 个任务隔离种子的主表与阶梯消融'],
+  ['poster_fig4_stable_rules.png','稳定行为规则','失败风险与成功关联规则的权重对照'],
+];
+function renderPosterGallery() {
+  const details = E('details', {class: 'poster-gallery section-gap'},
+    E('summary', {}, E('span', {}, '研究结果图集'), E('small', {}, '4 张高清 Poster · 展开查看 · 点击放大')),
+    E('div', {class: 'poster-grid'}, ...POSTERS.map(([file,title,caption]) => E('button', {type: 'button', class: 'poster-card', onclick: () => openLightbox({path: `assets/figures/${file}`, title, caption})},
+      E('img', {src: `assets/figures/${file}`, alt: title, loading: 'lazy'}), E('strong', {}, title), E('span', {}, caption)))));
+  return details;
+}
+function weightBar(rule, rules) {
+  const max = Math.max(...rules.map(r => Math.abs(r.mean_weight_selected)), .001);
+  const width = Math.abs(rule.mean_weight_selected)/max*50;
+  return E('div', {class: 'rule-weight', 'aria-label': `去偏权重 ${rule.mean_weight_selected}`},
+    E('span', {class: `weight-fill ${rule.sign > 0 ? 'risk' : 'protect'}`, style: `width:${width}%;${rule.sign > 0 ? 'left:50%' : 'right:50%'}`}),
+    E('i', {class: 'weight-zero', 'aria-hidden': 'true'}));
+}
+function highlightPython(code, calls) {
+  const functions = new Set(calls.map(c => c.func));
+  const pre = E('pre', {class: 'code-block python-code', tabindex: '0', 'aria-label': '原始 Python 代码，工具函数高亮'});
+  const re = /#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b[A-Za-z_]\w*\b|\b\d+(?:\.\d+)?\b/g;
+  let last = 0;
+  for (const m of code.matchAll(re)) {
+    pre.append(code.slice(last,m.index));
+    const word = m[0];
+    const fn = functions.has(word);
+    const cls = word.startsWith('#') ? 'syntax-comment' : /^["']/.test(word) ? 'syntax-string' : fn ? 'syntax-function' : /^(import|from|as|def|return|if|else|elif|for|in|while|try|except|with|True|False|None|print|class|raise|and|or|not|pass)$/.test(word) ? 'syntax-keyword' : /^\d/.test(word) ? 'syntax-number' : '';
+    pre.append(cls ? E('span', {class: cls, ...(fn ? {'data-func': word} : {})},word) : word);
+    last = m.index + word.length;
+  }
+  pre.append(code.slice(last));
+  return pre;
+}
+function markCall(row, func, active) {
+  const parent = row.closest('.v2-ast-grid');
+  if (!parent) return;
+  for (const el of parent.querySelectorAll('[data-func]')) if (el.dataset.func === func) el.classList.toggle('call-highlight', active);
+}
+function renderMetadataEvidence(host, id) {
+  host.replaceChildren();
+  const t = data.traces.find(x => x.session_id === id);
+  if (!t) { host.append(empty('未找到该轨迹', '请从全量轨迹浏览器选择有效的 Session ID。')); return; }
+  host.append(notice('此轨迹可查看动作摘要与精确来源，尚未打包完整离线日志。完整 Span 需原始 Parquet 数据与本地 API（?mode=local）。'), sourcePanel(t, null));
+  const sample = data.v2?.ast_samples.find(s => s.session_id === id);
+  if (sample) host.append(panel('已收录 AST 代码证据', '可直接查看打包的真实 Python 代码与标准动作映射。', E('div', {class:'panel-body'}, button('查看 AST 对照', () => navigate('v2', {v2sample:id, jump:'ast-alignment'})))));
+  host.append(panel('轨迹动作摘要', '来自 traces.json；不是完整原始日志。', E('div', {class: 'panel-body token-chain'}, ...(t.actions || []).map(a => E('span', {class: 'token', style:`border-left:3px solid ${colorFor(a)}`}, a)))));
+}
+function renderTraces(root, ts) {
+  const snapshotIds = new Set(data.manifest.snapshot_sessions || []);
+  const q = (state.traceq || '').trim().toLowerCase();
+  const matches = ts.filter(t => (!state.offline || snapshotIds.has(t.session_id)) && (!q || [t.session_id,t.task_group,t.benchmark,t.model,t.harness,...(t.actions||[])].join(' ').toLowerCase().includes(q)));
+  const size = 25, pages = Math.max(1,Math.ceil(matches.length/size));
+  const page = Math.min(pages,Math.max(1,parseInt(state.tracepage,10)||1));
+  const search = E('input', {id:'trace-search',type:'search',value:state.traceq||'',placeholder:'搜索任务、Session、模型或动作…','aria-label':'搜索全量轨迹'});
+  search.addEventListener('input', e => { const pos=e.target.selectionStart; update({traceq:e.target.value,tracepage:null},{replace:true}); const next=$('#trace-search'); next?.focus(); next?.setSelectionRange(pos,pos); });
+  root.append(E('section', {class:'panel corpus-panel'}, E('div',{class:'panel-head'},E('div',{},E('h2',{},'全量审计轨迹'),E('p',{},`${fmt(matches.length)} 条匹配 · 每页 ${size} 条 · 27 份离线日志快照`)),badge('REAL DATA ONLY','teal')),
+    E('div',{class:'panel-body corpus-toolbar'},search,button(state.offline ? '显示全部轨迹' : '只看离线日志',()=>update({offline:state.offline?null:'1',tracepage:null}),'secondary small',{'aria-pressed':!!state.offline})),
+    matches.length ? E('div',{class:'table-scroll'},E('table',{},E('thead',{},E('tr',{},...['任务 / Session','模型 / 框架','结果','动作数','可用证据'].map(x=>E('th',{scope:'col'},x)))),
+      E('tbody',{},...matches.slice((page-1)*size,page*size).map(t=>E('tr',{},
+        E('td',{},E('button',{type:'button',class:'table-link',onclick:()=>update({trace:t.session_id})},t.task_group),E('div',{class:'small-mono'},t.session_id)),
+        E('td',{},prettyModel(t.model),E('div',{class:'meta'},t.harness)),E('td',{},statusBadge(t)),E('td',{},fmt(t.actions?.length)),
+        E('td',{},button(snapshotIds.has(t.session_id)?'原始日志快照':'动作摘要',()=>navigate('evidence',{session:t.session_id,step:null,jump:null}),'secondary small'))))))) : empty('没有匹配的轨迹','清空搜索或放宽顶部筛选范围。'),
+    E('div',{class:'pagination'},button('上一页',()=>update({tracepage:page-1}),'secondary small',{disabled:page===1}),E('span',{'aria-live':'polite'},`${page} / ${pages}`),button('下一页',()=>update({tracepage:page+1}),'secondary small',{disabled:page===pages}))));
+  const selected = matches.find(t=>t.session_id===state.trace);
+  if (selected) root.append(panel(selected.task_group,`${selected.session_id} · ${prettyModel(selected.model)} · ${selected.harness}`,E('div',{class:'panel-body'},
+    E('div',{class:'actions-row'},statusBadge(selected),button('查看证据',()=>navigate('evidence',{session:selected.session_id,step:null,jump:null}),'small'),button('导出轨迹摘要',()=>downloadJSON(selected,`orthotrace-${selected.session_id}.json`),'secondary small')),
+    E('div',{class:'token-chain spaced'},...(selected.actions||[]).map((a,i)=>E('span',{class:'token',title:`动作 ${i+1}`,style:`border-left:3px solid ${colorFor(a)}`},a))))));
+}
+
 async function boot() {
   readState();
   window.addEventListener('hashchange', () => { readState(); render(); });
@@ -1410,7 +1546,7 @@ async function boot() {
       if (i === 2) data.patterns = Array.isArray(r.value) ? r.value : [];
       if (i === 3) data.manifest = r.value || {};
       if (i === 4) data.v2 = r.value || null;
-    } else if (i < 4) {
+    } else {
       data.errors.push({ file, error: r.reason.message });
     }
   });
