@@ -5,40 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23162b3a%27/%3E%3Cpath d=%27M9 23V15M16 23V8M23 23V12%27 stroke=%27%238cd7cb%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <meta name="theme-color" content="#162b3a">
-  <meta name="description" content="Explore observable agent behavior, context-aware patterns, comparable trajectories, and verifiable OpenTelemetry source evidence.">
-  <title>OrthoTrace · Visual Analytics Explorer</title>
+  <meta name="description" content="OrthoTrace: Interactive X-Ray & Deconfounded Behavioral Diagnosis Studio for LLM Agents.">
+  <title>OrthoTrace · Agent 行为诊断交互演示</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to explorer</a>
+<a class="skip-link" href="#main">跳至主内容</a>
 <div class="app-shell">
   <aside class="sidebar" aria-label="Explorer navigation">
     <a class="brand" href="#view=v2" aria-label="OrthoTrace home">
       <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>OrthoTrace<small>DECONFOUNDED ANALYTICS</small></span>
+      <span>OrthoTrace<small>AGENT X-RAY STUDIO</small></span>
     </a>
-    <div class="sidebar-label">ANALYTICAL WORKSPACE</div>
+    <div class="sidebar-label">核心体验 · LIVE DEMO</div>
     <nav id="navigation">
-      <a href="#view=v2" data-view="v2"><span class="nav-icon" aria-hidden="true">✦</span><span>研究总览<small>Overview & stable rules</small></span></a>
-      <a href="#view=traces" data-view="traces"><span class="nav-icon" aria-hidden="true">▤</span><span>全量轨迹<small>Trace explorer</small></span></a>
-      <a href="#view=map" data-view="map"><span class="nav-icon" aria-hidden="true">◈</span><span>行为图谱<small>Behavior map</small></span></a>
-      <a href="#view=patterns" data-view="patterns"><span class="nav-icon" aria-hidden="true">▦</span><span>上下文模式<small>Context patterns · v1</small></span></a>
-      <a href="#view=compare" data-view="compare"><span class="nav-icon" aria-hidden="true">◫</span><span>成败对照<small>Compare runs</small></span></a>
-      <a href="#view=evidence" data-view="evidence"><span class="nav-icon" aria-hidden="true">⌕</span><span>证据溯源<small>Source evidence</small></span></a>
+      <a href="#view=v2" data-view="v2"><span class="nav-icon" aria-hidden="true">✦</span><span>互动体验馆<small>体检仪 · X光透视 · 红黑榜</small></span></a>
+      <a href="#view=compare" data-view="compare"><span class="nav-icon" aria-hidden="true">◫</span><span>同题成败对照<small>为什么同任务结局不同？</small></span></a>
+      <div class="sidebar-divider" aria-hidden="true">深度数据 · DEEP DIVE</div>
+      <a href="#view=traces" data-view="traces"><span class="nav-icon" aria-hidden="true">▤</span><span>全量轨迹库<small>10,038 条真实轨迹</small></span></a>
+      <a href="#view=map" data-view="map"><span class="nav-icon" aria-hidden="true">◈</span><span>行为转移图谱<small>全局动作流向</small></span></a>
+      <a href="#view=evidence" data-view="evidence"><span class="nav-icon" aria-hidden="true">⌕</span><span>原始日志溯源<small>OpenTelemetry Spans</small></span></a>
+      <a href="#view=patterns" data-view="patterns"><span class="nav-icon" aria-hidden="true">▦</span><span>历史模式 v1<small>Legacy 303 patterns</small></span></a>
     </nav>
     <div class="sidebar-corpus">
-      <div class="sidebar-label">VERIFIED CORPUS</div>
+      <div class="sidebar-label">核心战果 · REAL DATA</div>
       <div class="corpus-stats">
-        <div><strong>10,038</strong><span>Real traces</span></div>
-        <div><strong>95.9%</strong><span>AST 工具恢复</span></div>
-        <div><strong>27</strong><span>稳定行为规则</span></div>
-        <div><strong>1.000</strong><span>强混杂 P@4</span></div>
+        <div><strong>10,038</strong><span>真实审计轨迹</span></div>
+        <div><strong>95.9%</strong><span>AST 黑盒解包</span></div>
+        <div><strong>27 条</strong><span>零冲突规律</span></div>
+        <div><strong>1.000</strong><span>抗混杂精准率</span></div>
       </div>
     </div>
     <div class="sidebar-bottom">
-      <span><i class="status-dot" aria-hidden="true"></i>真实数据 · 离线可演示</span>
-      <p>10,038 条轨迹摘要 · 27 份日志快照<br>行为关联不等同于因果效应。</p>
+      <span><i class="status-dot" aria-hidden="true"></i>100% 真实数据 · 离线可演</span>
+      <p>SJTU AI3602 · 无外部依赖<br>每条结论均可一键溯源原始日志</p>
       <span id="revision" class="revision">Loading dataset…</span>
     </div>
   </aside>
@@ -47,46 +48,47 @@
       <div class="topbar-left">
         <span class="breadcrumb">ORTHOTRACE</span>
         <span class="breadcrumb-separator">/</span>
-        <span id="view-breadcrumb">Behavior Map</span>
+        <span id="view-breadcrumb">互动体验馆</span>
       </div>
       <div class="topbar-right">
         <span id="api-status-pill" class="mode-pill">REAL DATA ONLY</span>
-        <a class="source-link" href="#view=evidence">查看原始证据</a>
+        <a class="source-link" href="#view=v2&jump=flight-recorder">实时体检仪</a>
+        <a class="source-link" href="#view=evidence">原始日志</a>
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <div id="load-status" role="status" class="loading-state"><span class="spinner" aria-hidden="true"></span>正在载入真实轨迹、稳定规则与离线证据…</div>
+      <div id="load-status" role="status" class="loading-state"><span class="spinner" aria-hidden="true"></span>正在载入 10,038 条真实 Agent 轨迹与 27 条去混杂规则…</div>
       <div id="app-content" hidden>
-        <div id="demo-tour" class="demo-tour" aria-label="两分钟答辩演示"></div>
-        <section class="page-heading">
+        <div id="demo-tour" class="demo-tour" aria-label="快速体验导航"></div>
+        <section class="page-heading" id="page-heading">
           <div>
-            <div class="eyebrow" id="page-eyebrow">01 · GLOBAL BEHAVIORAL OVERVIEW</div>
-            <h1 id="page-title">From agent actions<br>to observable behavior.</h1>
-            <p id="page-description">Explore how agents move through their work, audit context-adjusted associations, and verify every pattern down to raw OpenTelemetry spans.</p>
+            <div class="eyebrow" id="page-eyebrow">ORTHOTRACE · LIVE DEMO</div>
+            <h1 id="page-title">给 AI Agent 拍一张 X 光片。</h1>
+            <p id="page-description">从不透明的代码块到清晰的动作序列，实时诊断 Agent 的好习惯与翻车信号。</p>
           </div>
           <div class="heading-note">
-            <span class="tiny-label">ANALYTICAL WORKFLOW</span>
-            <strong>AST → Rules → Compare → Span</strong>
+            <span class="tiny-label">3 步看懂 ORTHOTRACE</span>
+            <strong>体检回放 → X光透视 → 红黑榜</strong>
             <span>10,038 条真实轨迹 · 27 条稳定规则</span>
           </div>
         </section>
-        <section class="filter-panel" aria-label="Dataset scope">
+        <section class="filter-panel" id="filter-panel" aria-label="Dataset scope">
           <div class="filter-heading">
-            <span class="tiny-label">探索范围 · DATASET SCOPE</span>
+            <span class="tiny-label">数据筛选 · DATASET SCOPE</span>
             <span id="scope-count" class="scope-count" aria-live="polite"></span>
           </div>
           <div class="filters">
-            <label>基准 Benchmark<select id="filter-benchmark"><option value="">All benchmarks (6)</option></select></label>
-            <label>审计后模型 Model<select id="filter-model"><option value="">All models (5)</option></select></label>
-            <label>执行框架 Harness<select id="filter-harness"><option value="">All harnesses (5)</option></select></label>
-            <label>结果 Outcome<select id="filter-outcome"><option value="">All outcomes</option><option value="success">Success (score = 1)</option><option value="failure">Failure (score &lt; 1)</option></select></label>
+            <label>基准 Benchmark<select id="filter-benchmark"><option value="">全部基准 (6)</option></select></label>
+            <label>模型 Model<select id="filter-model"><option value="">全部模型 (5)</option></select></label>
+            <label>执行框架 Harness<select id="filter-harness"><option value="">全部框架 (5)</option></select></label>
+            <label>结果 Outcome<select id="filter-outcome"><option value="">全部结果</option><option value="success">成功 (score = 1)</option><option value="failure">失败 (score &lt; 1)</option></select></label>
             <button id="reset-filters" type="button" class="text-button">重置筛选</button>
           </div>
         </section>
         <div id="view-content"></div>
         <footer class="page-footer">
-          <span>OrthoTrace · SJTU AI3602 Data Mining Research Explorer</span>
-          <span>Zero external dependencies · Auditable provenance · Real trajectories only</span>
+          <span>OrthoTrace · SJTU AI3602 Data Mining Interactive Showcase</span>
+          <span>100% Real Trajectories · Zero External Dependencies · Auditable Provenance</span>
         </footer>
       </div>
     </main>
@@ -96,11 +98,11 @@
   <div class="lightbox-card">
     <div class="lightbox-head">
       <div><h3 id="lightbox-title"></h3><p id="lightbox-caption"></p></div>
-      <button id="lightbox-close" type="button" class="button secondary small" aria-label="Close figure preview">Close ✕</button>
+      <button id="lightbox-close" type="button" class="button secondary small" aria-label="Close figure preview">关闭 ✕</button>
     </div>
     <div class="lightbox-body"><img id="lightbox-img" alt=""></div>
   </div>
 </div>
-<noscript><div class="noscript">JavaScript is required to load the local research data and interactive views.</div></noscript>
+<noscript><div class="noscript">需要启用 JavaScript 以加载本地真实研究数据与交互式演示。</div></noscript>
 </body>
 </html>

@@ -88,6 +88,156 @@ function colorFor(action) {
 const data = { overview: {}, traces: [], patterns: [], manifest: {}, v2: null, errors: [] };
 const allowedViews = ['map', 'patterns', 'compare', 'evidence', 'v2', 'traces'];
 let state = {}, evidenceRequest = 0;
+let playbackTimer = null;
+function stopPlayback() {
+  if (playbackTimer) {
+    clearTimeout(playbackTimer);
+    playbackTimer = null;
+  }
+}
+
+const ACTION_ZH = {
+  search: '搜索',
+  read: '精读',
+  retrieve: '检索',
+  modify: '修改状态',
+  code: '写代码',
+  code_inspect: '读代码',
+  code_edit: '改代码',
+  code_test: '跑测试',
+  code_diff: '查Diff',
+  code_exec_script: '跑脚本',
+  code_other: '代码操作',
+  code_text: '黑盒代码',
+  api_error: 'API报错',
+  missing_output: '无返回',
+  communicate: '沟通确认',
+  other_tool: '业务工具',
+  text: '文本思考',
+  finish: '提交结束',
+  plan: '规划',
+  auth: '鉴权',
+  access: '访问',
+  prim: '推进原语',
+};
+const actionZh = a => ACTION_ZH[String(a || '')] || String(a || '');
+
+const FLIGHT_PRESETS = [
+  {
+    id: '33b8f9e350cf_71151f69',
+    badge: '盲搜翻车',
+    tag: 'BrowseComp+ #524 · DeepSeek-V3.2 · 14 步',
+    blurb: '连续检索却不精读，风险分一路攀升',
+    tone: 'coral',
+  },
+  {
+    id: '8eafd208fd5d_f1f39a4f',
+    badge: '同题逆袭',
+    tag: 'BrowseComp+ #524 · 同题同模型 · 15 步',
+    blurb: '检索后及时精读核验，风险分稳步转绿',
+    tone: 'teal',
+  },
+  {
+    id: '33b8f9e350cf_f190ce27',
+    badge: '连环报错',
+    tag: 'BrowseComp+ #714 · DeepSeek-V3.2 · 11 步',
+    blurb: '盲搜叠加连续 3 步 API 报错，高危预警',
+    tone: 'coral',
+  },
+  {
+    id: '76ffe9f5cfd9_623a90dc',
+    badge: '模范生闭环',
+    tag: 'Tau2 Retail · GPT-5.2 · AST 解包 13 步',
+    blurb: '检索→精读→沟通→修改完整闭环，满分安全',
+    tone: 'teal',
+  },
+];
+
+function matchRuleOnPrefix(seq, rule) {
+  const toks = rule.tokens || [];
+  const fam = rule.family;
+  if (fam === 'prim' || !toks.length) return false;
+  if (fam === 'unigram') return seq.includes(toks[0]);
+  if (fam === 'ngram') {
+    const k = toks.length;
+    for (let i = 0; i <= seq.length - k; i++) {
+      let ok = true;
+      for (let j = 0; j < k; j++) {
+        if (seq[i + j] !== toks[j]) { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+  if (fam === 'subsequence') {
+    let j = 0;
+    for (let i = 0; i < seq.length; i++) {
+      if (seq[i] === toks[j]) {
+        j++;
+        if (j === toks.length) return true;
+      }
+    }
+    return false;
+  }
+  return false;
+}
+
+function evaluateTraceTrajectory(seq, rules) {
+  const timeline = [];
+  const firstHitStep = new Map();
+  for (let k = 1; k <= seq.length; k++) {
+    const prefix = seq.slice(0, k);
+    const hits = [];
+    let score = 0;
+    for (const r of rules) {
+      if (matchRuleOnPrefix(prefix, r)) {
+        hits.push(r);
+        score += Number(r.mean_weight_selected || 0);
+        if (!firstHitStep.has(r.feature)) firstHitStep.set(r.feature, k);
+      }
+    }
+    timeline.push({ step: k, action: seq[k - 1], score, hits });
+  }
+  return { timeline, firstHitStep };
+}
+
+function resolveFlightTrace(sessionId) {
+  const astSample = (data.v2?.ast_samples || []).find(s => s.session_id === sessionId);
+  const rawTrace = data.traces.find(t => t.session_id === sessionId);
+  if (astSample && Array.isArray(astSample.v2_sequence) && astSample.v2_sequence.length) {
+    return {
+      session_id: astSample.session_id,
+      benchmark: astSample.benchmark,
+      task_group: astSample.task_group,
+      model: astSample.model,
+      harness: astSample.harness,
+      success: !!astSample.success,
+      score: astSample.score,
+      actions: astSample.v2_sequence,
+      isAstUnpacked: true,
+      v1Length: (astSample.v1_sequence || []).length,
+    };
+  }
+  if (rawTrace) {
+    return {
+      session_id: rawTrace.session_id,
+      benchmark: rawTrace.benchmark,
+      task_group: rawTrace.task_group,
+      model: rawTrace.model,
+      harness: rawTrace.harness,
+      success: outcome(rawTrace) === 'success',
+      score: rawTrace.score,
+      actions: Array.isArray(rawTrace.actions) ? rawTrace.actions : [],
+      isAstUnpacked: false,
+      v1Length: 0,
+    };
+  }
+  return null;
+}
+
+function loadInFlightRecorder(sessionId) {
+  navigate('v2', { fr: sessionId, jump: 'flight-recorder' });
+}
 
 const titles = {
   map: [
@@ -264,6 +414,7 @@ function setupFilters() {
 
 function render() {
   if (!data.traces.length && data.errors.some(x => x.file === 'traces.json')) return;
+  stopPlayback();
   const view = state.view || 'v2';
   const [eyebrow, title, description, short] = titles[view];
   $('#page-eyebrow').textContent = eyebrow;
@@ -278,8 +429,15 @@ function render() {
   }
   for (const k of ['benchmark', 'model', 'harness', 'outcome']) $(`#filter-${k}`).value = state[k] || '';
   const ts = scoped();
-  $('#scope-count').textContent = `${fmt(ts.length)} of ${fmt(data.traces.length)} sessions`;
-  renderTour();
+  $('#scope-count').textContent = `${fmt(ts.length)} / ${fmt(data.traces.length)} 条轨迹`;
+  const isHome = view === 'v2';
+  const headingEl = $('#page-heading');
+  const filterEl = $('#filter-panel');
+  const tourEl = $('#demo-tour');
+  if (headingEl) headingEl.hidden = isHome;
+  if (filterEl) filterEl.hidden = isHome || view === 'evidence';
+  if (tourEl) tourEl.hidden = isHome;
+  if (!isHome) renderTour();
   const content = $('#view-content');
   content.replaceChildren();
   if (data.errors.length) content.append(notice(data.errors.map(x => `${x.file}: ${x.error}`).join(' · '), 'warning'));
@@ -289,7 +447,9 @@ function render() {
   else if (view === 'v2') renderV2Lab(content, ts);
   else if (view === 'traces') renderTraces(content, ts);
   else renderEvidence(content, ts);
-  if (state.jump) requestAnimationFrame(() => document.getElementById(state.jump)?.scrollIntoView({behavior: 'smooth', block: 'start'}));
+  if (state.jump && typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => document.getElementById?.(state.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
 }
 
 function transitions(ts) {
@@ -1154,6 +1314,367 @@ function toolCard(tool, local, id) {
   return card;
 }
 
+function renderRiskChart(timeline, currentStep, onSelectStep) {
+  const n = timeline.length;
+  const w = 520, h = 168, padL = 42, padR = 16, padT = 18, padB = 26;
+  const peak = Math.max(1.05, ...timeline.map(p => Math.abs(p.score) * 1.15));
+  const xFor = i => n <= 1 ? (padL + w - padR) / 2 : padL + (i / (n - 1)) * (w - padL - padR);
+  const yFor = s => {
+    const clamped = Math.max(-peak, Math.min(peak, s));
+    return padT + ((peak - clamped) / (2 * peak)) * (h - padT - padB);
+  };
+  const yZero = yFor(0);
+
+  const svg = S('svg', { viewBox: `0 0 ${w} ${h}`, class: 'fr-svg', role: 'img', 'aria-label': '风险分演变折线图' });
+  // Soft tinted risk (top) and safe (bottom) zones
+  svg.append(
+    S('rect', { x: padL, y: padT, width: w - padL - padR, height: Math.max(0, yZero - padT), fill: 'rgba(184, 58, 45, 0.055)', rx: 4 }),
+    S('rect', { x: padL, y: yZero, width: w - padL - padR, height: Math.max(0, h - padB - yZero), fill: 'rgba(15, 118, 110, 0.055)', rx: 4 }),
+    S('line', { x1: padL, y1: yZero, x2: w - padR, y2: yZero, stroke: '#9db1bf', 'stroke-width': '1', 'stroke-dasharray': '4 4' }),
+    S('text', { x: padL - 7, y: padT + 9, 'text-anchor': 'end', class: 'fr-axis-label risk' }, `+${peak.toFixed(1)}`),
+    S('text', { x: padL - 7, y: yZero + 3, 'text-anchor': 'end', class: 'fr-axis-label' }, '0.0'),
+    S('text', { x: padL - 7, y: h - padB, 'text-anchor': 'end', class: 'fr-axis-label safe' }, `-${peak.toFixed(1)}`),
+    S('text', { x: w - padR - 4, y: padT + 12, 'text-anchor': 'end', class: 'fr-zone-label risk' }, '翻车风险区'),
+    S('text', { x: w - padR - 4, y: h - padB - 6, 'text-anchor': 'end', class: 'fr-zone-label safe' }, '健康推进区')
+  );
+
+  // Full ghost curve for scale reference (very faint)
+  if (n > 1) {
+    const ghostPts = timeline.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.score).toFixed(1)}`).join(' ');
+    svg.append(S('polyline', { points: ghostPts, fill: 'none', stroke: '#d8e3eb', 'stroke-width': '1.5', 'stroke-dasharray': '2 3' }));
+  }
+
+  // Active prefix curve 1..currentStep
+  const activeSlice = timeline.slice(0, currentStep);
+  const curScore = activeSlice[activeSlice.length - 1]?.score || 0;
+  const strokeColor = curScore > 0.12 ? '#b83a2d' : curScore < -0.12 ? '#0f766e' : '#1d5b8c';
+  if (activeSlice.length > 1) {
+    const pts = activeSlice.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.score).toFixed(1)}`).join(' ');
+    svg.append(S('polyline', { points: pts, fill: 'none', stroke: strokeColor, 'stroke-width': '2.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  }
+
+  // Clickable step dots
+  timeline.forEach((p, i) => {
+    const cx = xFor(i), cy = yFor(p.score);
+    const isCurrent = p.step === currentStep;
+    const isPast = p.step <= currentStep;
+    const dotColor = p.score > 0.12 ? '#b83a2d' : p.score < -0.12 ? '#0f766e' : '#1d5b8c';
+    if (isCurrent) {
+      svg.append(S('circle', { cx, cy, r: 9, fill: strokeColor, opacity: '0.16' }));
+    }
+    const dot = S('circle', {
+      cx, cy,
+      r: isCurrent ? 4.8 : isPast ? 3 : 2.5,
+      fill: isPast ? dotColor : '#c7d5df',
+      class: 'fr-dot',
+      tabindex: '0',
+      role: 'button',
+      'aria-label': `Step ${p.step}: ${actionZh(p.action)}, 风险分 ${p.score >= 0 ? '+' : ''}${p.score.toFixed(2)}`,
+    });
+    dot.append(S('title', {}, `Step ${p.step} · ${actionZh(p.action)} (${p.action})\n风险分：${p.score >= 0 ? '+' : ''}${p.score.toFixed(2)}`));
+    dot.addEventListener('click', () => onSelectStep(p.step));
+    dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectStep(p.step); } });
+    svg.append(dot);
+  });
+
+  // X-axis step labels
+  const labelSteps = n <= 6 ? timeline.map((_, i) => i) : [0, Math.floor((n - 1) / 2), n - 1];
+  for (const idx of [...new Set(labelSteps)]) {
+    svg.append(S('text', { x: xFor(idx), y: h - 6, 'text-anchor': 'middle', class: 'fr-axis-label' }, `Step ${idx + 1}`));
+  }
+  return svg;
+}
+
+function renderFlightRecorder(rules) {
+  const defaultId = FLIGHT_PRESETS[0].id;
+  const activeId = state.fr || defaultId;
+  const trace = resolveFlightTrace(activeId) || resolveFlightTrace(defaultId);
+  const section = E('section', { class: 'fr-section', id: 'flight-recorder' },
+    E('div', { class: 'act-header' },
+      E('div', {},
+        E('div', { class: 'act-kicker' }, 'ACT 01 · LIVE FLIGHT RECORDER'),
+        E('h2', {}, 'Agent 实时体检仪'),
+        E('p', {}, '按时间步回放真实 Agent 轨迹，基于 27 条去混杂规律实时计算前缀风险分。先看行为曲线，再揭晓真实结局。')
+      ),
+      E('span', { class: 'soft-pill teal' }, '实时前缀诊断 · 真实轨迹')
+    )
+  );
+
+  if (!trace || !trace.actions.length) {
+    section.append(empty('暂无可回放轨迹', '请确认 traces.json 已正确加载。'));
+    return section;
+  }
+
+  const isPreset = FLIGHT_PRESETS.some(p => p.id === trace.session_id);
+  const presetStrip = E('div', { class: 'fr-presets', role: 'group', 'aria-label': '精选诊断案例' },
+    ...FLIGHT_PRESETS.map(p => E('button', {
+      type: 'button',
+      class: `fr-preset ${p.tone}${trace.session_id === p.id ? ' active' : ''}`,
+      'aria-pressed': trace.session_id === p.id,
+      onclick: () => update({ fr: p.id, jump: null }),
+    },
+      E('div', { class: 'fr-preset-top' },
+        E('span', { class: `status-indicator ${p.tone}` }),
+        E('strong', {}, p.badge)
+      ),
+      E('span', { class: 'fr-preset-meta' }, p.tag),
+      E('small', {}, p.blurb)
+    ))
+  );
+  section.append(presetStrip);
+
+  if (!isPreset) {
+    section.append(E('div', { class: 'fr-custom-bar' },
+      E('span', {}, `当前已载入自定义轨迹：${prettyBench(trace.benchmark)} · ${trace.task_group} · ${prettyModel(trace.model)}（${trace.actions.length} 步）`),
+      button('返回精选案例', () => update({ fr: defaultId, jump: null }), 'secondary small')
+    ));
+  }
+
+  const { timeline, firstHitStep } = evaluateTraceTrajectory(trace.actions, rules);
+  const totalSteps = timeline.length;
+  let currentStep = totalSteps;
+  let revealed = false;
+  let playing = false;
+
+  const stage = E('div', { class: 'fr-stage' });
+  const metaBar = E('div', { class: 'fr-meta-bar' },
+    E('div', { class: 'fr-meta-left' },
+      E('strong', {}, `${prettyBench(trace.benchmark)} · ${trace.task_group}`),
+      E('span', {}, `${prettyModel(trace.model)} · ${trace.harness} · 共 ${totalSteps} 步`),
+      trace.isAstUnpacked ? E('span', { class: 'soft-pill teal' }, `AST 已解包（旧版仅见 ${trace.v1Length} 个黑盒）`) : null
+    ),
+    E('div', { class: 'fr-meta-right' },
+      button('原始日志证据 →', () => navigate('evidence', { session: trace.session_id, step: null, jump: null }), 'text-link-btn')
+    )
+  );
+
+  const playBtn = E('button', { type: 'button', class: 'button fr-play-btn' }, '▶ 自动回放');
+  const resetBtn = E('button', { type: 'button', class: 'button secondary small' }, '从第 1 步开始');
+  const slider = E('input', { type: 'range', min: '1', max: String(totalSteps), value: String(currentStep), class: 'fr-slider', 'aria-label': '当前回放步数' });
+  const stepReadout = E('span', { class: 'fr-step-readout' }, `Step ${currentStep} / ${totalSteps}`);
+  const guessSlot = E('div', { class: 'fr-guess-slot' });
+
+  const controls = E('div', { class: 'fr-controls' },
+    E('div', { class: 'fr-controls-left' }, playBtn, resetBtn),
+    E('div', { class: 'fr-slider-wrap' }, slider, stepReadout),
+    guessSlot
+  );
+
+  const dashGrid = E('div', { class: 'fr-dash-grid' });
+  const leftPane = E('div', { class: 'fr-pane' });
+  const rightPane = E('div', { class: 'fr-pane' });
+  dashGrid.append(leftPane, rightPane);
+  const timelineWrap = E('div', { class: 'fr-timeline-wrap' });
+
+  function paintFrame() {
+    const snap = timeline[currentStep - 1] || timeline[0];
+    const score = snap.score;
+    const isRisk = score > 0.12;
+    const isSafe = score < -0.12;
+    const verdictCls = isRisk ? 'risk' : isSafe ? 'safe' : 'neutral';
+    const verdictTitle = isRisk ? '翻车高危 · 风险信号占优' : isSafe ? '健康推进 · 好习惯信号占优' : '信号观察中 · 尚无明显偏向';
+
+    playBtn.textContent = playing ? '⏸ 暂停回放' : currentStep >= totalSteps ? '▶ 重新回放' : '▶ 继续回放';
+    slider.value = String(currentStep);
+    stepReadout.textContent = `Step ${currentStep} / ${totalSteps}`;
+
+    // Blind guess slot
+    if (!revealed) {
+      guessSlot.replaceChildren(
+        E('span', { class: 'fr-mystery-hint' }, '真实结局已隐藏 · 猜猜它最后成功了吗？'),
+        E('button', {
+          type: 'button',
+          class: 'button fr-reveal-btn',
+          onclick: () => { revealed = true; paintFrame(); },
+        }, '揭晓真实结局')
+      );
+    } else {
+      const finalScore = timeline[totalSteps - 1].score;
+      const predictedFail = finalScore > 0;
+      const agreed = (predictedFail && !trace.success) || (!predictedFail && trace.success);
+      guessSlot.replaceChildren(
+        E('span', { class: `fr-verdict-pill ${trace.success ? 'safe' : 'risk'}` },
+          `真实结局：${trace.success ? 'Success（成功）' : 'Failure（失败）'}`
+        ),
+        E('span', { class: 'fr-agree-note' }, agreed ? '与体检仪判断一致' : '边界样本（可查看原始日志）'),
+        E('button', {
+          type: 'button',
+          class: 'text-link-btn',
+          onclick: () => { revealed = false; paintFrame(); },
+        }, '重新隐藏')
+      );
+    }
+
+    // Left pane: Risk gauge + SVG line chart
+    const gaugeMax = 1.2;
+    const magPct = Math.min(50, (Math.abs(score) / gaugeMax) * 50);
+    const fillStyle = score >= 0
+      ? `left:50%;width:${magPct.toFixed(1)}%`
+      : `left:${(50 - magPct).toFixed(1)}%;width:${magPct.toFixed(1)}%`;
+    const needlePct = Math.max(2, Math.min(98, 50 + (score / gaugeMax) * 50));
+
+    leftPane.replaceChildren(
+      E('div', { class: `fr-score-hero ${verdictCls}` },
+        E('div', {},
+          E('span', { class: 'fr-small-label' }, `前 ${currentStep} 步累计去混杂风险分`),
+          E('div', { class: 'fr-verdict-text' }, verdictTitle)
+        ),
+        E('div', { class: 'fr-score-number' }, `${score >= 0 ? '+' : ''}${score.toFixed(2)}`)
+      ),
+      E('div', { class: 'fr-gauge' },
+        E('div', { class: 'fr-gauge-labels' },
+          E('span', { class: 'safe' }, '−1.2 强成功信号'),
+          E('span', {}, '0.0 中性'),
+          E('span', { class: 'risk' }, '+1.2 高危翻车')
+        ),
+        E('div', { class: 'fr-gauge-track' },
+          E('div', { class: 'fr-gauge-zero' }),
+          E('div', { class: `fr-gauge-fill ${score > 0 ? 'risk' : 'safe'}`, style: fillStyle }),
+          E('div', { class: `fr-gauge-needle ${verdictCls}`, style: `left:${needlePct.toFixed(1)}%` })
+        )
+      ),
+      E('div', { class: 'fr-chart-box' },
+        E('div', { class: 'fr-chart-head' },
+          E('span', { class: 'fr-small-label' }, '风险分随步数演变（点击任意节点跳转）'),
+          E('span', { class: 'fr-chart-cur' }, `当前动作：${actionZh(snap.action)} (${snap.action})`)
+        ),
+        renderRiskChart(timeline, currentStep, s => {
+          stopPlayback();
+          playing = false;
+          currentStep = s;
+          paintFrame();
+        })
+      )
+    );
+
+    // Right pane: Real-time triggered rules
+    const riskHits = snap.hits.filter(r => r.sign > 0).sort((a, b) => b.mean_weight_selected - a.mean_weight_selected);
+    const safeHits = snap.hits.filter(r => r.sign < 0).sort((a, b) => a.mean_weight_selected - b.mean_weight_selected);
+
+    const makeHitCard = r => {
+      const isNew = firstHitStep.get(r.feature) === currentStep;
+      const isRiskRule = r.sign > 0;
+      const wStr = `${r.mean_weight_selected > 0 ? '+' : ''}${Number(r.mean_weight_selected).toFixed(2)}`;
+      return E('button', {
+        type: 'button',
+        class: `fr-hit-card ${isRiskRule ? 'risk' : 'safe'}${isNew ? ' is-new' : ''}`,
+        onclick: () => update({ v2filter: null, v2q: null, v2rule: r.feature, jump: 'stable-rules' }),
+      },
+        E('div', { class: 'fr-hit-main' },
+          E('div', { class: 'fr-hit-title' }, r.gloss || r.pattern),
+          E('div', { class: 'fr-hit-sub' },
+            E('code', {}, r.pattern),
+            isNew ? E('span', { class: 'fr-new-tag' }, `Step ${currentStep} 新触发`) : E('span', {}, `Step ${firstHitStep.get(r.feature)} 起触发`)
+          )
+        ),
+        E('span', { class: `fr-hit-weight ${isRiskRule ? 'risk' : 'safe'}` }, wStr)
+      );
+    };
+
+    const hitsBody = E('div', { class: 'fr-hits-list' });
+    if (!riskHits.length && !safeHits.length) {
+      hitsBody.append(E('div', { class: 'fr-hits-empty' }, '前几步尚在积累行为模式，点击「▶ 自动回放」或向后拖动滑块观察实时触发信号。'));
+    } else {
+      if (riskHits.length) {
+        hitsBody.append(
+          E('div', { class: 'fr-hit-group-label risk' }, `翻车预警信号（${riskHits.length} 条）`),
+          ...riskHits.map(makeHitCard)
+        );
+      }
+      if (safeHits.length) {
+        hitsBody.append(
+          E('div', { class: 'fr-hit-group-label safe' }, `好习惯保护信号（${safeHits.length} 条）`),
+          ...safeHits.map(makeHitCard)
+        );
+      }
+    }
+
+    rightPane.replaceChildren(
+      E('div', { class: 'fr-pane-head' },
+        E('span', { class: 'fr-small-label' }, `当前前缀已触发规律（${snap.hits.length} / 27）`),
+        E('span', { class: 'fr-pane-tip' }, '点击卡片查看规则详情')
+      ),
+      hitsBody
+    );
+
+    // Bottom interactive action timeline
+    timelineWrap.replaceChildren(
+      E('div', { class: 'fr-timeline-head' },
+        E('span', { class: 'fr-small-label' }, '动作序列时间轴（点击任意步骤跳转诊断）'),
+        E('span', { class: 'fr-pane-tip' }, `已回放 ${currentStep} / ${totalSteps} 步`)
+      ),
+      E('div', { class: 'fr-step-chips' }, ...timeline.map(p => {
+        const cls = p.step === currentStep ? 'current' : p.step < currentStep ? 'past' : 'future';
+        return E('button', {
+          type: 'button',
+          class: `fr-step-chip ${cls}`,
+          style: `--chip-accent:${colorFor(p.action)}`,
+          onclick: () => {
+            stopPlayback();
+            playing = false;
+            currentStep = p.step;
+            paintFrame();
+          },
+        },
+          E('span', { class: 'fr-chip-idx' }, String(p.step).padStart(2, '0')),
+          E('strong', {}, actionZh(p.action)),
+          E('small', {}, p.action)
+        );
+      }))
+    );
+  }
+
+  function scheduleNext() {
+    if (!playing) return;
+    playbackTimer = setTimeout(() => {
+      playbackTimer = null;
+      if (!playing) return;
+      if (currentStep < totalSteps) {
+        currentStep += 1;
+        paintFrame();
+        if (currentStep < totalSteps) scheduleNext();
+        else { playing = false; paintFrame(); }
+      } else {
+        playing = false;
+        paintFrame();
+      }
+    }, 620);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) {
+      stopPlayback();
+      playing = false;
+      paintFrame();
+      return;
+    }
+    if (currentStep >= totalSteps) currentStep = 1;
+    playing = true;
+    paintFrame();
+    scheduleNext();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    stopPlayback();
+    playing = false;
+    currentStep = 1;
+    revealed = false;
+    paintFrame();
+  });
+
+  slider.addEventListener('input', e => {
+    stopPlayback();
+    playing = false;
+    currentStep = Math.max(1, Math.min(totalSteps, parseInt(e.target.value, 10) || 1));
+    paintFrame();
+  });
+
+  paintFrame();
+  stage.append(metaBar, controls, dashGrid, timelineWrap);
+  section.append(stage);
+  return section;
+}
+
 function renderV2Lab(root, ts) {
   const v2 = data.v2;
   if (!v2 || !Array.isArray(v2.stable_rules)) {
@@ -1161,18 +1682,125 @@ function renderV2Lab(root, ts) {
     return;
   }
 
-  const meta = v2.meta || {};
-  root.append(renderResearchHero());
-  root.append(E('section', { class: 'metrics', 'aria-label': 'OrthoTrace v2 headline metrics' },
-    metric('v2 零冲突稳定规则', `${fmt(meta.n_stable_rules)} 条`, `3/3 全入选 ${fmt(meta.n_3of3)} 条 · 2/3 入选 ${fmt(meta.n_2of3)} 条 · 0 符号冲突`, 'blue'),
-    metric('smolagents AST 恢复率', pct(meta.ast_overall_recovery, 1), `${fmt(meta.ast_recovered_traces)} / ${fmt(meta.ast_total_traces)} 条轨迹（旧版 0.0%）`, 'teal'),
-    metric('3-Seed LOHO 跨框架 TH', meta.fe_ridge_loho_th ? Number(meta.fe_ridge_loho_th).toFixed(3) : '—', `FE-Ridge 第一（TH_len ${meta.fe_ridge_loho_th_len ? Number(meta.fe_ridge_loho_th_len).toFixed(3) : '—'}）`, 'teal'),
-    metric('半合成强混杂 P@4', '1.000', 'FE-Ridge / FE-XGB 1.000 vs LogReg / XGB 0.000', 'blue')
-  ));
-
-  root.append(renderPosterGallery());
-  // ---------- Part A: 27 Relaxed FE-Sparse (|S|=30) Stable Rules ----------
   const rules = v2.stable_rules;
+
+  // Compact Hero with Precision@4 Stress Test Visual
+  root.append(renderResearchHero());
+
+  // ---------- Act 1: Live Flight Recorder ----------
+  root.append(renderFlightRecorder(rules));
+
+  // ---------- Act 2: AST X-Ray Alignment ----------
+  const samples = v2.ast_samples || [];
+  if (samples.length) {
+    const selSample = samples.find(s => s.session_id === state.v2sample) || samples[0];
+    const xrayOn = state.xray !== '0';
+
+    const astSection = E('section', { class: 'act-section', id: 'ast-alignment' },
+      E('div', { class: 'act-header' },
+        E('div', {},
+          E('div', { class: 'act-kicker' }, 'ACT 02 · CROSS-HARNESS AST X-RAY'),
+          E('h2', {}, 'AST 代码透视机'),
+          E('p', {}, '代码型框架（smolagents_code）把所有工具调用藏在 Python 代码块里。切换下方透视开关，直观对比旧方法黑盒视角与 OrthoTrace AST 透视效果。')
+        ),
+        E('span', { class: 'soft-pill blue' }, '工具恢复率 0% → 95.9%')
+      )
+    );
+
+    const astStage = E('div', { class: `ast-stage${xrayOn ? ' xray-on' : ' xray-off'}` });
+
+    // Top bar: X-Ray Toggle Switch + Sample selector
+    const topControls = E('div', { class: 'ast-top-controls' },
+      E('div', { class: 'xray-switch', role: 'group', 'aria-label': '透视视角切换' },
+        E('button', {
+          type: 'button',
+          class: `xray-btn${!xrayOn ? ' active blind' : ''}`,
+          'aria-pressed': !xrayOn,
+          onclick: () => update({ xray: '0', jump: null }, { replace: true }),
+        }, '旧方法黑盒视角 · 0%'),
+        E('button', {
+          type: 'button',
+          class: `xray-btn${xrayOn ? ' active revealed' : ''}`,
+          'aria-pressed': xrayOn,
+          onclick: () => update({ xray: null, jump: null }, { replace: true }),
+        }, 'OrthoTrace AST 透视 · 95.9%')
+      ),
+      E('div', { class: 'ast-sample-pills' }, ...samples.map(s => E('button', {
+        type: 'button',
+        class: `soft-tab${s === selSample ? ' active' : ''}`,
+        'aria-pressed': s === selSample,
+        onclick: () => update({ v2sample: s.session_id, jump: null }),
+      }, `${prettyBench(s.benchmark)} · ${prettyModel(s.model)}`)))
+    );
+
+    const sampleBar = E('div', { class: 'ast-sample-bar' },
+      E('div', {},
+        E('strong', {}, `${prettyBench(selSample.benchmark)} · ${selSample.task_group}`),
+        E('span', { class: 'ast-sample-meta' }, `Session ${selSample.session_id} · ${prettyModel(selSample.model)} · ${selSample.n_spans} spans · ${selSample.success ? 'Success' : 'Failure'}`)
+      ),
+      E('div', { class: 'actions-row' },
+        button('▶ 放入体检仪', () => loadInFlightRecorder(selSample.session_id), 'small'),
+        button('原始日志证据 →', () => navigate('evidence', { session: selSample.session_id, step: selSample.steps?.[0]?.step || 1, jump: null }), 'text-link-btn')
+      )
+    );
+
+    const seqCompare = E('div', { class: 'v2-seq-compare' },
+      E('div', { class: `v2-seq-box v1-blind${!xrayOn ? ' emphasis' : ''}` },
+        E('div', { class: 'v2-seq-title' }, E('strong', {}, '旧版黑盒序列（全部折叠为 code_text）'), E('span', { class: 'soft-pill coral' }, `恢复工具: ${selSample.v1_tool_count}`)),
+        E('div', { class: 'token-chain' }, ...(selSample.v1_sequence || []).slice(0, 14).map(a =>
+          E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(a)}` }, a)
+        ))
+      ),
+      E('div', { class: `v2-seq-box v2-unpacked${xrayOn ? ' emphasis' : ' muted-box'}` },
+        E('div', { class: 'v2-seq-title' }, E('strong', {}, 'OrthoTrace AST 解包动作序列'), E('span', { class: 'soft-pill teal' }, `恢复标准工具: ${selSample.v2_tool_count}`)),
+        E('div', { class: 'token-chain' }, ...(selSample.v2_sequence || []).slice(0, 16).map(a =>
+          E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(a)}` }, `${actionZh(a)} · ${a}`)
+        ))
+      )
+    );
+
+    const stepsList = E('div', { class: 'v2-steps-list' }, ...(selSample.steps || []).map(st =>
+      E('div', { class: 'v2-ast-step' },
+        E('div', { class: 'v2-ast-step-head' },
+          E('div', { class: 'actions-row' },
+            E('strong', {}, `LLM Step ${st.step}`),
+            E('span', { class: 'soft-pill coral' }, `旧版视角: ${st.v1_action}`),
+            E('span', { class: 'soft-pill blue' }, `解析器: ${st.parse_mode}`)
+          ),
+          button(`Step ${st.step} 原始证据 →`, () => navigate('evidence', { session: selSample.session_id, step: st.step, jump: null }), 'text-link-btn')
+        ),
+        E('div', { class: 'v2-ast-grid' },
+          E('div', { class: 'v2-code-pane' },
+            E('div', { class: 'v2-pane-label' }, xrayOn ? '原始 Python 代码（工具调用已透视高亮）' : '原始 Python 代码（旧方法黑盒视角：未解析）'),
+            highlightPython(st.raw_code || '(empty)', st.v2_calls)
+          ),
+          E('div', { class: 'v2-ast-pane' },
+            E('div', { class: 'v2-pane-label' }, `AST 透视结果 → 标准动作（${st.v2_calls.length} 次调用）`),
+            !xrayOn ? E('div', { class: 'xray-blind-banner' }, '黑盒模式已开启：旧版流水线看不到下方工具调用，点击上方「OrthoTrace AST 透视」一键解包。') : null,
+            E('div', { class: `v2-call-list${!xrayOn ? ' is-blind' : ''}` }, ...st.v2_calls.map((c, idx) =>
+              E('div', { class: 'v2-call-row', tabindex: '0', 'data-func': c.func,
+                onmouseenter: e => markCall(e.currentTarget, c.func, true), onmouseleave: e => markCall(e.currentTarget, c.func, false),
+                onfocus: e => markCall(e.currentTarget, c.func, true), onblur: e => markCall(e.currentTarget, c.func, false) },
+                E('span', { class: 'event-index' }, String(idx + 1).padStart(2, '0')),
+                E('div', { class: 'v2-call-main' },
+                  E('code', {}, `${c.func}(${c.args_preview || ''})`),
+                  E('span', { class: 'v2-arrow' }, '→'),
+                  E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(c.action)}` }, `${actionZh(c.action)} (${c.action})`),
+                  c.is_finish ? E('span', { class: 'soft-pill neutral' }, '终止排除') : null
+                )
+              )
+            ))
+          )
+        )
+      )
+    ));
+
+    astStage.append(topControls, sampleBar, seqCompare, stepsList);
+    astSection.append(astStage);
+    root.append(astSection);
+  }
+
+  // ---------- Act 3: Behavioral Red/Black List (27 Stable Rules) ----------
   const fMode = state.v2filter || 'all';
   const q = (state.v2q || '').toLowerCase();
   const filteredRules = rules.filter(r => {
@@ -1187,33 +1815,68 @@ function renderV2Lab(root, ts) {
   const nSucc = rules.filter(r => r.sign < 0).length;
   const n3 = rules.filter(r => r.n_seeds === 3).length;
 
-  const ruleSection = E('section', { class: 'section-gap', id: 'stable-rules' },
-    E('div', { class: 'section-intro' },
-      E('div', {},
-        E('h2', {}, 'Relaxed FE-Sparse (|S|=30) 跨 3 种子稳定规则（27 条）'),
-        E('p', {}, '在 4101 / 4102 / 4103 三个任务隔离种子中 ≥2/3 入选且权重符号完全一致的行为规则。点击任意规则即可查看 3 种子权重分布并跳转真实轨迹 Span。')
-      ),
-      badge('0 SIGN CONFLICTS', 'teal')
+  const topGood = rules.filter(r => r.sign < 0).sort((a, b) => a.mean_weight_selected - b.mean_weight_selected).slice(0, 3);
+  const topBad = rules.filter(r => r.sign > 0).sort((a, b) => b.mean_weight_selected - a.mean_weight_selected).slice(0, 3);
+
+  const makeSpotlightItem = (r, idx, tone) => E('button', {
+    type: 'button',
+    class: `spotlight-item ${tone}`,
+    onclick: () => update({ v2filter: null, v2q: null, v2rule: r.feature, jump: 'v2-rule-detail' }),
+  },
+    E('span', { class: 'spotlight-rank' }, `0${idx + 1}`),
+    E('div', { class: 'spotlight-copy' },
+      E('strong', {}, r.gloss || r.pattern),
+      E('code', {}, r.pattern)
     ),
+    E('span', { class: `spotlight-weight ${tone}` }, `${r.mean_weight_selected > 0 ? '+' : ''}${Number(r.mean_weight_selected).toFixed(3)}`)
+  );
+
+  const spotlight = E('div', { class: 'spotlight-grid' },
+    E('div', { class: 'spotlight-col safe' },
+      E('div', { class: 'spotlight-head' },
+        E('span', { class: 'status-indicator teal' }),
+        E('h3', {}, 'Top 3 黄金好习惯 · 强烈关联成功')
+      ),
+      E('div', { class: 'spotlight-list' }, ...topGood.map((r, i) => makeSpotlightItem(r, i, 'safe')))
+    ),
+    E('div', { class: 'spotlight-col risk' },
+      E('div', { class: 'spotlight-head' },
+        E('span', { class: 'status-indicator coral' }),
+        E('h3', {}, 'Top 3 致命翻车信号 · 强烈关联失败')
+      ),
+      E('div', { class: 'spotlight-list' }, ...topBad.map((r, i) => makeSpotlightItem(r, i, 'risk')))
+    )
+  );
+
+  const ruleSection = E('section', { class: 'act-section', id: 'stable-rules' },
+    E('div', { class: 'act-header' },
+      E('div', {},
+        E('div', { class: 'act-kicker' }, 'ACT 03 · DECONFOUNDED BEHAVIORAL RULES'),
+        E('h2', {}, 'Agent 行为红黑榜（27 条稳定规律）'),
+        E('p', {}, '在 3 个任务隔离种子下剔除任务难度与模型混杂后，零符号冲突的 27 条核心行为规律。点击任意规律查看 3 种子权重，或一键载入真实案例到体检仪回放。')
+      ),
+      E('span', { class: 'soft-pill teal' }, '0 符号冲突 · 3-Seed 验证')
+    ),
+    spotlight,
     E('div', { class: 'pill-bar', role: 'group', 'aria-label': '筛选稳定规则' },
       ...[
-        { id: 'all', label: `全部规则 (${rules.length})`, cls: '' },
-        { id: '3of3', label: `★ 3/3 全种子 (${n3})`, cls: 'teal' },
-        { id: 'fail', label: `失败风险 + (${nFail})`, cls: '' },
-        { id: 'succ', label: `成功促进 − (${nSucc})`, cls: '' },
+        { id: 'all', label: `全部规律 (${rules.length})`, cls: '' },
+        { id: '3of3', label: `3/3 全种子一致 (${n3})`, cls: 'teal' },
+        { id: 'fail', label: `翻车风险 + (${nFail})`, cls: '' },
+        { id: 'succ', label: `成功好习惯 − (${nSucc})`, cls: '' },
       ].map(item => E('button', {
         type: 'button',
         class: `pill ${item.cls}${fMode === item.id ? ' active' : ''}`,
         'aria-pressed': fMode === item.id,
-        onclick: () => update({ v2filter: item.id === 'all' ? null : item.id, v2rule: null }),
+        onclick: () => update({ v2filter: item.id === 'all' ? null : item.id, v2rule: null, jump: null }),
       }, item.label))
     )
   );
 
-  const search = E('input', { id: 'v2-rule-search', type: 'search', placeholder: '搜索稳定规则（如 code_diff、repeat_stagnation、search）…', value: state.v2q || '', 'aria-label': '搜索稳定规则' });
+  const search = E('input', { id: 'v2-rule-search', type: 'search', placeholder: '搜索行为规律（如 搜索、测试、diff、报错、停滞）…', value: state.v2q || '', 'aria-label': '搜索稳定规则' });
   search.addEventListener('input', e => {
     const pos = e.target.selectionStart;
-    update({ v2q: e.target.value }, { replace: true });
+    update({ v2q: e.target.value, jump: null }, { replace: true });
     const next = $('#v2-rule-search');
     if (next) { next.focus(); next.setSelectionRange(pos, pos); }
   });
@@ -1223,30 +1886,23 @@ function renderV2Lab(root, ts) {
     ruleSection.append(empty('没有匹配的稳定规则', '请清空搜索关键词或切换筛选标签。'));
   } else {
     const selRule = filteredRules.find(r => r.feature === state.v2rule) || filteredRules[0];
-    const listEl = E('div', { class: 'pattern-list', 'aria-label': 'v2 稳定规则列表' }, ...filteredRules.map(r => {
+    const listEl = E('div', { class: 'pattern-list v2-rule-list', 'aria-label': 'v2 稳定规则列表' }, ...filteredRules.map(r => {
       const isFail = r.sign > 0;
       const wStr = `${r.mean_weight_selected > 0 ? '+' : ''}${Number(r.mean_weight_selected).toFixed(4)}`;
+      const techLabel = r.family === 'prim' ? r.pattern : r.pattern.replace(/ > /g, r.family === 'subsequence' ? ' ⋯ ' : ' → ');
       return E('button', {
         type: 'button',
         class: `pattern-card${r === selRule ? ' selected' : ''}`,
         'aria-pressed': r === selRule,
-        onclick: () => update({ v2rule: r.feature }),
+        onclick: () => update({ v2rule: r.feature, jump: null }),
       },
         E('div', { class: 'pattern-topline' },
-          E('span', { class: 'pattern-family' }, `#${r.rank} · ${r.family}`),
-          E('div', { class: 'pattern-badges' },
-            badge(`${r.n_seeds}/3`, r.n_seeds === 3 ? 'blue seed-solid' : 'neutral'),
-            /prim:|code_diff|code_exec_script/.test(r.feature) ? badge('v2 NEW', 'teal') : null,
-            badge(isFail ? '失败 +' : '成功 −', isFail ? 'coral' : 'teal')
-          )
+          E('span', { class: 'pattern-family' }, `#${r.rank} · ${r.n_seeds}/3 种子`),
+          E('span', { class: `rule-weight-tag ${isFail ? 'risk' : 'safe'}` }, wStr)
         ),
-        E('div', { class: 'pattern-title' }, r.family === 'prim' ? r.pattern : r.pattern.replace(/ > /g, r.family === 'subsequence' ? ' ⋯ ' : ' → ')),
-        weightBar(r, rules),
-        r.gloss ? E('p', {}, r.gloss) : null,
-        E('div', { class: 'pattern-meta' },
-          E('span', {}, '去偏权重 ', E('b', { class: isFail ? 'bad' : 'good' }, wStr)),
-          E('span', {}, '关联案例 ', E('b', {}, `${(r.examples || []).length} 条`))
-        )
+        E('div', { class: 'pattern-title' }, r.gloss || techLabel),
+        E('div', { class: 'rule-tech-sub' }, techLabel),
+        weightBar(r, rules)
       );
     }));
 
@@ -1258,29 +1914,26 @@ function renderV2Lab(root, ts) {
     const scopedExamples = allExamples.filter(ex => scopeIds.has(String(ex.session_id)));
     const shownExamples = scopedExamples.length ? scopedExamples : allExamples;
 
-    const detailEl = E('section', { class: 'panel' },
+    const detailEl = E('section', { class: 'panel v2-detail-panel', id: 'v2-rule-detail' },
       E('div', { class: 'detail-heading' },
         E('div', { class: 'pattern-topline' },
-          E('span', { class: 'pattern-family' }, `RULE #${selRule.rank} · ${selRule.family.toUpperCase()} · RELAXED FE-SPARSE (|S|=30)`),
-          E('div', { class: 'pattern-badges' },
-            badge(`${selRule.n_seeds}/3 种子入选`, selRule.n_seeds === 3 ? 'blue' : 'neutral'),
-            badge(isFail ? '失败风险 (+)' : '成功促进 (−)', isFail ? 'coral' : 'teal')
-          )
+          E('span', { class: 'pattern-family' }, `RULE #${selRule.rank} · ${selRule.family.toUpperCase()} · ${selRule.n_seeds}/3 种子一致`),
+          E('span', { class: `soft-pill ${isFail ? 'coral' : 'teal'}` }, isFail ? '翻车风险信号 (+)' : '成功好习惯 (−)')
         ),
-        E('h2', {}, selRule.feature),
-        selRule.gloss ? E('p', {}, selRule.gloss) : null,
+        E('h2', {}, selRule.gloss || selRule.feature),
+        E('p', { class: 'rule-feature-code' }, selRule.feature),
         selRule.tokens?.length
           ? E('div', { class: 'token-chain' }, ...selRule.tokens.flatMap((tok, i) => [
               i ? E('span', { class: 'chain-arrow', 'aria-hidden': 'true' }, selRule.family === 'subsequence' ? '⋯→' : '→') : null,
-              E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(tok)}` }, tok),
+              E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(tok)}` }, `${actionZh(tok)} · ${tok}`),
             ]))
-          : E('div', { class: 'token-chain' }, E('span', { class: 'token', style: `border-left: 3px solid ${colorFor('prim')}` }, `v2 推进原语 · ${selRule.pattern}`))
+          : E('div', { class: 'token-chain' }, E('span', { class: 'token', style: `border-left: 3px solid ${colorFor('prim')}` }, `推进原语 · ${selRule.pattern}`))
       ),
       E('div', { class: 'detail-section' },
         E('h3', {}, '3 个任务隔离种子的去偏权重（4101 / 4102 / 4103）'),
         E('div', { class: 'v2-seed-grid' },
           E('div', { class: `effect ${isFail ? 'failure-enriched' : 'success-enriched'}` },
-            E('span', {}, '入选种子均值权重'),
+            E('span', {}, '入选种子均值'),
             E('strong', {}, wMean),
             E('small', {}, `${selRule.n_seeds}/3 种子方向一致`)
           ),
@@ -1290,37 +1943,31 @@ function renderV2Lab(root, ts) {
             return E('div', { class: `effect ${active ? (isFail ? 'failure-enriched' : 'success-enriched') : ''}` },
               E('span', {}, `Seed ${s}`),
               E('strong', {}, active ? `${wv > 0 ? '+' : ''}${Number(wv).toFixed(4)}` : '未入选'),
-              E('small', {}, active ? '稀疏支持集重拟合权重' : '稀疏惩罚置零')
+              E('small', {}, active ? '重拟合权重' : '稀疏置零')
             );
           })
         )
       ),
       E('div', { class: 'detail-section' },
-        E('h3', {}, '联动真实轨迹案例（日志快照 / 动作摘要）'),
-        !scopedExamples.length && allExamples.length ? E('p', { class: 'caption', style: 'margin-top:0' }, '当前顶部 Scope 过滤下无命中样本，已自动展示全语料代表案例：') : null,
+        E('h3', {}, '真实命中轨迹案例'),
         shownExamples.length
           ? E('div', {}, ...shownExamples.map(ex => {
               const firstStep = ex.hit_steps?.length ? ex.hit_steps[0] : null;
               const hitInfo = ex.prim_value !== null && ex.prim_value !== undefined
-                ? `repeat_stagnation_rate = ${Number(ex.prim_value).toFixed(3)} · 重复步 ${ex.hit_steps?.slice(0, 4).join(', ') || '—'}`
-                : `命中 LLM 步：${ex.hit_steps?.slice(0, 5).join(', ') || '—'}`;
+                ? `停滞率 = ${Number(ex.prim_value).toFixed(3)}`
+                : `命中步：${ex.hit_steps?.slice(0, 5).join(', ') || '—'}`;
               return E('div', { class: 'example-row' },
                 E('div', { class: 'example-info' },
                   E('div', { class: 'actions-row' },
-                    E('button', { class: 'table-link', type: 'button', onclick: () => navigate('evidence', { session: ex.session_id, step: firstStep }) }, ex.session_id),
-                    ex.has_snapshot ? badge('OFFLINE SNAPSHOT', 'teal') : null
+                    E('button', { class: 'table-link', type: 'button', onclick: () => navigate('evidence', { session: ex.session_id, step: firstStep, jump: null }) }, ex.session_id),
+                    ex.has_snapshot ? E('span', { class: 'soft-pill teal' }, '含离线日志') : null
                   ),
-                  E('span', {}, `${prettyBench(ex.benchmark)} · ${prettyModel(ex.model)} · ${ex.harness} · ${ex.task_group} · ${hitInfo}`)
+                  E('span', {}, `${prettyBench(ex.benchmark)} · ${prettyModel(ex.model)} · ${ex.task_group} · ${hitInfo}`)
                 ),
                 E('div', { class: 'actions-row' },
                   E('span', { class: `outcome ${ex.success ? 'success' : 'failure'}` }, ex.success ? 'Success' : 'Failure'),
-                  ex.contrast_session ? button('对照同任务 →', () => navigate('compare', {
-                    benchmark: null, model: null, harness: null, outcome: null,
-                    match: 'harness', task: ex.task_group, fixed: ex.harness,
-                    left: ex.success ? ex.session_id : ex.contrast_session,
-                    right: ex.success ? ex.contrast_session : ex.session_id,
-                  }), 'secondary small') : null,
-                  button(ex.has_snapshot ? '查看日志快照' : '查看轨迹证据', () => navigate('evidence', { session: ex.session_id, step: firstStep, jump: null }), 'small')
+                  button('▶ 放入体检仪', () => loadInFlightRecorder(ex.session_id), 'secondary small'),
+                  button(ex.has_snapshot ? '原始日志' : '轨迹证据', () => navigate('evidence', { session: ex.session_id, step: firstStep, jump: null }), 'small')
                 )
               );
             }))
@@ -1332,108 +1979,26 @@ function renderV2Lab(root, ts) {
   }
   root.append(ruleSection);
 
-  // ---------- Part B: smolagents_code AST Before / After Comparison ----------
-  const samples = v2.ast_samples || [];
-  root.append(notice('数据范围：全量 10,038 条可查轨迹摘要；27 份离线日志快照；5 个真实 AST 对照样本。完整原始日志需在配有原始数据的本地 API 模式下读取。'));
-  if (samples.length) {
-    const selSample = samples.find(s => s.session_id === state.v2sample) || samples[0];
-    const astSection = E('section', { class: 'section-gap', id: 'ast-alignment' },
-      E('div', { class: 'section-intro' },
-        E('div', {},
-          E('h2', {}, 'smolagents_code 跨框架 AST 解包前后对照（5 个真实样本）'),
-          E('p', {}, '旧版流水线将 smolagents_code 的 Python 代码块全部折叠为单一 code_text（工具恢复率 0%）；v2 通过零泄漏内容触发 AST 解包（95.9% 恢复率），还原出跨框架统一的标准动作序列。')
-        ),
-        badge('0% → 95.9% AST RECOVERY', 'blue')
-      ),
-      E('div', { class: 'preset-strip' },
-        E('span', { class: 'tiny-label' }, '精选 SMOLAGENTS_CODE 样本'),
-        ...samples.map(s => E('button', {
-          type: 'button',
-          class: `preset-btn${s === selSample ? ' active' : ''}`,
-          'aria-pressed': s === selSample,
-          onclick: () => update({ v2sample: s.session_id }),
-        }, `${prettyBench(s.benchmark)} · ${prettyModel(s.model)} (${s.success ? 'Success' : 'Failure'})`))
-      )
-    );
-
-    const summaryCard = E('section', { class: 'panel' },
-      E('div', { class: 'panel-head' },
-        E('div', {},
-          E('h2', {}, `${prettyBench(selSample.benchmark)} · ${selSample.task_group}`),
-          E('p', {}, `Session ${selSample.session_id} · ${prettyModel(selSample.model)} · ${selSample.n_spans} source spans · score = ${selSample.score}`)
-        ),
-        E('div', { class: 'actions-row' },
-          E('span', { class: `outcome ${selSample.success ? 'success' : 'failure'}` }, selSample.success ? 'Success' : 'Failure'),
-          button('查看此样本的轨迹证据', () => navigate('evidence', { session: selSample.session_id, step: selSample.steps?.[0]?.step || 1 }), 'small')
-        )
-      ),
-      E('div', { class: 'panel-body' },
-        E('div', { class: 'v2-seq-compare' },
-          E('div', { class: 'v2-seq-box v1-blind' },
-            E('div', { class: 'v2-seq-title' }, E('strong', {}, '旧版 v1 抽取结果（黑盒盲区）'), badge(`恢复工具数: ${selSample.v1_tool_count}`, 'coral')),
-            E('div', { class: 'token-chain' }, ...(selSample.v1_sequence || []).slice(0, 14).map(a =>
-              E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(a)}` }, a)
-            ))
-          ),
-          E('div', { class: 'v2-seq-box v2-unpacked' },
-            E('div', { class: 'v2-seq-title' }, E('strong', {}, '新版 v2 AST 解包动作序列'), badge(`恢复标准工具: ${selSample.v2_tool_count}`, 'teal')),
-            E('div', { class: 'token-chain' }, ...(selSample.v2_sequence || []).slice(0, 16).map(a =>
-              E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(a)}` }, a)
-            ))
-          )
-        ),
-        E('div', { class: 'v2-steps-list' }, ...(selSample.steps || []).map(st =>
-          E('div', { class: 'v2-ast-step' },
-            E('div', { class: 'v2-ast-step-head' },
-              E('div', { class: 'actions-row' },
-                E('strong', {}, `LLM Step ${st.step}`),
-                badge(`v1: ${st.v1_action}`, 'coral'),
-                badge(`解析器: ${st.parse_mode}`, 'blue')
-              ),
-              button(`查看 Step ${st.step} 证据`, () => navigate('evidence', { session: selSample.session_id, step: st.step }), 'secondary small')
-            ),
-            E('div', { class: 'v2-ast-grid' },
-              E('div', { class: 'v2-code-pane' },
-                E('div', { class: 'v2-pane-label' }, '原始 Python 代码块（Raw smolagents_code Output）'),
-                highlightPython(st.raw_code || '(empty)', st.v2_calls)
-              ),
-              E('div', { class: 'v2-ast-pane' },
-                E('div', { class: 'v2-pane-label' }, `AST PARSE → 标准动作（${st.v2_calls.length} 次调用）`),
-                E('div', { class: 'v2-call-list' }, ...st.v2_calls.map((c, idx) =>
-                  E('div', { class: 'v2-call-row', tabindex: '0', 'data-func': c.func,
-                    onmouseenter: e => markCall(e.currentTarget, c.func, true), onmouseleave: e => markCall(e.currentTarget, c.func, false),
-                    onfocus: e => markCall(e.currentTarget, c.func, true), onblur: e => markCall(e.currentTarget, c.func, false) },
-                    E('span', { class: 'event-index' }, String(idx + 1).padStart(2, '0')),
-                    E('div', { class: 'v2-call-main' },
-                      E('code', {}, `${c.func}(${c.args_preview || ''})`),
-                      E('span', { class: 'v2-arrow' }, '→'),
-                      E('span', { class: 'token', style: `border-left: 3px solid ${colorFor(c.action)}` }, c.action),
-                      c.is_finish ? badge('终止排除', 'neutral') : null
-                    )
-                  )
-                ))
-              )
-            )
-          )
-        ))
-      )
-    );
-    astSection.append(summaryCard);
-    root.append(astSection);
-  }
+  // ---------- Collapsible Poster Gallery ----------
+  root.append(renderPosterGallery());
 }
 
 
 Object.assign(titles, {
-  v2: ['ORTHOTRACE · RESEARCH EXPLORER', '看清 Agent 行为，\n让失败有迹可循。', '从不透明的代码块，到跨框架统一的行为表示；从上下文混杂，到稳定、可解释的行为规则。基于真实轨迹的交互式研究演示。', '研究总览'],
-  traces: ['TRACE EXPLORER · AUDITED CORPUS', '每一条轨迹，\n都能找到来路。', '搜索全部 10,038 条真实轨迹，按基准、模型、框架和结果筛选；查看完整动作摘要与精确来源。离线日志快照单独标记。', '全量轨迹'],
-  map: ['BEHAVIOR MAP · GLOBAL TRANSITIONS', '从单步动作，\n看见行为路径。', '探索审计后轨迹的动作转移图。点击边或发现，继续查看上下文模式与轨迹证据。', '行为图谱'],
-  patterns: ['CONTEXT PATTERNS · LEGACY V1', '相同行为，\n在不同上下文中意义不同。', '历史 v1 模式库：比较 303 条模式的总体关联与双轴调整估计。最终 v2 的 27 条稳定规则见研究总览。范围筛选不重新拟合已发表的估计。', '上下文模式 · v1'],
-  compare: ['COMPARE RUNS · MATCHED CONTEXT', '同一个任务，\n为什么结局不同？', '固定原始任务及模型或执行框架，对照真实成功与失败轨迹，追踪行为差异。', '成败对照'],
-  evidence: ['SOURCE EVIDENCE · VERIFIABLE RECORDS', '从研究结论，\n回到原始证据。', '查看 OpenTelemetry Span、工具参数与反馈，以及精确的 Parquet 来源定位。离线提供 27 份经过脱敏和截断的日志快照。', '证据溯源'],
+  v2: ['ORTHOTRACE · LIVE STUDIO', '为什么有些 AI Agent 总能成功，\n有些却频繁翻车？', '基于 10,038 条真实轨迹的 Agent 行为诊断交互体验馆。', '互动体验馆'],
+  traces: ['TRACE EXPLORER · AUDITED CORPUS', '每一条轨迹，\n都能找到来路。', '搜索全部 10,038 条真实轨迹，按基准、模型、框架和结果筛选；查看完整动作摘要与精确来源。离线日志快照单独标记。', '全量轨迹库'],
+  map: ['BEHAVIOR MAP · GLOBAL TRANSITIONS', '从单步动作，\n看见行为路径。', '探索审计后轨迹的动作转移图。点击边或发现，继续查看上下文模式与轨迹证据。', '行为转移图谱'],
+  patterns: ['CONTEXT PATTERNS · LEGACY V1', '相同行为，\n在不同上下文中意义不同。', '历史 v1 模式库：比较 303 条模式的总体关联与双轴调整估计。最终 v2 的 27 条稳定规则见互动体验馆。', '历史模式 v1'],
+  compare: ['COMPARE RUNS · MATCHED CONTEXT', '同一个任务，\n为什么结局不同？', '固定原始任务及模型或执行框架，对照真实成功与失败轨迹，追踪行为差异。', '同题成败对照'],
+  evidence: ['SOURCE EVIDENCE · VERIFIABLE RECORDS', '从研究结论，\n回到原始证据。', '查看 OpenTelemetry Span、工具参数与反馈，以及精确的 Parquet 来源定位。离线提供 27 份经过脱敏和截断的日志快照。', '原始日志溯源'],
 });
 
 function cleanScope() { return {benchmark: null, model: null, harness: null, outcome: null, jump: null}; }
+function scrollToSection(id) {
+  if (typeof document !== 'undefined') {
+    document.getElementById?.(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 function tourStep(which) {
   const reset = {...cleanScope(), v2q: null, v2filter: null};
   if (which === 'ast') navigate('v2', {...reset, v2sample: data.v2?.ast_samples.find(s => s.benchmark === 'swebench')?.session_id, jump: 'ast-alignment'});
@@ -1444,22 +2009,46 @@ function tourStep(which) {
 function renderTour() {
   const host = $('#demo-tour');
   if (!host) return;
-  host.replaceChildren(E('span', {class: 'tour-label'}, E('b', {}, '两分钟导览'), E('small', {}, 'GUIDED DEMO')),
-    ...[['ast','AST 救活盲区'],['rules','27 条稳定规则'],['compare','同任务成败对照'],['evidence','溯源原始日志']].map(([id,text],i) =>
+  host.replaceChildren(E('span', {class: 'tour-label'}, E('b', {}, '快速跳转'), E('small', {}, 'GUIDED DEMO')),
+    ...[['ast','AST 透视对照'],['rules','27 条稳定规律'],['compare','同题成败对照'],['evidence','原始日志溯源']].map(([id,text],i) =>
       button(text, () => tourStep(id), 'tour-button', {'aria-label': `演示步骤 ${i+1}：${text}`})));
 }
 function renderResearchHero() {
+  const stressBars = [
+    { name: 'LogReg', sub: '常规逻辑回归', score: '0.000', width: 2, cls: 'fail' },
+    { name: 'XGBoost', sub: '直接树模型', score: '0.000', width: 2, cls: 'fail' },
+    { name: 'OrthoTrace', sub: '去混杂 FE-Ridge / FE-XGB', score: '1.000', width: 100, cls: 'win' },
+  ];
   return E('section', {class: 'research-hero'},
-    E('div', {}, E('div', {class: 'tiny-label'}, 'AUDIT · ALIGN · DECONFOUND'),
-      E('h2', {}, '让工具调用被看见，', E('br'), '让稳定规律浮出水面。'),
-      E('p', {}, '10,038 条审计轨迹 / 6 大基准 / 5 个模型 / 5 个框架'),
-      E('div', {class: 'actions-row'}, button('开始 AST 演示', () => tourStep('ast'), 'hero-primary'), button('探索全部轨迹', () => navigate('traces', cleanScope()), 'hero-secondary'))),
-    E('div', {class: 'hero-diagram', 'aria-label': '从原始代码到动作对齐，再到去混杂规则'},
-      E('div', {class: 'diagram-node opaque'}, E('small', {}, 'RAW CODE'), E('code', {}, 'code_text'), E('span', {}, '框架盲区')),
-      E('span', {class: 'diagram-connector'}, 'AST'),
-      E('div', {class: 'diagram-node aligned'}, E('small', {}, 'ALIGNED ACTIONS'), E('code', {}, 'inspect · test · diff'), E('span', {}, '95.9% 工具恢复')),
-      E('span', {class: 'diagram-connector'}, 'FE'),
-      E('div', {class: 'diagram-node resolved'}, E('small', {}, 'STABLE RULES'), E('strong', {}, '27'), E('span', {}, '跨种子 · 零符号冲突'))));
+    E('div', {class: 'hero-copy'},
+      E('div', {class: 'tiny-label'}, 'ORTHOTRACE · AGENT 行为诊断交互体验馆'),
+      E('h2', {}, '为什么有些 AI Agent 总能成功，', E('br'), '有些却频繁翻车？'),
+      E('p', {}, '10,038 条真实审计轨迹 · 95.9% AST 黑盒解包 · 27 条跨种子零冲突规律'),
+      E('div', {class: 'actions-row hero-anchors'},
+        button('01 实时体检仪', () => scrollToSection('flight-recorder'), 'hero-primary'),
+        button('02 AST 透视机', () => scrollToSection('ast-alignment'), 'hero-secondary'),
+        button('03 行为红黑榜', () => scrollToSection('stable-rules'), 'hero-secondary')
+      )
+    ),
+    E('div', {class: 'hero-stress-card', 'aria-label': '抗混杂压力测试 Precision@4 对比'},
+      E('div', {class: 'stress-head'},
+        E('span', {class: 'stress-kicker'}, '抗混杂压力测试 · PRECISION@4'),
+        E('span', {class: 'stress-note'}, '强联合混杂下真信号识别率')
+      ),
+      E('div', {class: 'stress-bars'}, ...stressBars.map(b =>
+        E('div', {class: `stress-row ${b.cls}`},
+          E('div', {class: 'stress-label'}, E('strong', {}, b.name), E('span', {}, b.sub)),
+          E('div', {class: 'stress-track'}, E('div', {class: 'stress-fill', style: `width:${b.width}%`})),
+          E('span', {class: 'stress-val'}, b.score)
+        )
+      )),
+      E('div', {class: 'stress-foot'},
+        E('span', {}, 'LOHO 跨框架 TH 0.594'),
+        E('span', {}, '3 种子零符号冲突'),
+        E('span', {}, '100% 真实轨迹')
+      )
+    )
+  );
 }
 const POSTERS = [
   ['poster_fig1_audit_alignment.png','审计与跨框架对齐','SWE-bench 标签审计、AST 工具恢复与代码语义拆分'],
@@ -1525,11 +2114,11 @@ function renderTraces(root, ts) {
       E('tbody',{},...matches.slice((page-1)*size,page*size).map(t=>E('tr',{},
         E('td',{},E('button',{type:'button',class:'table-link',onclick:()=>update({trace:t.session_id})},t.task_group),E('div',{class:'small-mono'},t.session_id)),
         E('td',{},prettyModel(t.model),E('div',{class:'meta'},t.harness)),E('td',{},statusBadge(t)),E('td',{},fmt(t.actions?.length)),
-        E('td',{},button(snapshotIds.has(t.session_id)?'原始日志快照':'动作摘要',()=>navigate('evidence',{session:t.session_id,step:null,jump:null}),'secondary small'))))))) : empty('没有匹配的轨迹','清空搜索或放宽顶部筛选范围。'),
+        E('td',{},E('div',{class:'actions-row'},button('▶ 体检仪',()=>loadInFlightRecorder(t.session_id),'secondary small'),button(snapshotIds.has(t.session_id)?'原始日志快照':'动作摘要',()=>navigate('evidence',{session:t.session_id,step:null,jump:null}),'secondary small')))))))) : empty('没有匹配的轨迹','清空搜索或放宽顶部筛选范围。'),
     E('div',{class:'pagination'},button('上一页',()=>update({tracepage:page-1}),'secondary small',{disabled:page===1}),E('span',{'aria-live':'polite'},`${page} / ${pages}`),button('下一页',()=>update({tracepage:page+1}),'secondary small',{disabled:page===pages}))));
   const selected = matches.find(t=>t.session_id===state.trace);
   if (selected) root.append(panel(selected.task_group,`${selected.session_id} · ${prettyModel(selected.model)} · ${selected.harness}`,E('div',{class:'panel-body'},
-    E('div',{class:'actions-row'},statusBadge(selected),button('查看证据',()=>navigate('evidence',{session:selected.session_id,step:null,jump:null}),'small'),button('导出轨迹摘要',()=>downloadJSON(selected,`orthotrace-${selected.session_id}.json`),'secondary small')),
+    E('div',{class:'actions-row'},statusBadge(selected),button('▶ 放入体检仪',()=>loadInFlightRecorder(selected.session_id),'small'),button('查看证据',()=>navigate('evidence',{session:selected.session_id,step:null,jump:null}),'secondary small'),button('导出轨迹摘要',()=>downloadJSON(selected,`orthotrace-${selected.session_id}.json`),'secondary small')),
     E('div',{class:'token-chain spaced'},...(selected.actions||[]).map((a,i)=>E('span',{class:'token',title:`动作 ${i+1}`,style:`border-left:3px solid ${colorFor(a)}`},a))))));
 }
 
