@@ -1,5 +1,7 @@
 # OrthoTrace Explorer — 现场演示
 
+在线地址：**https://orthotrace-demo.pages.dev/#view=v2**（Cloudflare Pages）。无需启动本地服务。
+
 ## Windows 启动
 
 双击项目根目录 `Start Demo.cmd`，保持服务窗口打开。或在项目根目录运行：
@@ -41,4 +43,8 @@ node explorer/check-demo.cjs
 
 所有前端资源位于 `explorer/dist/`。原版 HTML/CSS/JS 备份位于 `explorer/.demo-backup/`。核心算法、定稿结果与原始 JSON 数据未修改。
 
-这是本地现场演示版本，尚未部署公网。若部署纯静态站点，保留上述数据可用范围说明。
+## 更新线上版本
+
+在 Cloudflare 控制台进入 **Workers & Pages → orthotrace-demo → Create a new deployment**，选择 Production，上传 `explorer/dist/` 文件夹或其内容的 ZIP，然后部署。ZIP 根目录必须直接包含 `index.html`、`app.js`、`styles.css`、`assets/` 和 `data/`。
+
+当前使用 Direct Upload，不会随 GitHub 提交自动更新。线上部署为纯静态版本，数据可用范围如上；无需上传原始 Parquet、Python 服务或整个仓库。

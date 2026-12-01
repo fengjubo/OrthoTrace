@@ -64,6 +64,8 @@
 
 ## Quickstart: Run the Interactive Demo (Out-of-the-Box)
 
+**Online demo:** [OrthoTrace Explorer](https://orthotrace-demo.pages.dev/#view=v2), hosted on Cloudflare Pages. The online version includes all trace summaries and bundled evidence snapshots; the optional full-Parquet API is local-only.
+
 The interactive Explorer (`explorer/dist/`) has **zero npm/CDN dependencies** and bundles all 10,038 trace summaries, 27 v2 stable rules, 5 curated `smolagents_code` AST before/after comparisons, and 27 offline evidence snapshots:
 
 ```bash
