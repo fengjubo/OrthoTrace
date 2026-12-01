@@ -1,7 +1,7 @@
 % !TEX program = xelatex
 % ==============================================================================
 % OrthoTrace — A1 Landscape Academic Conference Poster (841mm x 594mm)
-% Strictly >= 22pt typography throughout; ICML-inspired editorial layout
+% Strictly >= 22pt body/table typography; 100% lossless vector output
 % Compile: cd poster && xelatex orthotrace_poster.tex && xelatex orthotrace_poster.tex
 % ==============================================================================
 \documentclass{article}
@@ -52,11 +52,12 @@
 \usepackage{microtype}
 
 % ==============================================================================
-% Easy-to-Swap User Assets (Edit these 3 lines to update logo or method diagram)
+% Easy-to-Swap User Assets
 % ==============================================================================
 \newcommand{\MethodFigurePath}{../figures_poster/OrthoTrace_Method_Editable_EN.pdf}
-\newcommand{\SJTULogoPath}{} % e.g., {sjtu_logo.png}
+\newcommand{\SJTULogoPath}{sjtu_logo.pdf}
 \newcommand{\RepoURL}{https://github.com/fengjubo/OrthoTrace}
+\newcommand{\VoteURL}{https://oc.sjtu.edu.cn/courses/93474/discussion_topics}
 
 % ==============================================================================
 % Editorial Academic Color System (ICML-inspired desaturated palette)
@@ -66,7 +67,6 @@
 \definecolor{InkDark}{HTML}{1F2933}
 \definecolor{InkMuted}{HTML}{4B5563}
 \definecolor{RuleGray}{HTML}{D0D7E2}
-\definecolor{PillarRule}{HTML}{CBD5E1}
 \definecolor{SubtleBg}{HTML}{FAF8F3}
 
 % Section 1: Rose / Terracotta (Motivation & Audit)
@@ -108,18 +108,26 @@
 \definecolor{TblHeaderBg}{HTML}{EEF3F8}
 \definecolor{TblHighlight}{HTML}{E8F3EC}
 \definecolor{TblHighlightBlue}{HTML}{EAF2FA}
-\definecolor{TblHighlightSoft}{HTML}{F6F8FB}
+\definecolor{TblHighlightSoft}{HTML}{EFEAF7}
 
 % ==============================================================================
 % Typography Helpers (Strict >= 22pt Floor)
 % ==============================================================================
 \newcommand{\BodyFont}{\fontsize{22.5pt}{27pt}\selectfont\color{InkDark}}
-\newcommand{\CompactFont}{\fontsize{22pt}{26pt}\selectfont\color{InkDark}}
+\newcommand{\CompactFont}{\fontsize{22pt}{26.2pt}\selectfont\color{InkDark}}
 \newcommand{\TableFont}{\fontsize{22pt}{25.5pt}\selectfont\color{InkDark}}
 \newcommand{\CardTitleFont}{\fontsize{26pt}{29.5pt}\selectfont\bfseries}
 \newcommand{\SubHdrFont}{\fontsize{22.5pt}{26pt}\selectfont\bfseries\color{NavyTitle}}
-\newcommand{\PillarNumFont}{\fontsize{25pt}{27pt}\selectfont\bfseries}
-\newcommand{\PillarTitleFont}{\fontsize{22.5pt}{26.5pt}\selectfont\InterSemiBold\color{NavyTitle}}
+\newcommand{\PillarNumFont}{\fontsize{24pt}{27pt}\selectfont\bfseries}
+\newcommand{\PillarTitleFont}{\fontsize{22.5pt}{27pt}\selectfont\InterSemiBold\color{NavyTitle}}
+\newcommand{\CourseFont}{\fontsize{21pt}{25.5pt}\selectfont\InterMedium\color{InkMuted}}
+\newfontfamily\GroupDisplayFont{Inter-SemiBold.otf}[
+  Path = /usr/local/texlive/2025/texmf-dist/fonts/opentype/public/inter/,
+  LetterSpace = -1.5,
+]
+\newcommand{\GroupBadgeFont}{\fontsize{40pt}{43pt}\selectfont\GroupDisplayFont\color{NavyTitle}}
+\newcommand{\QRTitleFont}{\fontsize{19.5pt}{21pt}\selectfont\InterSemiBold\color{NavyTitle}}
+\newcommand{\QRSubFont}{\fontsize{18pt}{19.5pt}\selectfont\color{InkMuted}}
 \newcommand{\Code}[1]{{\ttfamily\color{NavyTitle}#1}}
 
 % Clean compact bullet list at >= 22pt
@@ -127,7 +135,7 @@
 \setlist[pitemize]{
   label=\raisebox{0.18ex}{\tiny$\blacksquare$},
   leftmargin=1.05em,
-  itemsep=2.3mm,
+  itemsep=2.0mm,
   topsep=0.5mm,
   parsep=0pt,
   partopsep=0pt
@@ -163,7 +171,7 @@
   after skip=0pt,
 }
 
-% Left-bar academic callout (zero box outline, pure editorial bar)
+% Left-bar academic callout (reserved ONLY for key headline insights)
 \newcommand{\InsightBox}[3]{%
   \begin{tcolorbox}[
     enhanced,
@@ -173,12 +181,30 @@
     sharp corners,
     left=5mm,
     right=4.5mm,
-    top=2.8mm,
-    bottom=2.8mm,
+    top=3mm,
+    bottom=3mm,
     before skip=0pt,
     after skip=0pt,
   ]
   \raggedright\CompactFont #3
+  \end{tcolorbox}%
+}
+
+% Soft tinted note box (clean subtle box WITHOUT heavy left vertical bar)
+\newcommand{\SoftNoteBox}[2]{%
+  \begin{tcolorbox}[
+    enhanced,
+    frame hidden,
+    colback=#1,
+    arc=2mm,
+    left=4.5mm,
+    right=4.5mm,
+    top=3mm,
+    bottom=3mm,
+    before skip=0pt,
+    after skip=0pt,
+  ]
+  \raggedright\CompactFont #2
   \end{tcolorbox}%
 }
 
@@ -191,242 +217,256 @@
 
 \begin{tikzpicture}[remember picture, overlay]
   % ----------------------------------------------------------------------------
-  % Canvas anchor: top-left of usable area = (14mm, -10mm), width = 813mm
+  % Canvas anchor: top-left of usable area = (14mm, -9mm), width = 813mm
   % ----------------------------------------------------------------------------
-  \coordinate (UL) at ([xshift=14mm, yshift=-10mm]current page.north west);
+  \coordinate (UL) at ([xshift=14mm, yshift=-9mm]current page.north west);
 
   % ============================================================================
-  % 1. HEADER BAND (Height = 50mm, Width = 813mm)
+  % 1. HEADER BAND (Height = 52mm, Width = 813mm)
+  % Left: Course (larger 25.5pt, 3 uniform lines) + Larger Code QR + Vote QR
+  % Center: Title + Authors + Affiliation
+  % Right: Lossless Vector SJTU Red Logo
   % ============================================================================
-  % Left: Course/Team typographic badge + QR Code
   \node[anchor=north west, inner sep=0pt] (HDR_LEFT) at (UL) {%
-    \begin{minipage}[c][50mm][c]{126mm}
-      \begin{tabular}{@{}m{74mm}@{\hspace{5mm}}m{42mm}@{}}
-        \raisebox{-15mm}{\color{NavyTitle}\rule{2.4mm}{34mm}}\hspace{4mm}%
-        \begin{minipage}[c]{65mm}
-          {\fontsize{24pt}{28pt}\selectfont\bfseries\color{NavyTitle}AI3602}\\[1.4mm]
-          {\fontsize{22pt}{25pt}\selectfont\InterSemiBold\color{InkDark}Data Mining}\\[1.4mm]
-          {\fontsize{22pt}{25pt}\selectfont\color{InkMuted}Group 30 · 2026}
-        \end{minipage}
+    \begin{minipage}[c][52mm][c]{201mm}
+      \begin{tabular}{@{}m{108mm}@{\hspace{3mm}}m{41mm}@{\hspace{3mm}}m{45mm}@{}}
+        {\raggedright
+          {\CourseFont AI3602\\Data Analytics \& Mining}\\[2.8mm]
+          {\GroupBadgeFont Group 30}}
         &
         \centering
-        \qrcode[height=32mm]{\RepoURL}\\[1.5mm]
-        {\fontsize{22pt}{24pt}\selectfont\InterSemiBold\color{NavyTitle}Code}
+        \qrcode[height=34mm]{\RepoURL}\\[0.8mm]
+        {\QRTitleFont Code}\\[-0.4mm]
+        {\QRSubFont (GitHub)}
+        &
+        \centering
+        \qrcode[height=34mm]{\VoteURL}\\[0.8mm]
+        {\QRTitleFont Vote for us}\\[-0.4mm]
+        {\QRSubFont (Canvas)}
       \end{tabular}
     \end{minipage}%
   };
 
   % Center: Paper Title + Authors + Affiliation
-  \node[anchor=north, inner sep=0pt] (HDR_CENTER) at ([xshift=412mm]UL) {%
-    \begin{minipage}[c][50mm][c]{562mm}
+  \node[anchor=north west, inner sep=0pt] (HDR_CENTER) at ([xshift=204mm]UL) {%
+    \begin{minipage}[c][52mm][c]{472mm}
       \centering
-      {\fontsize{43pt}{50pt}\selectfont\bfseries\color{NavyTitle}%
+      {\fontsize{37.5pt}{44pt}\selectfont\bfseries\color{NavyTitle}%
         OrthoTrace: Cross-Framework Alignment and\\[1.2mm]
         Fixed-Effect Pattern Mining for LLM Agent Trajectories}\\[3.8mm]
-      {\fontsize{25pt}{29pt}\selectfont\InterSemiBold\color{InkDark}%
+      {\fontsize{24pt}{28pt}\selectfont\InterSemiBold\color{InkDark}%
         Jubo Feng\qquad Kaijie Pang}\qquad
-      {\fontsize{23.5pt}{28pt}\selectfont\color{InkMuted}%
+      {\fontsize{23pt}{27pt}\selectfont\color{InkMuted}%
         Shanghai Jiao Tong University}
     \end{minipage}%
   };
 
-  % Right: SJTU Crest / Logo Placeholder (auto-renders PNG if \SJTULogoPath is set)
+  % Right: Lossless Vector SJTU Red Logo
   \node[anchor=north east, inner sep=0pt] (HDR_RIGHT) at ([xshift=813mm]UL) {%
-    \begin{minipage}[c][50mm][c]{104mm}
+    \begin{minipage}[c][52mm][c]{132mm}
       \centering
-      \ifdefempty{\SJTULogoPath}{%
-        \begin{tcolorbox}[
-          enhanced,
-          width=98mm,
-          height=43mm,
-          valign=center,
-          halign=center,
-          colback=SubtleBg,
-          frame hidden,
-          borderline={1.2pt}{0pt}{RuleGray, dashed},
-          arc=3mm,
-          left=2mm, right=2mm, top=2mm, bottom=2mm,
-          before skip=0pt, after skip=0pt,
-        ]
-          {\fontsize{22pt}{26pt}\selectfont\InterSemiBold\color{NavyTitle}SJTU Crest / Logo}\\[1.5mm]
-          {\fontsize{22pt}{25pt}\selectfont\color{InkMuted}(Drop PNG)}
-        \end{tcolorbox}%
-      }{%
-        \includegraphics[height=43mm, width=98mm, keepaspectratio]{\SJTULogoPath}%
-      }
+      \includegraphics[width=130mm, height=40mm, keepaspectratio]{\SJTULogoPath}
     \end{minipage}%
   };
 
   % Crisp Navy rule below header
   \draw[line width=1.3pt, color=NavyTitle]
-    ([yshift=-52mm]UL) -- ([xshift=813mm, yshift=-52mm]UL);
+    ([yshift=-53.5mm]UL) -- ([xshift=813mm, yshift=-53.5mm]UL);
 
   % ============================================================================
-  % 2. THREE CORE CONTRIBUTIONS EDITORIAL RAIL (y = -53.5mm, Height = 21.5mm)
-  % Clean scholarly teleprompter strip — NO KPI cards, NO explanatory prose
+  % 2. THREE CORE CONTRIBUTIONS STRIP (Centered mathematically between -53.5mm and -78.5mm)
+  % Each pillar centered over its corresponding column below (Left / Center / Right)
   % ============================================================================
-  \node[anchor=north west, inner sep=0pt] (PILLARS) at ([yshift=-53.5mm]UL) {%
-    \begin{minipage}[c][21.5mm][c]{813mm}
-      \begin{tabular}{@{}m{257mm}@{\hspace{7mm}}c@{\hspace{7mm}}m{261mm}@{\hspace{7mm}}c@{\hspace{7mm}}m{261mm}@{}}
-        % Pillar 01
-        \begin{minipage}[c]{257mm}
-          \begin{tabular}{@{}m{14mm}@{\hspace{3mm}}m{238mm}@{}}
-            {\PillarNumFont\color{RoseAccent}01} &
-            {\raggedright\PillarTitleFont Audit \& Align Heterogeneous\\Agent Trajectories}
-          \end{tabular}
-        \end{minipage}
-        &
-        {\color{PillarRule}\rule{0.9pt}{13mm}}
-        &
-        % Pillar 02
-        \begin{minipage}[c]{261mm}
-          \begin{tabular}{@{}m{14mm}@{\hspace{3mm}}m{242mm}@{}}
-            {\PillarNumFont\color{BlueAccent}02} &
-            {\raggedright\PillarTitleFont Disentangle Behavioral Signals\\from Contextual Confounders}
-          \end{tabular}
-        \end{minipage}
-        &
-        {\color{PillarRule}\rule{0.9pt}{13mm}}
-        &
-        % Pillar 03
-        \begin{minipage}[c]{261mm}
-          \begin{tabular}{@{}m{14mm}@{\hspace{3mm}}m{242mm}@{}}
-            {\PillarNumFont\color{SageAccent}03} &
-            {\raggedright\PillarTitleFont Discover Robust, Transferable \&\\Traceable Behavioral Patterns}
-          \end{tabular}
-        \end{minipage}
-      \end{tabular}
+  \node[anchor=center, inner sep=0pt] at ([xshift=121mm, yshift=-66mm]UL) {%
+    \begin{minipage}{242mm}
+      \centering
+      {\PillarNumFont\color{RoseAccent}01}\;\,{\fontsize{22pt}{26.5pt}\selectfont\InterSemiBold\color{NavyTitle}Audit multi-framework agent logs and unify}\\
+      {\fontsize{22pt}{26.5pt}\selectfont\InterSemiBold\color{NavyTitle}hidden code actions into a shared representation}
+    \end{minipage}%
+  };
+  \node[anchor=center, inner sep=0pt] at ([xshift=406.5mm, yshift=-66mm]UL) {%
+    \begin{minipage}{285mm}
+      \centering
+      {\PillarNumFont\color{BlueAccent}02}\;\,{\fontsize{22pt}{26.5pt}\selectfont\InterSemiBold\color{NavyTitle}Propose a fixed-effect pairwise model that removes}\\
+      {\fontsize{22pt}{26.5pt}\selectfont\InterSemiBold\color{NavyTitle}task difficulty and framework bias without test-time metadata}
+    \end{minipage}%
+  };
+  \node[anchor=center, inner sep=0pt] at ([xshift=693mm, yshift=-66mm]UL) {%
+    \begin{minipage}{240mm}
+      \centering
+      {\PillarNumFont\color{SageAccent}03}\;\,{\fontsize{22pt}{26.5pt}\selectfont\InterSemiBold\color{NavyTitle}Validate generalization on unseen frameworks and build}\\
+      {\fontsize{22pt}{26.5pt}\selectfont\InterSemiBold\color{NavyTitle}an interactive explorer to verify findings in raw logs}
     \end{minipage}%
   };
 
-  % Subtle bottom hairline closing the 3-pillar editorial rail
+  % Subtle bottom hairline closing the 3-pillar strip
   \draw[line width=0.8pt, color=RuleGray]
-    ([yshift=-76.5mm]UL) -- ([xshift=813mm, yshift=-76.5mm]UL);
+    ([yshift=-78.5mm]UL) -- ([xshift=813mm, yshift=-78.5mm]UL);
 
   % ============================================================================
-  % 3. UPPER BAND (y = -83mm, Height = 236mm)
-  % Columns: Left 264mm | gutter 8mm | Center 283mm | gutter 8mm | Right 250mm
+  % 3. UPPER BAND (y = -84mm, Height = 236mm)
+  % Columns: Left 242mm | gutter 6.5mm | Center 330mm | gutter 6.5mm | Right 228mm
   % ============================================================================
-  \coordinate (UP) at ([yshift=-83mm]UL);
+  \coordinate (UP) at ([yshift=-84mm]UL);
 
-  % --- Upper-Left Top: Motivation (264mm x 110mm) ---
+  % --- Upper-Left Top: Motivation (242mm x 131mm) ---
   \node[anchor=north west, inner sep=0pt] at (UP) {%
-    \begin{minipage}{264mm}
-      \begin{PosterCard}{RoseHdrBg}{RoseHdrText}{RoseBorder}{110mm}{Motivation: Dual Traps in Agent Logs}
+    \begin{minipage}{242mm}
+      \begin{tcolorbox}[
+        enhanced,
+        colback=white,
+        colframe=RoseBorder,
+        colbacktitle=RoseHdrBg,
+        coltitle=RoseHdrText,
+        boxrule=1.1pt,
+        titlerule=0.8pt,
+        titlerule style={RoseBorder},
+        arc=3mm,
+        outer arc=3mm,
+        left=4.5mm,
+        right=4.5mm,
+        top=3.2mm,
+        bottom=3.5mm,
+        toptitle=2.4mm,
+        bottomtitle=2.4mm,
+        halign title=center,
+        fonttitle=\CardTitleFont,
+        title={Motivation: Three Traps\\Causing Naive Mining to Fail},
+        height=131mm,
+        valign=top,
+        before skip=0pt,
+        after skip=0pt,
+      ]
         \raggedright\CompactFont
-        \begin{pitemize}
-          \item {\bfseries Dirty Labels:} Auditing 10,038 traces fixes {\bfseries 622} outcomes (SWE-bench {\bfseries 92\%$\rightarrow$61.1\%}) \& {\bfseries 482} models; 0 replicates.
-          \item {\bfseries 24.2\% Invisible Code:} \Code{smolagents\_code} hides Python tools ({\bfseries 0\%} recovery; {\bfseries 26.3\%} fake timeouts); 23.5k bash opaque.
-          \item {\bfseries Simpson's Paradox:} {\bfseries 57.1\%} (173/303) of pooled motifs distort within context; 8/11 retrieval motifs flip sign.
+        \begin{pitemize}[leftmargin=0.9em, itemsep=1.6mm]
+          \item {\bfseries False Labels:} 622 wrong outcomes (SWE-bench {\bfseries 92\% $\rightarrow$ 61.1\%}) and 482 mislabeled model tags across 10k traces.
+          \item {\bfseries Hidden Actions:} 24.2\% of traces bury tool calls in Python code (0\% parsed), and 23.5k bash calls lack action labels.
+          \item {\bfseries Reversed Patterns (Simpson's Paradox):} {\bfseries 57.1\%} of pooled patterns fail within-task --- 8/11 helpful search habits look like failures when pooled.
         \end{pitemize}
-        \vspace{2mm}
+        \vspace{2.2mm}
         \InsightBox{RoseAccent}{RoseTint}{%
-          {\bfseries Diagnosis:} Over half of pooled ``failure patterns'' are task-difficulty or harness illusions.%
+          {\bfseries Diagnosis:} Over half of pooled ``failure patterns'' are illusions caused by task difficulty and framework bias.%
         }
-      \end{PosterCard}
+      \end{tcolorbox}
     \end{minipage}%
   };
 
-  % --- Upper-Left Bottom: Evidence Fig 1 (264mm x 120mm, 1:1 physical figure) ---
-  \node[anchor=north west, inner sep=0pt] at ([yshift=-116mm]UP) {%
-    \begin{minipage}{264mm}
-      \begin{PosterCard}{RoseHdrBg}{RoseHdrText}{RoseBorder}{120mm}{Evidence: Data Audit \& Code Alignment}
-        \centering
-        \vspace{-0.5mm}
-        \includegraphics[width=248mm, height=94mm, keepaspectratio]{figures_en/poster_fig1_en.pdf}
-      \end{PosterCard}
-    \end{minipage}%
-  };
-
-  % --- Upper-Center: Method Two-Stage Pipeline (283mm x 236mm) ---
-  \node[anchor=north west, inner sep=0pt] at ([xshift=272mm]UP) {%
-    \begin{minipage}{283mm}
-      \begin{PosterCard}{BlueHdrBg}{BlueHdrText}{BlueBorder}{236mm}{Method: OrthoTrace Two-Stage Pipeline}
+  % --- Upper-Left Bottom: Evidence Fig 1 (242mm x 99.5mm) ---
+  \node[anchor=north west, inner sep=0pt] at ([yshift=-136.5mm]UP) {%
+    \begin{minipage}{242mm}
+      \begin{PosterCard}{RoseHdrBg}{RoseHdrText}{RoseBorder}{99.5mm}{Evidence: Audit \& Alignment}
         \centering
         \vspace{0.5mm}
-        \includegraphics[width=268mm, height=122mm, keepaspectratio, trim=0pt 40pt 0pt 32pt, clip]{\MethodFigurePath}
-
-        \vspace{4.2mm}
-        \InsightBox{BlueAccent}{BlueTint}{%
-          {\bfseries Stage 1 · Cross-Framework Alignment ($\boldsymbol{\phi}_i \in \mathbb{R}^{415}$):}
-          AST lifting ({\bfseries 0\%$\rightarrow$95.9\%}), 3-way bash split ({\bfseries 81.4\%}), 412 ordered 1--3 motifs $+$ {\bfseries 3 length-free primitives} (\Code{repeat\_stag}, \Code{novel\_target}, \Code{error\_stag}).%
-        }
-        \vspace{3.2mm}
-        \InsightBox{SageAccent}{SageTint}{%
-          {\bfseries Stage 2 · Fixed-Effect Deconfounding:}
-          Within-task pairing cancels $\alpha_t$; train-only nuisance $\boldsymbol{\eta}$ absorbs context bias; drop $\boldsymbol{\eta}$ at test for $s(T)=\hat{\mathbf{w}}^\top\boldsymbol{\phi}(T)$ ({\bfseries zero test metadata}, {\bfseries \$0 LLM}).%
-        }
+        \includegraphics[width=228mm, height=75.5mm, keepaspectratio]{figures_en/poster_fig1_en.pdf}
       \end{PosterCard}
     \end{minipage}%
   };
 
-  % --- Upper-Right: Theory (250mm x 236mm) ---
-  \node[anchor=north west, inner sep=0pt] at ([xshift=563mm]UP) {%
-    \begin{minipage}{250mm}
-      \begin{PosterCard}{IndigoHdrBg}{IndigoHdrText}{IndigoBorder}{236mm}{Theory: Asymmetric Fixed-Effect Absorption}
+  % --- Upper-Center: Enlarged Method Two-Stage Pipeline (330mm x 236mm) ---
+  \node[anchor=north west, inner sep=0pt] at ([xshift=248.5mm]UP) {%
+    \begin{minipage}{330mm}
+      \begin{tcolorbox}[
+        enhanced,
+        colback=white,
+        colframe=BlueBorder,
+        colbacktitle=BlueHdrBg,
+        coltitle=BlueHdrText,
+        boxrule=1.1pt,
+        titlerule=0.8pt,
+        titlerule style={BlueBorder},
+        arc=3mm,
+        outer arc=3mm,
+        left=4mm,
+        right=4mm,
+        top=4mm,
+        bottom=4.5mm,
+        toptitle=2.8mm,
+        bottomtitle=2.8mm,
+        halign title=center,
+        fonttitle=\CardTitleFont,
+        title={Method: OrthoTrace Two-Stage Pipeline},
+        height=236mm,
+        valign=top,
+        before skip=0pt,
+        after skip=0pt,
+      ]
+        \centering
+        \vspace{1.5mm}
+        \includegraphics[width=318mm, height=150mm, keepaspectratio, trim=0pt 32pt 0pt 24pt, clip]{\MethodFigurePath}
+
+        \vspace{6.5mm}
+        \SoftNoteBox{BlueTint}{%
+          {\bfseries End-to-End Pipeline:} Stage 1 aligns 5 heterogeneous harnesses into $\symbfit{\phi}_i \in \mathbb{R}^{415}$ (412 ordered 1--3 motifs $+$ 3 length-free primitives) with zero harness metadata. Stage 2 pairs within-task traces to cancel $\alpha_t$, absorbs context bias into train-only $\symbfit{\eta}$, and discards $\symbfit{\eta}$ at test time ({\bfseries zero test metadata, \$0 LLM cost}).%
+        }
+      \end{tcolorbox}
+    \end{minipage}%
+  };
+
+  % --- Upper-Right: Theory (228mm x 236mm) ---
+  \node[anchor=north west, inner sep=0pt] at ([xshift=585mm]UP) {%
+    \begin{minipage}{228mm}
+      \begin{PosterCard}{IndigoHdrBg}{IndigoHdrText}{IndigoBorder}{236mm}{Theory: Fixed-Effect Absorption}
         \raggedright\CompactFont
-        {\bfseries Within-Task Fixed-Effect Elimination.} Estimating 637 task effects $\alpha_t$ incurs Neyman--Scott bias. Differencing pairs $(i,j)\in\mathcal{P}_t$ cancels $\alpha_t$ algebraically:
-        \vspace{-1.5mm}
+        {\bfseries Within-Task Elimination.} Estimating 637 task effects $\alpha_t$ incurs Neyman--Scott bias. Pairing $(i,j)\in\mathcal{P}_t$ cancels $\alpha_t$ algebraically:
+        \vspace{0.5mm}
         \[
-          s_i - s_j = \mathbf{w}^\top(\boldsymbol{\phi}_i - \boldsymbol{\phi}_j) + \Delta\eta_{ij},
-          \quad \Delta\eta_{ij} = \eta_{c_i} - \eta_{c_j}
+          s_i - s_j = \mathbf{w}^\top \Delta\phi_{ij} + \symbfit{\eta}^\top \Delta e_{ij}
         \]
-        \vspace{-2.5mm}
+        \vspace{0.5mm}
 
-        {\bfseries Strictly Convex Fixed-Effect Objective.} With task-equal weights $w_{ij} = \frac{1}{|\mathcal{T}|\,|\mathcal{P}_t|}$ and $\lambda_2 \gg \varepsilon = 10^{-4}$:
-        \vspace{-1.5mm}
+        {\bfseries Strictly Convex Objective.} With task-equal weights $w_{ij}$ and $\lambda_2 \gg \varepsilon = 10^{-4}$:
+        \vspace{0.5mm}
         \[
-          \min_{\mathbf{w},\boldsymbol{\eta}}
-          \sum_{t}\!\sum_{(i,j)\in\mathcal{P}_t} w_{ij}\log\!\big(1+e^{-\mathbf{w}^\top\Delta\boldsymbol{\phi}_{ij}-\Delta\eta_{ij}}\big)
-          + \frac{\lambda_2}{2}\|\mathbf{w}\|_2^2 + \frac{\varepsilon}{2}\|\boldsymbol{\eta}\|_2^2
+          \min_{\mathbf{w}, \symbfit{\eta}}
+          \sum_{t,(i,j)} w_{ij} \log\!\left(1 + e^{-(s_i - s_j)}\right)
+          + \frac{\lambda_2}{2}\|\mathbf{w}\|_2^2 + \frac{\varepsilon}{2}\|\symbfit{\eta}\|_2^2
         \]
-        \vspace{-2.5mm}
+        \vspace{0.5mm}
 
-        {\bfseries Closed-Form Variance Routing.} Any context-explainable proxy shift $\Delta$ splits by inverse penalty:
-        \vspace{-1.5mm}
+        {\bfseries Closed-Form Variance Routing.} Any context proxy shift $\Delta$ splits by inverse penalty:
+        \vspace{0.5mm}
         \[
-          w_k^* = \frac{\varepsilon}{\lambda_2+\varepsilon}\Delta\ (<1\%),
-          \qquad
+          w_k^* = \frac{\varepsilon}{\lambda_2+\varepsilon}\Delta\ (<1\%), \quad
           \eta_c^* = \frac{\lambda_2}{\lambda_2+\varepsilon}\Delta\ (>99\%)
         \]
-        \vspace{-1mm}
+        \vspace{2.5mm}
 
         \InsightBox{IndigoAccent}{IndigoTint}{%
-          {\bfseries >99\% shortcut bias routes into $\boldsymbol{\eta}$} ({\bfseries OrthoTrace-Ridge}). {\bfseries OrthoTrace-Sparse} refits 30 $\ell_1$-selected rules unbiasedly; {\bfseries OrthoTrace-XGB} injects $\hat{\boldsymbol{\eta}}$ via 3-round \Code{base\_margin} BCD.%
+          {\bfseries >99\% shortcut bias} routes into $\symbfit{\eta}$ (OrthoTrace-Ridge). OrthoTrace-Sparse refits 30 $\ell_1$-selected rules unbiasedly; OrthoTrace-XGB injects $\hat{\symbfit{\eta}}$ via 3-round \Code{base\_margin} BCD.%
         }
       \end{PosterCard}
     \end{minipage}%
   };
 
   % ============================================================================
-  % 4. LOWER BAND (y = -327mm, Height = 247mm — Full space without heavy footer)
+  % 4. LOWER BAND (y = -327mm, Height = 248mm)
   % Columns: Left 256mm | gutter 8mm | Center 301mm | gutter 8mm | Right 240mm
   % ============================================================================
   \coordinate (LO) at ([yshift=-327mm]UL);
 
-  % --- Lower-Left: Robust Pattern Recovery (256mm x 247mm) ---
+  % --- Lower-Left: Robust Pattern Recovery (256mm x 248mm) ---
   \node[anchor=north west, inner sep=0pt] at (LO) {%
     \begin{minipage}{256mm}
-      \begin{PosterCard}{SageHdrBg}{SageHdrText}{SageBorder}{247mm}{Robust Pattern Recovery}
+      \begin{PosterCard}{SageHdrBg}{SageHdrText}{SageBorder}{248mm}{Robust Pattern Recovery}
         \centering
         \vspace{0.5mm}
-        \includegraphics[width=243mm, height=145mm, keepaspectratio]{figures_en/poster_fig_stress_en.pdf}
+        \includegraphics[width=242mm, height=154mm, keepaspectratio]{figures_en/poster_fig_stress_en.pdf}
 
         \vspace{5mm}
-        \InsightBox{SageAccent}{SageTint}{%
-          {\bfseries Zero False Context Hits:} Under strong Joint confounding ($s=3.0$), {\bfseries OrthoTrace-Ridge}, {\bfseries -Sparse}, and {\bfseries -XGB} all hold {\bfseries 1.000} Precision@4 ({\bfseries 0.000} False Context@4), while Old CAB ({\bfseries 0.025}), Pooled LogReg ({\bfseries 0.000}), and Native XGBRanker ({\bfseries 0.000}) collapse. Plugging fixed effects into GBDTs lifts XGBRanker {\bfseries 0.000$\rightarrow$1.000}.%
+        \SoftNoteBox{SageTint}{%
+          {\bfseries Decoy-Proof Recovery:} On real traces injected with 4 true patterns and 4 context decoys, strong confounding ($s=3.0$) forces all baselines onto spurious shortcuts ($\le 0.025$). Every OrthoTrace variant still recovers {\bfseries 4/4} true patterns, and injecting $\hat{\symbfit{\eta}}$ via \Code{base\_margin} rescues GBDTs ({\bfseries 0.000$\rightarrow$1.000}).%
         }
       \end{PosterCard}
     \end{minipage}%
   };
 
-  % --- Lower-Center: Cross-Harness Generalization + Alignment Ablation (301mm x 247mm) ---
+  % --- Lower-Center: Cross-Harness Generalization + Alignment Ablation (301mm x 248mm) ---
   \node[anchor=north west, inner sep=0pt] at ([xshift=264mm]LO) {%
     \begin{minipage}{301mm}
-      \begin{PosterCard}{SageHdrBg}{SageHdrText}{SageBorder}{247mm}{Cross-Harness Generalization (3-Seed LOHO OOD)}
+      \begin{PosterCard}{SageHdrBg}{SageHdrText}{SageBorder}{248mm}{Cross-Harness Generalization (3-Seed LOHO OOD)}
         \centering
         \TableFont
-        \renewcommand{\arraystretch}{1.18}
+        \renewcommand{\arraystretch}{1.24}
         \setlength{\tabcolsep}{3.5pt}
         \begin{tabularx}{\linewidth}{Xcccccc}
           \toprule
@@ -447,17 +487,17 @@
           \bottomrule
         \end{tabularx}
 
-        \vspace{4mm}
+        \vspace{5.5mm}
         \InsightBox{SageAccent}{SageTint}{%
-          OrthoTrace wins {\bfseries every held-out harness} and both macro metrics: {\bfseries OrthoTrace-Ridge} leads TH ({\bfseries 0.630}; {\bfseries +4.3 pp} over Native XGB on unseen code); {\bfseries OrthoTrace-XGB} leads TH$_{\text{len}}$ ({\bfseries 0.662}, {\bfseries +6.0 pp} vs.\ LogReg).%
+          OrthoTrace wins every held-out harness and both macro metrics: OrthoTrace-Ridge leads TH ({\bfseries 0.630}; {\bfseries +4.3 pp} over Native XGB on unseen code); OrthoTrace-XGB leads TH$_{\text{len}}$ ({\bfseries 0.662}, {\bfseries +5.9 pp} vs.\ LogReg).%
         }
 
-        \vspace{6mm}
+        \vspace{7.5mm}
         \raggedright
         {\SubHdrFont Cross-Framework Alignment Ablation {\InterMedium\color{InkMuted}(3-Seed Mean)}}\\[2.5mm]
         \centering
         \TableFont
-        \renewcommand{\arraystretch}{1.20}
+        \renewcommand{\arraystretch}{1.24}
         \setlength{\tabcolsep}{7pt}
         \begin{tabularx}{\linewidth}{Xrrrr}
           \toprule
@@ -474,18 +514,18 @@
     \end{minipage}%
   };
 
-  % --- Lower-Right: Stable Behavioral Patterns & Traceability (240mm x 247mm) ---
+  % --- Lower-Right: Stable Behavioral Patterns & Traceability (240mm x 248mm) ---
   \node[anchor=north west, inner sep=0pt] at ([xshift=573mm]LO) {%
     \begin{minipage}{240mm}
-      \begin{PosterCard}{SandHdrBg}{SandHdrText}{SandBorder}{247mm}{Stable Patterns \& Traceability}
+      \begin{PosterCard}{SandHdrBg}{SandHdrText}{SandBorder}{248mm}{Stable Patterns \& Traceability}
         \centering
         \vspace{0.5mm}
-        \includegraphics[width=225mm, height=143mm, keepaspectratio]{figures_en/poster_fig_rules_en.pdf}
+        \includegraphics[width=225mm, height=148mm, keepaspectratio]{figures_en/poster_fig_rules_en.pdf}
 
-        \vspace{4.5mm}
-        \InsightBox{SandAccent}{SandTint}{%
-          {\bfseries Raw-Log Boundary (\Code{django-15315}):} \Code{exit code 0} hides \Code{Assertion failed} in stdout (bug repro only).\\[1.5mm]
-          {\bfseries OrthoTrace Explorer:} Zero-dependency interactive web system over {\bfseries 10,038 traces} \& {\bfseries 27 zero-conflict rules} — one-click drill-down to AST diffs and raw Parquet spans.%
+        \vspace{4mm}
+        \SoftNoteBox{SandTint}{%
+          {\bfseries Key Takeaway:} Blind retries and error loops drive failure, whereas grounded search--read--test cycles predict success across all seeds.\\[2mm]
+          {\bfseries Live Demo --- OrthoTrace Explorer:} Try our interactive web demo on-site to explore all 10,038 traces \& 27 rules, with one-click drill-down to AST diffs and raw logs.%
         }
       \end{PosterCard}
     \end{minipage}%

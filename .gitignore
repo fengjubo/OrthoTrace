@@ -48,3 +48,10 @@ explorer/.openai/
 /PHASE2_NOTES.md
 /RESEARCH_NOTES.md
 /RESEARCH_REPORT.md
+
+# Local poster drafts, scratch notes, and unreferenced raw assets
+/poster/*.pptx
+/poster/method.png
+/poster/550a4495bd28ac0cb6b6414862c2da35.jpg
+/poster/修改要求*.txt
+/figures_poster/sjtu-vi-logo-red.svg

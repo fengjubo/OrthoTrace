@@ -111,7 +111,7 @@ def style_grid(ax, axis="y"):
 
 
 # ---------------------------------------------------------------------------
-# Fig 1 (Upper-Left): 1:1 Physical Size = 248mm x 94mm (9.76 x 3.70 in)
+# Fig 1 (Upper-Left): 1:1 Physical Size = 229mm x 101mm (9.02 x 3.98 in)
 # (a) Audited Success Rate across 6 benchmarks (SWE 92% -> 61%)
 # (b) Code Action Recovery (AST 95.9% & SWE bash 81.4% split)
 # ---------------------------------------------------------------------------
@@ -126,9 +126,9 @@ def make_fig1_en():
     overall_ast = audit_v2["smolagents_ast"]["recovery_by_benchmark"]["OVERALL"]["recovered_nonfinish_rate"] * 100.0
     split_rates = audit_v2["swebench_code_other_split"]["rates"]
 
-    fig = plt.figure(figsize=(9.76, 3.70))
+    fig = plt.figure(figsize=(9.02, 3.98))
     gs = gridspec.GridSpec(1, 2, width_ratios=[1.22, 1.0], wspace=0.18,
-                           left=0.09, right=0.955, top=0.84, bottom=0.24)
+                           left=0.095, right=0.955, top=0.85, bottom=0.22)
 
     # --- (a) Audited Success Rate ---
     ax1 = fig.add_subplot(gs[0, 0])
@@ -240,8 +240,8 @@ def make_fig_stress_en():
                 ss18_acc[(r["method"], float(r["strength"]))].append(float(r["precision_at4"]))
     ss18 = {k: float(np.mean(v)) for k, v in ss18_acc.items()}
 
-    fig, ax = plt.subplots(figsize=(9.61, 5.75))
-    fig.subplots_adjust(left=0.13, right=0.96, top=0.88, bottom=0.17)
+    fig, ax = plt.subplots(figsize=(9.57, 6.10))
+    fig.subplots_adjust(left=0.13, right=0.96, top=0.89, bottom=0.16)
     style_grid(ax, "y")
 
     strengths = [0.0, 1.5, 3.0]
@@ -313,8 +313,8 @@ def make_fig_rules_en():
 
     selected = [(r_map[feat], short_lbl) for feat, short_lbl in TOP8_SPEC if feat in r_map]
 
-    fig, ax = plt.subplots(figsize=(8.98, 5.67))
-    fig.subplots_adjust(left=0.40, right=0.97, top=0.88, bottom=0.16)
+    fig, ax = plt.subplots(figsize=(8.90, 6.06))
+    fig.subplots_adjust(left=0.40, right=0.97, top=0.89, bottom=0.15)
     style_grid(ax, "x")
 
     ys = np.arange(len(selected))
@@ -346,7 +346,7 @@ def make_fig_rules_en():
     ax.set_xticks([-0.3, -0.15, 0.0, 0.15, 0.3])
     ax.set_xticklabels(["−0.3", "", "0.0", "", "+0.3"], fontsize=17.0)
     ax.set_xlabel("Debiased Weight w  (− Success  |  + Failure)", fontsize=17.5, labelpad=8)
-    ax.set_title("OrthoTrace-Sparse (27 Rules · 0 Conflicts)", loc="left", pad=12, fontsize=17.8, color=NAVY)
+    fig.suptitle("OrthoTrace-Sparse", x=0.52, y=0.955, fontsize=23.0, fontweight="bold", color=NAVY)
 
     save_fig(fig, "poster_fig_rules_en")
 
